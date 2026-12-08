@@ -4,6 +4,7 @@
 import json, math, re, urllib.request
 from datetime import datetime, timezone, timedelta
 import yfinance as yf
+import tv_rating as tvr
 
 KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
@@ -17,6 +18,9 @@ GROUPS = {
 }
 KR = {"069500": "KODEX 200", "005930": "삼성전자", "000660": "SK하이닉스", "KOSPI": "코스피 지수"}
 LEV = []  # 개인 종목은 공개 저장소에 두지 않는다
+# 트레이딩뷰식 기술적 분석 요약: 1일은 전 종목, 1주·4시간은 아래 종목만
+TV_CORE = GROUPS["us_index"] + GROUPS["semis_ai"]
+TV_KR_YF = {"069500": "069500.KS", "005930": "005930.KS", "000660": "000660.KS", "KOSPI": "^KS11"}
 
 def pct(a, b):
     return None if (a is None or b in (None, 0)) else round((a / b - 1) * 100, 2)
@@ -151,6 +155,72 @@ def naver_flows():
                         "foreign": num(cells[2]), "institution": num(cells[3])})
     return out[:5] or None
 
+def _rate_df(d):
+    d = d.dropna(subset=["Close"])
+    col = lambda k: [float(x) for x in d[k]]
+    vol = col("Volume") if "Volume" in d else []
+    return tvr.rate(col("Open"), col("High"), col("Low"), col("Close"), vol)
+
+def _slim(r):
+    return {k: {x: y for x, y in v.items() if x != "detail"} | ({"detail": v["detail"]} if "detail" in v else {}) for k, v in r.items()}
+
+def tv_ratings(data):
+    """트레이딩뷰 '기술적 분석 요약' 재현값. 2026-12-08 EWY 1일봉으로 화면과 일치 확인(9·9·8 / 1·8·2 / 8·1·6)."""
+    out, errs = {}, []
+    all_t = [t for g in GROUPS.values() for t in g]
+    try:
+        dd = yf.download(all_t, period="14mo", interval="1d", auto_adjust=False, group_by="ticker", progress=False, threads=True)
+        for t in all_t:
+            try: out.setdefault(t, {})["1D"] = _slim(_rate_df(dd[t]))
+            except Exception as e: errs.append(f"tv1D:{t}:{e.__class__.__name__}")
+    except Exception as e: errs.append(f"tv1D:{e}")
+    core = TV_CORE + list(TV_KR_YF.values()); back = {v: k for k, v in TV_KR_YF.items()}
+    try:
+        wk = yf.download(core, period="6y", interval="1wk", auto_adjust=False, group_by="ticker", progress=False, threads=True)
+        for t in core:
+            try: out.setdefault(back.get(t, t), {})["1W"] = _slim(_rate_df(wk[t]))
+            except Exception as e: errs.append(f"tv1W:{t}:{e.__class__.__name__}")
+    except Exception as e: errs.append(f"tv1W:{e}")
+    try:
+        hr = yf.download(core, period="730d", interval="1h", auto_adjust=False, group_by="ticker", progress=False, threads=True)
+        for t in core:
+            try:
+                d = hr[t].dropna(subset=["Close"])
+                kr = t.endswith(".KS") or t == "^KS11"
+                idx = d.index.tz_convert("Asia/Seoul" if kr else "America/New_York")
+                split = (13, 0) if kr else (13, 30)  # 트레이딩뷰 4시간봉: 개장~4시간, 나머지
+                rows = [((x.date(), (x.hour, x.minute) >= split), float(a), float(b), float(c_), float(e), float(f) if f == f else 0.0)
+                        for x, a, b, c_, e, f in zip(idx, d["Open"], d["High"], d["Low"], d["Close"], d["Volume"])]
+                bars = tvr.resample(rows, lambda k: k)
+                cols = list(zip(*[b[1:] for b in bars]))
+                out.setdefault(back.get(t, t), {})["4H"] = _slim(tvr.rate(*[list(x) for x in cols]))
+            except Exception as e: errs.append(f"tv4H:{t}:{e.__class__.__name__}")
+    except Exception as e: errs.append(f"tv4H:{e}")
+    for code in KR:
+        try:
+            u = f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count=300&requestType=0"
+            raw = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20).read().decode("euc-kr", "replace")
+            rows = [r.split("|") for r in re.findall(r'data="([^"]+)"', raw)]
+            if rows and rows[-1][0] == NOW.strftime("%Y%m%d") and (NOW.hour, NOW.minute) < (15, 40): rows = rows[:-1]
+            cols = [[float(r[i]) for r in rows] for i in range(1, 6)]
+            out.setdefault(code, {})["1D"] = _slim(tvr.rate(*cols))
+        except Exception as e: errs.append(f"tv1D:{code}:{e.__class__.__name__}")
+    data["tv_rating"] = out; data["errors"] += errs
+    return out
+
+def tv_lines(data):
+    em = {"적극 매수": "🔵🔵", "매수": "🔵", "중립": "⚪", "매도": "🔴", "적극 매도": "🔴🔴"}
+    cell = lambda r: f"{em[r['label']]} {r['label']} ({r['sell']}·{r['neutral']}·{r['buy']})"
+    lines = ["", "## 기술적 분석 요약 (트레이딩뷰 방식 재현, 괄호 = 매도·중립·매수 개수)", "",
+             "| 종목 | 기간 | 요약 | 오실레이터 | 이동평균 |", "|---|---|---|---|---|"]
+    names = {c: KR[c] for c in KR}
+    for t, tf in data.get("tv_rating", {}).items():
+        for k in ("1D", "4H", "1W"):
+            if k in tf:
+                r = tf[k]; kn = {"1D": "1일", "4H": "4시간", "1W": "1주"}[k]
+                lines.append(f"| {names.get(t, t)} | {kn} | {cell(r['summary'])} | {cell(r['oscillators'])} | {cell(r['moving_averages'])} |")
+    return lines
+
 def main():
     data = {"collected_at_kst": NOW.strftime("%Y-%m-%d %H:%M"), "groups": GROUPS, "errors": []}
     try:
@@ -173,6 +243,10 @@ def main():
             lev.append({"etf": t, "base": u, "x": k, "etf_d1": y[t]["d1"], "target_d1": round(y[u]["d1"] * k, 2),
                         "etf_d20": y[t]["d20"], "base_d20_x": round(y[u]["d20"] * k, 2) if y[u]["d20"] is not None else None})
     data["leverage_check"] = lev
+    try:
+        tv_ratings(data)
+    except Exception as e:
+        data["errors"].append(f"tv:{e}")
     with open("data/market.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     lines = [f"# 시장 데이터 ({data['collected_at_kst']} KST 수집)", "",
@@ -184,6 +258,7 @@ def main():
                 m = y[t]; lines.append(f"| {t} | {m['date']} | {m['close']:,.2f} | {f(m['d1'])} | {f(m['d5'])} | {f(m['d20'])} | {f(m['vs_sma50'])} | {f(m['vs_sma200'])} | {f(m['vs_52w_high'])} | {m['rsi14']} | {m['vol20_ann']}% |")
     for code, m in data["korea"].items():
         lines.append(f"| {m['name']} | {m['date']} | {m['close']:,.0f} | {f(m['d1'])} | {f(m['d5'])} | {f(m['d20'])} | {f(m['vs_sma50'])} | {f(m['vs_sma200'])} | {f(m['vs_52w_high'])} | {m['rsi14']} | {m['vol20_ann']}% |")
+    lines += tv_lines(data)
     lines += ["", f"오류: {', '.join(data['errors']) or '없음'}"]
     with open("data/market.md", "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
