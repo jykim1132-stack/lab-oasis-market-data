@@ -1,2 +1,7 @@
 # lab-oasis-market-data
-Lab Oasis morning stock report - KODEX 200 daily data
+
+랩오아시스 '주식 동향 아침 보고'용 KODEX 200(069500) 데이터.
+
+- 화~토 07:07 KST에 GitHub Actions가 네이버 금융 차트 데이터에서 일봉을 받아 `data/kodex200.md`, `data/kodex200.json`에 저장한다.
+- 07:51 아침 보고(클라우드)는 이 파일을 읽는다. 파일의 '기준일'이 직전 한국 거래일이 아니면 '확인 못 함'으로 처리한다.
+- 비공개 저장소. 무료 범위(Actions 월 2,000분) 안에서 하루 1분 미만.
