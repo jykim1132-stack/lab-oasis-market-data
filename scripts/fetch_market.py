@@ -42,6 +42,66 @@ def metrics(dates, closes, highs):
             "vs_52w_high": pct(c, hi), "rsi14": round(rsi, 1), "vol20_ann": round(vol, 1),
             "low20": round(min(closes[-20:]), 4), "high20": round(max(closes[-20:]), 4)}
 
+
+def ema(s, n):
+    k = 2 / (n + 1); e = s[0]; out = []
+    for x in s:
+        e = x * k + e * (1 - k); out.append(e)
+    return out
+
+def rsi_series(c, p):
+    g = [max(c[i] - c[i - 1], 0) for i in range(1, len(c))]
+    l = [max(c[i - 1] - c[i], 0) for i in range(1, len(c))]
+    ag, al = sum(g[:p]) / p, sum(l[:p]) / p
+    out = [None] * p
+    out.append(100 - 100 / (1 + ag / al) if al else 100.0)
+    for i in range(p, len(g)):
+        ag = (ag * (p - 1) + g[i]) / p; al = (al * (p - 1) + l[i]) / p
+        out.append(100 - 100 / (1 + ag / al) if al else 100.0)
+    return out
+
+def macd_pack(c):
+    m = [a - b for a, b in zip(ema(c, 12), ema(c, 26))]; s = ema(m, 9)
+    h = [a - b for a, b in zip(m, s)]
+    return {"macd": round(m[-1], 3), "signal": round(s[-1], 3), "hist": round(h[-1], 3),
+            "hist_last3": [round(x, 3) for x in h[-3:]]}
+
+def rsi_pack(c):
+    r14 = rsi_series(c, 14); valid = [x for x in r14[-14:] if x is not None]
+    return {"rsi14": round(r14[-1], 2), "rsi14_ma14": round(sum(valid) / len(valid), 2),
+            "rsi7": round(rsi_series(c, 7)[-1], 2)}
+
+def vpvr(highs, lows, vols, rows=100, va=0.70):
+    """1년 일봉으로 만든 가격대별 거래량(트레이딩뷰 VPVR 근사). 봉의 거래량을 고가~저가에 고르게 나눈다."""
+    lo, hi = min(lows), max(highs); step = (hi - lo) / rows; bins = [0.0] * rows
+    for h, l, v in zip(highs, lows, vols):
+        a = int((l - lo) / step); b = min(int((h - lo) / step), rows - 1)
+        for i in range(a, b + 1): bins[i] += v / (b - a + 1)
+    poc = max(range(rows), key=lambda i: bins[i]); tot = sum(bins); acc = bins[poc]; up = dn = poc
+    while acc < tot * va:
+        nu = bins[up + 1] if up + 1 < rows else -1; nd = bins[dn - 1] if dn > 0 else -1
+        if nu >= nd: up += 1; acc += nu
+        else: dn -= 1; acc += nd
+    mid = lambda i: lo + (i + 0.5) * step
+    return {"poc": round(mid(poc), 2), "vah": round(lo + (up + 1) * step, 2), "val": round(lo + dn * step, 2)}
+
+def indicators(dates, o, h, l, c, v):
+    n = len(c); out = {}
+    for k in (20, 60, 120, 200):
+        if n >= k: out[f"sma{k}"] = round(sum(c[-k:]) / k, 3)
+    m20 = sum(c[-20:]) / 20; sd = (sum((x - m20) ** 2 for x in c[-20:]) / 20) ** 0.5
+    out["bb_upper"], out["bb_lower"] = round(m20 + 2 * sd, 3), round(m20 - 2 * sd, 3)
+    out["daily"] = {**macd_pack(c), **rsi_pack(c)}
+    wk = {}; 
+    for d, x in zip(dates, c): wk[datetime.strptime(d, "%Y-%m-%d").strftime("%G-%V")] = x
+    wc = list(wk.values())
+    if len(wc) >= 40: out["weekly"] = {**macd_pack(wc), **rsi_pack(wc)}
+    tr = [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, n)]
+    out["atr14"] = round(sum(tr[-14:]) / 14, 3)
+    if v and sum(v[-250:]) > 0:
+        out["vpvr_1y"] = vpvr(h[-250:], l[-250:], v[-250:])
+    return out
+
 def yahoo_all():
     out, errors = {}, []
     tickers = [t for g in GROUPS.values() for t in g]
@@ -52,7 +112,14 @@ def yahoo_all():
             d = df[t].dropna(subset=["Close"])
             dates = [x.strftime("%Y-%m-%d") for x in d.index]
             m = metrics(dates, [float(v) for v in d["Close"]], [float(v) for v in d["High"]])
-            if m: out[t] = m
+            if m:
+                try:
+                    m["ind"] = indicators(dates, [float(x) for x in d["Open"]], [float(x) for x in d["High"]],
+                                          [float(x) for x in d["Low"]], [float(x) for x in d["Close"]],
+                                          [float(x) for x in d["Volume"]])
+                except Exception as e:
+                    m["ind_error"] = str(e)
+                out[t] = m
             else: errors.append(t)
         except Exception as e:
             errors.append(f"{t}:{e.__class__.__name__}")
@@ -66,7 +133,10 @@ def naver_chart(code):
     if rows and rows[-1][0] == today and (NOW.hour, NOW.minute) < (15, 40):
         rows = rows[:-1]  # 장중 미완성 봉 제외
     dates = [f"{r[0][:4]}-{r[0][4:6]}-{r[0][6:]}" for r in rows]
-    return metrics(dates, [float(r[4]) for r in rows], [float(r[2]) for r in rows])
+    m = metrics(dates, [float(r[4]) for r in rows], [float(r[2]) for r in rows])
+    m["ind"] = indicators(dates, [float(r[1]) for r in rows], [float(r[2]) for r in rows], [float(r[3]) for r in rows],
+                          [float(r[4]) for r in rows], [float(r[5]) for r in rows])
+    return m
 
 def naver_flows():
     """코스피 투자자별 순매수(억원), 최근 5거래일. 실패하면 None."""
