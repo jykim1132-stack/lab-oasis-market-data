@@ -215,7 +215,7 @@ def tv_lines(data):
              "| 종목 | 기간 | 요약 | 오실레이터 | 이동평균 |", "|---|---|---|---|---|"]
     names = {c: KR[c] for c in KR}
     for t, tf in data.get("tv_rating", {}).items():
-        for k in ("1D", "4H", "1W"):
+        for k in ("4H", "1D", "1W"):
             if k in tf:
                 r = tf[k]; kn = {"1D": "1일", "4H": "4시간", "1W": "1주"}[k]
                 lines.append(f"| {names.get(t, t)} | {kn} | {cell(r['summary'])} | {cell(r['oscillators'])} | {cell(r['moving_averages'])} |")
