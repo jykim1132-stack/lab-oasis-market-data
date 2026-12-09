@@ -1,0 +1,35 @@
+name: EWY 5/20 cross alert
+on:
+  schedule:
+    # 미국 정규장(겨울 KST 23:30~06:00, 서머타임 22:30~05:00) 동안 매시 9분 + 마감 뒤. 마감 봉만 판정하므로 겹쳐 돌아도 중복 알림 없음
+    - cron: "9 13-21 * * 1-5"
+    - cron: "37 21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ewy-cross
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance
+      - run: python scripts/ewy_cross.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'lab-oasis-ewy-67c74e951f' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: commit state
+        run: |
+          git config user.name "lab-oasis-bot"
+          git config user.email "lab-oasis-bot@users.noreply.github.com"
+          git add data/ewy_cross.json
+          git diff --cached --quiet && exit 0
+          git commit -m "EWY cross state $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push
