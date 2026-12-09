@@ -19,7 +19,7 @@ GROUPS = {
 KR = {"069500": "KODEX 200", "005930": "삼성전자", "000660": "SK하이닉스", "KOSPI": "코스피 지수"}
 LEV = []  # 개인 종목은 공개 저장소에 두지 않는다
 # 트레이딩뷰식 기술적 분석 요약: 1일은 전 종목, 1주·4시간은 아래 종목만
-TV_CORE = GROUPS["us_index"] + GROUPS["semis_ai"]
+TV_CORE = ["^GSPC", "^NDX"] + GROUPS["us_index"] + GROUPS["semis_ai"]  # S&P500·나스닥100 지수 포함
 TV_KR_YF = {"069500": "069500.KS", "005930": "005930.KS", "000660": "000660.KS", "KOSPI": "^KS11"}
 
 def pct(a, b):
@@ -167,7 +167,7 @@ def _slim(r):
 def tv_ratings(data):
     """트레이딩뷰 '기술적 분석 요약' 재현값. 2026-12-08 EWY 1일봉으로 화면과 일치 확인(9·9·8 / 1·8·2 / 8·1·6)."""
     out, errs = {}, []
-    all_t = [t for g in GROUPS.values() for t in g]
+    all_t = ["^GSPC", "^NDX"] + [t for g in GROUPS.values() for t in g]
     try:
         dd = yf.download(all_t, period="14mo", interval="1d", auto_adjust=False, group_by="ticker", progress=False, threads=True)
         for t in all_t:
@@ -175,27 +175,27 @@ def tv_ratings(data):
             except Exception as e: errs.append(f"tv1D:{t}:{e.__class__.__name__}")
     except Exception as e: errs.append(f"tv1D:{e}")
     core = TV_CORE + list(TV_KR_YF.values()); back = {v: k for k, v in TV_KR_YF.items()}
-    try:
-        wk = yf.download(core, period="6y", interval="1wk", auto_adjust=False, group_by="ticker", progress=False, threads=True)
-        for t in core:
-            try: out.setdefault(back.get(t, t), {})["1W"] = _slim(_rate_df(wk[t]))
-            except Exception as e: errs.append(f"tv1W:{t}:{e.__class__.__name__}")
-    except Exception as e: errs.append(f"tv1W:{e}")
-    try:
-        hr = yf.download(core, period="730d", interval="1h", auto_adjust=False, group_by="ticker", progress=False, threads=True)
-        for t in core:
-            try:
-                d = hr[t].dropna(subset=["Close"])
-                kr = t.endswith(".KS") or t == "^KS11"
-                idx = d.index.tz_convert("Asia/Seoul" if kr else "America/New_York")
-                split = (13, 0) if kr else (13, 30)  # 트레이딩뷰 4시간봉: 개장~4시간, 나머지
-                rows = [((x.date(), (x.hour, x.minute) >= split), float(a), float(b), float(c_), float(e), float(f) if f == f else 0.0)
-                        for x, a, b, c_, e, f in zip(idx, d["Open"], d["High"], d["Low"], d["Close"], d["Volume"])]
-                bars = tvr.resample(rows, lambda k: k)
-                cols = list(zip(*[b[1:] for b in bars]))
-                out.setdefault(back.get(t, t), {})["4H"] = _slim(tvr.rate(*[list(x) for x in cols]))
-            except Exception as e: errs.append(f"tv4H:{t}:{e.__class__.__name__}")
-    except Exception as e: errs.append(f"tv4H:{e}")
+    # 종목을 하나씩 받는다(여러 거래소를 한 번에 받으면 한국 종목 값이 섞이는 문제가 있었음, 2026-12-09)
+    for t in core:
+        key = back.get(t, t)
+        try:
+            wk = yf.download(t, period="6y", interval="1wk", auto_adjust=False, progress=False, multi_level_index=False)
+            out.setdefault(key, {})["1W"] = _slim(_rate_df(wk))
+        except Exception as e: errs.append(f"tv1W:{t}:{e.__class__.__name__}")
+        try:
+            d = yf.download(t, period="730d", interval="1h", auto_adjust=False, progress=False, multi_level_index=False).dropna(subset=["Close"])
+            kr = t.endswith(".KS") or t == "^KS11"
+            idx = d.index.tz_convert("Asia/Seoul" if kr else "America/New_York")
+            split = (13, 0) if kr else (13, 30)  # 트레이딩뷰 4시간봉: 개장~4시간, 나머지
+            rows = [((x.date(), (x.hour, x.minute) >= split), float(a), float(b), float(c_), float(e), float(f) if f == f else 0.0)
+                    for x, a, b, c_, e, f in zip(idx, d["Open"], d["High"], d["Low"], d["Close"], d["Volume"])]
+            bars = tvr.resample(rows, lambda k: k)
+            cols = list(zip(*[b[1:] for b in bars]))
+            out.setdefault(key, {})["4H"] = _slim(tvr.rate(*[list(x) for x in cols]))
+        except Exception as e: errs.append(f"tv4H:{t}:{e.__class__.__name__}")
+    g = lambda k: (out.get(k, {}).get("4H") or {}).get("detail")
+    if g("000660") and g("000660") == g("069500"):
+        errs.append("tv:KR_4H_same_as_KODEX(check)")
     for code in KR:
         try:
             u = f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count=300&requestType=0"
@@ -213,7 +213,7 @@ def tv_lines(data):
     cell = lambda r: f"{em[r['label']]} {r['label']} ({r['sell']}·{r['neutral']}·{r['buy']})"
     lines = ["", "## 기술적 분석 요약 (트레이딩뷰 방식 재현, 괄호 = 매도·중립·매수 개수)", "",
              "| 종목 | 기간 | 요약 | 오실레이터 | 이동평균 |", "|---|---|---|---|---|"]
-    names = {c: KR[c] for c in KR}
+    names = {**{c: KR[c] for c in KR}, "^GSPC": "S&P 500", "^NDX": "나스닥 100"}
     for t, tf in data.get("tv_rating", {}).items():
         for k in ("4H", "1D", "1W"):
             if k in tf:

@@ -1,14 +1,17 @@
 name: Morning market data (KODEX 200 + deep report)
 on:
   schedule:
-    - cron: "7 22 * * 1-5"   # 화~토 07:07 KST (UTC 월~금 22:07)
+    # GitHub 예약 실행은 늦거나 빠질 때가 있어(2026-12-09 07:07 실행 안 됨) 세 번 건다. 결과는 마지막 실행 것.
+    - cron: "13 21 * * 1-5"  # 화~토 06:13 KST
+    - cron: "41 21 * * 1-5"  # 화~토 06:41 KST
+    - cron: "7 22 * * 1-5"   # 화~토 07:07 KST
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
