@@ -1,7 +1,7 @@
-"""EWY 5/20 이동평균 크로스 감지 (GitHub Actions, 미국장 동안 매시간).
+"""EWY MACD(12,26,9) 크로스 감지 (GitHub Actions, 미국장 동안 매시간).
 
-- 골든크로스: 5봉 단순이동평균이 20봉 단순이동평균을 아래에서 위로 뚫을 때
-- 데드크로스: 5봉 선이 20봉 선을 위에서 아래로 뚫을 때
+- 골든크로스: MACD선(12EMA-26EMA)이 시그널선(MACD의 9EMA)을 아래에서 위로 뚫을 때
+- 데드크로스: MACD선이 시그널선을 위에서 아래로 뚫을 때
 - 봉: 1시간, 4시간(09:30~13:30, 13:30~16:00 ET), 일, 주
 - 마감된 봉끼리만 비교한다(진행 중인 봉은 쓰지 않음). 같은 크로스는 한 번만 알린다.
 - 데이터: Yahoo Finance(yfinance). 알림: ntfy 앱(무료), 텔레그램 봇(Secrets가 있으면).
@@ -14,7 +14,8 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 KST = ZoneInfo("Asia/Seoul")
 SYMBOL = "EWY"
-FAST, SLOW = 5, 20
+FAST, SLOW, SIG = 12, 26, 9
+MODE = "macd_12_26_9"
 STATE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "ewy_cross.json")
 TF_NAME = {"1h": "1시간봉", "4h": "4시간봉", "1d": "일봉", "1w": "주봉"}
 
@@ -32,16 +33,24 @@ def rsi14(closes):
     return 100.0 if al == 0 else round(100 - 100 / (1 + ag / al), 1)
 
 
+def ema(vals, n):
+    a, out = 2 / (n + 1), [vals[0]]
+    for v in vals[1:]:
+        out.append(a * v + (1 - a) * out[-1])
+    return out
+
+
 def cross_state(closes):
-    """마감 봉 종가 목록(오래된 것부터)으로 현재 상태와 직전 봉 상태를 돌려준다."""
-    if len(closes) < SLOW + 1:
+    """마감 봉 종가 목록(오래된 것부터)으로 MACD와 시그널의 위치를 돌려준다."""
+    if len(closes) < SLOW + SIG + 10:
         return None
-    now = "above" if sma(closes, FAST) > sma(closes, SLOW) else "below"
-    prev_c = closes[:-1]
-    prev = "above" if sma(prev_c, FAST) > sma(prev_c, SLOW) else "below"
-    return {"state": now, "prev": prev, "fast": round(sma(closes, FAST), 3),
-            "slow": round(sma(closes, SLOW), 3), "close": round(closes[-1], 3),
-            "rsi14": rsi14(closes)}
+    f, s_ = ema(closes, FAST), ema(closes, SLOW)
+    macd = [a - b for a, b in zip(f, s_)]
+    sig = ema(macd, SIG)
+    now = "above" if macd[-1] > sig[-1] else "below"
+    return {"state": now, "macd": round(macd[-1], 4), "signal": round(sig[-1], 4),
+            "hist": round(macd[-1] - sig[-1], 4), "zero": "0선 위" if macd[-1] > 0 else "0선 아래",
+            "close": round(closes[-1], 3), "rsi14": rsi14(closes)}
 
 
 def bars(now_et):
@@ -108,7 +117,7 @@ def notify(text):
     if topic:
         try:
             req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=text.encode("utf-8"),
-                                         headers={"Title": "EWY 5/20 cross", "Tags": "chart_with_upwards_trend"})
+                                         headers={"Title": "EWY MACD cross", "Tags": "chart_with_upwards_trend"})
             urllib.request.urlopen(req, timeout=20)
         except Exception as e:
             print("ntfy 실패:", e)
@@ -129,7 +138,9 @@ def main():
         state = json.load(open(STATE_FILE, encoding="utf-8"))
     except Exception:
         state = {}
-    first_run = not state.get("tf")
+    first_run = state.get("mode") != MODE or not state.get("tf")
+    if first_run:
+        state = {"mode": MODE}
     state.setdefault("tf", {})
     data = bars(now_et)
     alerts = []
@@ -146,7 +157,7 @@ def main():
         if crossed and not first_run:
             kind = "골든크로스" if cs["state"] == "above" else "데드크로스"
             entry["last_cross"] = f"{kind} {bar_time}"
-            alerts.append(f"EWY {TF_NAME[tf]} {kind}(5선 {cs['fast']} / 20선 {cs['slow']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
+            alerts.append(f"EWY {TF_NAME[tf]} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
         state["tf"][tf] = entry
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)

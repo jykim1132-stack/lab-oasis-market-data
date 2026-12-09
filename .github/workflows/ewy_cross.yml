@@ -1,4 +1,4 @@
-name: EWY 5/20 cross alert
+name: EWY MACD cross alert
 on:
   schedule:
     # 미국 정규장(겨울 KST 23:30~06:00, 서머타임 22:30~05:00) 동안 매시 9분 + 마감 뒤. 마감 봉만 판정하므로 겹쳐 돌아도 중복 알림 없음
