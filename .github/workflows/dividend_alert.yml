@@ -1,0 +1,43 @@
+name: Monthly dividend alert
+on:
+  schedule:
+    # 평일 KST 08:37 (UTC 23:37 일~목). 휴장일은 스크립트가 건너뜀
+    - cron: "37 23 * * 0-4"
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "이번 달 일정을 지금 텔레그램으로 보내기"
+        type: boolean
+        default: false
+      test_ym:
+        description: "공지 읽기 점검(예: 2026-11). 비우면 평소대로"
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: dividend-alert
+  cancel-in-progress: false
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q holidays
+      - run: python scripts/dividend_alert.py
+        env:
+          TELEGRAM_DIVIDEND_BOT_TOKEN: ${{ secrets.TELEGRAM_DIVIDEND_BOT_TOKEN }}
+          SEND_PREVIEW: ${{ inputs.preview }}
+          TEST_YM: ${{ inputs.test_ym }}
+      - name: commit state
+        run: |
+          git config user.name "lab-oasis-bot"
+          git config user.email "lab-oasis-bot@users.noreply.github.com"
+          git add data/dividend_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dividend state $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+          git pull --rebase -q && git push
