@@ -86,11 +86,12 @@ def fetch_amounts(y, m, amounts):
     """Kodex 공지사항에서 이번 달 분배금 공지를 찾아 종목별 분배금을 읽는다."""
     found = []
     try:
-        html = get("https://www.samsungfund.com/etf/lounge/notice.do")
+        import html as _h
+        html = _h.unescape(get("https://www.samsungfund.com/etf/lounge/notice.do"))
     except Exception as e:
         print("공지 목록 읽기 실패:", e)
         return found
-    tag = f"'{y % 100}.{m}월_"
+    tag = f"{y % 100}.{m}월_"  # 제목 앞 따옴표는 HTML에서 &#39; 등으로 바뀌어 있을 수 있어 뺀다
     for e in ETFS:
         key = f"{y}-{m:02d}-{e['code']}"
         if key in amounts:
