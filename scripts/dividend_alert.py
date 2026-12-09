@@ -102,12 +102,18 @@ def fetch_amounts(y, m, amounts):
             if want in seg and "분배금 공지" in seg:
                 m_ = mm.group(1)
                 break
+        if os.environ.get("TEST_YM"):
+            i = html.find(want)
+            print("목록:", len(html), want, i, re.sub(r"\s+", " ", html[max(0, i - 300): i + 200]) if i >= 0 else "", "→ no", m_)
         if not m_:
             continue
         try:
             page = re.sub(r"<[^>]+>", " ", get(f"https://www.samsungfund.com/etf/lounge/notice-view.do?no={m_}"))
             page = re.sub(r"\s+", " ", page)
             r = re.search(re.escape(e["code"]) + r"\s*\|?\s*[^|0-9]{2,60}?\s*\|?\s*([0-9.]+)\s*\|?\s*([0-9,]+)", page)
+            if os.environ.get("TEST_YM"):
+                j = page.find(e["code"])
+                print("본문:", e["code"], page[j - 50: j + 150] if j >= 0 else "코드 없음")
             if r:
                 amounts[key] = {"rate": r.group(1), "amount": r.group(2), "notice": m_}
                 found.append(e)
