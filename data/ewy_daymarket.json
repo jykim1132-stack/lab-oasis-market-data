@@ -34,14 +34,14 @@
 },
 "last_fetch": {
 "ok": true,
-"new_token": true,
-"added": 30,
+"new_token": false,
+"added": 0,
 "excd": "BAA",
 "fetched": 30,
 "range": [
 "12/08 14:00",
 "12/09 17:20"
 ],
-"at": "2026-12-09 22:58 KST"
+"at": "2026-12-09 23:00 KST"
 }
 }
