@@ -1,0 +1,45 @@
+{
+ "tf": {
+  "1h": {
+   "state": "above",
+   "prev": "below",
+   "fast": 146.216,
+   "slow": 145.935,
+   "close": 146.5,
+   "rsi14": 41.0,
+   "bar": "12/09 05:30 KST",
+   "last_cross": null
+  },
+  "4h": {
+   "state": "above",
+   "prev": "above",
+   "fast": 145.8,
+   "slow": 142.922,
+   "close": 146.5,
+   "rsi14": 66.1,
+   "bar": "12/09 03:30 KST",
+   "last_cross": null
+  },
+  "1d": {
+   "state": "above",
+   "prev": "above",
+   "fast": 148.45,
+   "slow": 140.455,
+   "close": 146.53,
+   "rsi14": 57.5,
+   "bar": "12/09 06:00 KST",
+   "last_cross": null
+  },
+  "1w": {
+   "state": "below",
+   "prev": "below",
+   "fast": 137.398,
+   "slow": 164.06,
+   "close": 148.08,
+   "rsi14": 38.2,
+   "bar": "12/05 06:00 KST",
+   "last_cross": null
+  }
+ },
+ "checked_day": "2026-12-09"
+}
