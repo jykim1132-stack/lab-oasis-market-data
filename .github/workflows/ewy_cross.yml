@@ -22,7 +22,7 @@ jobs:
       - run: pip install -q yfinance
       - run: python scripts/ewy_cross.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || 'lab-oasis-ewy-67c74e951f' }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: commit state

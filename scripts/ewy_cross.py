@@ -4,7 +4,7 @@
 - 데드크로스: MACD선이 시그널선을 위에서 아래로 뚫을 때
 - 봉: 1시간, 4시간(09:30~13:30, 13:30~16:00 ET), 일, 주
 - 마감된 봉끼리만 비교한다(진행 중인 봉은 쓰지 않음). 같은 크로스는 한 번만 알린다.
-- 데이터: Yahoo Finance(yfinance). 알림: ntfy 앱(무료), 텔레그램 봇(Secrets가 있으면).
+- 데이터: Yahoo Finance(yfinance). 알림: 텔레그램 봇(Secrets TELEGRAM_BOT_TOKEN). 채팅 ID는 봇에게 온 첫 메시지에서 자동으로 찾는다.
 - 읽기 전용. 주문 기능은 없다. 사실(크로스 발생)만 알리며 매매 권유가 아니다.
 """
 import json, os, urllib.request
@@ -112,24 +112,52 @@ def bars(now_et):
     return out
 
 
-def notify(text):
+def tg_api(tok, method, payload=None):
+    url = f"https://api.telegram.org/bot{tok}/{method}"
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=20))
+
+
+def telegram_chat(tok, state):
+    """Secrets의 채팅 ID가 없으면, 사장님이 봇에게 보낸 마지막 메시지에서 찾아 상태 파일에 저장한다."""
+    chat = os.environ.get("TELEGRAM_CHAT_ID") or state.get("telegram_chat_id")
+    if chat:
+        return chat, False
+    try:
+        upd = tg_api(tok, "getUpdates").get("result", [])
+        for u in reversed(upd):
+            msg = u.get("message") or u.get("edited_message")
+            if msg and msg.get("chat", {}).get("type") == "private":
+                state["telegram_chat_id"] = msg["chat"]["id"]
+                return state["telegram_chat_id"], True
+    except Exception as e:
+        print("텔레그램 채팅 찾기 실패:", e)
+    print("텔레그램: 봇에게 아무 메시지나 먼저 보내 주세요")
+    return None, False
+
+
+def notify(texts, state):
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if tok:
+        chat, new = telegram_chat(tok, state)
+        if chat:
+            if new:
+                texts = ["✅ EWY MACD 크로스 알림이 연결됐습니다. 새 크로스가 나오면 여기로 보내 드립니다."] + texts
+            for t in texts:
+                try:
+                    tg_api(tok, "sendMessage", {"chat_id": chat, "text": t})
+                except Exception as e:
+                    print("텔레그램 전송 실패:", e)
     topic = os.environ.get("NTFY_TOPIC")
     if topic:
-        try:
-            req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=text.encode("utf-8"),
-                                         headers={"Title": "EWY MACD cross", "Tags": "chart_with_upwards_trend"})
-            urllib.request.urlopen(req, timeout=20)
-        except Exception as e:
-            print("ntfy 실패:", e)
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if tok and chat:
-        try:
-            body = json.dumps({"chat_id": chat, "text": text}).encode("utf-8")
-            req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body,
-                                         headers={"Content-Type": "application/json"})
-            urllib.request.urlopen(req, timeout=20)
-        except Exception as e:
-            print("텔레그램 실패:", e)
+        for t in texts:
+            try:
+                req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=t.encode("utf-8"),
+                                             headers={"Title": "EWY MACD cross"})
+                urllib.request.urlopen(req, timeout=20)
+            except Exception as e:
+                print("ntfy 실패:", e)
 
 
 def main():
@@ -140,7 +168,7 @@ def main():
         state = {}
     first_run = state.get("mode") != MODE or not state.get("tf")
     if first_run:
-        state = {"mode": MODE}
+        state = {"mode": MODE, "telegram_chat_id": state.get("telegram_chat_id")}
     state.setdefault("tf", {})
     data = bars(now_et)
     alerts = []
@@ -160,11 +188,11 @@ def main():
             alerts.append(f"EWY {TF_NAME[tf]} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
         state["tf"][tf] = entry
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
-    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for a in alerts:
         print("알림:", a)
-        notify(a + "\n(사실 알림이며 매매 권유가 아닙니다)")
+    notify([a + "\n(사실 알림이며 매매 권유가 아닙니다)" for a in alerts], state)
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+    json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not alerts:
         print("새 크로스 없음:", {k: v["state"] for k, v in state["tf"].items()})
 

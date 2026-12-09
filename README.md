@@ -10,5 +10,5 @@
 
 - `scripts/ewy_cross.py`, `.github/workflows/ewy_cross.yml`: 미국장 동안 매시 9분에 EWY 1시간·4시간·일·주봉의 MACD(12,26,9) 크로스를 마감 봉 기준으로 확인한다.
 - MACD선이 시그널선을 위로 뚫으면 골든크로스, 아래로 뚫으면 데드크로스. 새 크로스가 나올 때만 알린다. 상태는 `data/ewy_cross.json`.
-- 알림: ntfy 앱(주제 `lab-oasis-ewy-67c74e951f`, Secrets `NTFY_TOPIC`로 바꿀 수 있음). Secrets에 `TELEGRAM_BOT_TOKEN`·`TELEGRAM_CHAT_ID`를 넣으면 텔레그램으로도 보낸다.
+- 알림: 텔레그램 봇. Secrets `TELEGRAM_BOT_TOKEN`만 넣고 봇에게 아무 메시지나 보내면, 다음 실행에서 채팅을 찾아 '연결됐습니다' 메시지를 보낸다(`TELEGRAM_CHAT_ID` Secret이 있으면 그걸 씀). `NTFY_TOPIC` Secret을 넣으면 ntfy로도 보낸다.
 - 읽기 전용, 주문 기능 없음. 사실 알림이며 매매 권유가 아니다.
