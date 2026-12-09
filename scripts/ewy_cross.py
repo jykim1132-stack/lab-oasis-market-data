@@ -2,7 +2,7 @@
 
 - 골든크로스: MACD선(12EMA-26EMA)이 시그널선(MACD의 9EMA)을 아래에서 위로 뚫을 때
 - 데드크로스: MACD선이 시그널선을 위에서 아래로 뚫을 때
-- 봉: 1시간·4시간(24시간: 프리·정규·애프터 실데이터 + 주간거래 20:00~04:00 ET는 직전 가격으로 근사, 4시간은 20/00/04/08/12/16시 ET 시작), 일·주(정규장 종가)
+- 봉: 1시간·4시간(24시간: 프리·정규·애프터는 야후 + 주간거래 20:00~04:00 ET는 한투 API 실데이터, 없는 구간만 직전 가격 근사, 4시간은 20/00/04/08/12/16시 ET 시작), 일·주(정규장 종가)
 - 마감된 봉끼리만 비교한다(진행 중인 봉은 쓰지 않음). 같은 크로스는 한 번만 알린다.
 - 데이터: Yahoo Finance(yfinance). 알림: 텔레그램 봇(Secrets TELEGRAM_BOT_TOKEN). 채팅 ID는 봇에게 온 첫 메시지에서 자동으로 찾는다.
 - 읽기 전용. 주문 기능은 없다. 사실(크로스 발생)만 알리며 매매 권유가 아니다.
@@ -15,7 +15,7 @@ ET = ZoneInfo("America/New_York")
 KST = ZoneInfo("Asia/Seoul")
 SYMBOL = "EWY"
 FAST, SLOW, SIG = 12, 26, 9
-MODE = "macd_12_26_9_24h_approx"
+MODE = "macd_12_26_9_24h_kis"
 STATE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "ewy_cross.json")
 TF_NAME = {"1h": "1시간봉", "4h": "4시간봉", "1d": "일봉", "1w": "주봉"}
 
@@ -53,7 +53,7 @@ def cross_state(closes):
             "close": round(closes[-1], 3), "rsi14": rsi14(closes)}
 
 
-def bars(now_et):
+def bars(now_et, day_bars):
     """각 봉의 (시작 시각 ET, 종가) 목록 — 마감된 봉만."""
     import yfinance as yf
     t = yf.Ticker(SYMBOL)
@@ -61,6 +61,7 @@ def bars(now_et):
 
     # 1시간·4시간봉: 프리마켓(04:00)~정규장~애프터마켓(20:00 ET) 통합. 30분봉을 받아 정시 기준으로 묶는다.
     m = t.history(period="60d", interval="30m", prepost=True, auto_adjust=False)
+    day_items = sorted(day_bars.items())
     def group(hours):
         res, key, cur = [], None, None
         for ts, row in m.iterrows():
@@ -77,27 +78,31 @@ def bars(now_et):
                 cur[1] = float(row["Close"])
         if cur:
             res.append(cur)
-        # 주간거래(블루오션, 20:00~04:00 ET) 자리를 직전 가격으로 채운다(근사).
-        # 증권플러스·트레이딩뷰처럼 하루 24시간을 봉으로 그리기 위함. 한투 API 실제 분봉으로 바꿀 예정.
+        # 주간거래(블루오션, 20:00~04:00 ET) 자리: 한투 API로 쌓아 둔 실제 10분봉이 있으면 그 종가,
+        # 없으면 직전 가격으로 채운다(근사). 증권플러스·트레이딩뷰처럼 하루 24시간을 봉으로 그리기 위함.
         full, prev_close, prev_day = [], None, None
-        def night(day_end_20, close):
-            t = day_end_20
-            while t < day_end_20 + timedelta(hours=8):
-                full.append((t, close))
+        def night(start, close):
+            t = start
+            while t < start + timedelta(hours=8):
+                inside = [c for ts, c in day_items if t <= ts < t + timedelta(hours=hours)]
+                if inside:
+                    close = inside[-1]
+                full.append((t, close, bool(inside)))
                 t += timedelta(hours=hours)
+            return close
         for st, close in res:
             d = st.date()
             if prev_day is not None and d != prev_day:
                 # 다음 거래일 04:00 직전 8시간(전날 20:00 ET부터)
                 night(st.replace(hour=4, minute=0) - timedelta(hours=8), prev_close)
-            full.append((st, close))
+            full.append((st, close, True))
             prev_close, prev_day = close, d
-        if res:
+        if res and res[-1][0].weekday() != 4:  # 금요일 밤엔 주간거래가 없다
             last = res[-1][0]
             night(last.replace(hour=20, minute=0), prev_close)
-        return [tuple(x) for x in full if x[0] + timedelta(hours=hours) <= now_et]
+        return [x for x in full if x[0] + timedelta(hours=hours) <= now_et]
     out["1h"] = group(1)
-    out["4h"] = group(4)  # 20-24, 00-04(주간거래 근사), 04-08, 08-12, 12-16, 16-20 ET
+    out["4h"] = group(4)  # 20-24, 00-04(주간거래), 04-08, 08-12, 12-16, 16-20 ET
 
     d = t.history(period="2y", interval="1d", auto_adjust=False)
     daily = []
@@ -105,17 +110,17 @@ def bars(now_et):
         day = ts.tz_convert(ET).date() if ts.tzinfo else ts.date()
         close_at = datetime(day.year, day.month, day.day, 16, 0, tzinfo=ET)
         if close_at <= now_et:
-            daily.append((close_at, float(row["Close"])))
+            daily.append((close_at, float(row["Close"]), True))
     out["1d"] = daily
 
     weekly, wk_key = [], None
-    for close_at, close in daily:
+    for close_at, close, _ in daily:
         key = close_at.isocalendar()[:2]
         if key != wk_key:
-            weekly.append([close_at, close])
+            weekly.append([close_at, close, True])
             wk_key = key
         else:
-            weekly[-1] = [close_at, close]
+            weekly[-1] = [close_at, close, True]
     # 마지막 주는 금요일 장 마감(또는 그 주 마지막 거래일 이후 주말)이 지나야 마감으로 본다
     if weekly:
         last_day = weekly[-1][0]
@@ -184,11 +189,13 @@ def main():
     if first_run:
         state = {"mode": MODE, "telegram_chat_id": state.get("telegram_chat_id")}
     state.setdefault("tf", {})
-    data = bars(now_et)
+    import kis_daymarket
+    day_bars, kis_info = kis_daymarket.update()
+    data = bars(now_et, day_bars)
     alerts = []
     for tf in ("1h", "4h", "1d", "1w"):
         seq = data.get(tf, [])
-        cs = cross_state([c for _, c in seq])
+        cs = cross_state([x[1] for x in seq])
         if not cs:
             print(tf, "데이터 부족")
             continue
@@ -199,19 +206,23 @@ def main():
         if crossed and not first_run:
             kind = "골든크로스" if cs["state"] == "above" else "데드크로스"
             entry["last_cross"] = f"{kind} {bar_time}"
-            tag = " (주간거래 근사)" if tf in ("1h", "4h") else ""
+            # 최근 35봉 중 주간거래 실데이터가 없어 근사로 채운 봉이 있으면 표시
+            approx = sum(1 for x in seq[-35:] if not x[2])
+            tag = f" (주간거래 {approx}봉 근사)" if approx else ""
             alerts.append(f"EWY {TF_NAME[tf]}{tag} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
         state["tf"][tf] = entry
     # 점검용: 최근 4시간봉 30개(시작 KST, 종가)
-    state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2)] for t, c in data.get("4h", [])[-30:]]
+    state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2), "실" if r else "근사"] for t, c, r in data.get("4h", [])[-30:]]
+    state["kis"] = kis_info.get("error") or f"OK {kis_info.get('excd')} {kis_info.get('fetched')}개"
     state["debug_4h_count"] = len(data.get("4h", []))
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
     if os.environ.get("SEND_STATUS") == "true":
         name = {"above": "MACD > 시그널", "below": "MACD < 시그널"}
         lines = ["📊 EWY MACD 알림 설정",
                  "· 지표: MACD(12,26,9) — MACD선이 시그널선을 위로 뚫으면 골든, 아래로 뚫으면 데드크로스",
-                 "· 봉: 1시간·4시간(24시간, 주간거래는 직전 가격 근사 / 4시간은 KST 10·14·18·22·02·06시 시작), 일·주(정규장 종가)",
-                 "· 확인: 미국 시간 04:00~20:00 동안 매시 9분, 마감된 봉만 판정, 새 크로스만 알림",
+                 "· 봉: 1시간·4시간(24시간 — 프리·정규·애프터는 야후, 주간거래는 한투 API 실데이터를 매일 쌓아 씀 / 4시간은 KST 10·14·18·22·02·06시 시작), 일·주(정규장 종가)",
+                 "· 확인: 평일 15분마다, 마감된 봉만 판정, 새 크로스만 알림",
+                 f"· 한투 주간거래 데이터: {state['kis']} · 최근 1시간봉 35개 중 근사 {sum(1 for x in data.get('1h', [])[-35:] if not x[2])}개",
                  "", "현재 상태"]
         for tf in ("1h", "4h", "1d", "1w"):
             e = state["tf"].get(tf)
