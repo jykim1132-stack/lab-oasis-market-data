@@ -206,9 +206,23 @@ def main():
     state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2)] for t, c in data.get("4h", [])[-30:]]
     state["debug_4h_count"] = len(data.get("4h", []))
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
+    if os.environ.get("SEND_STATUS") == "true":
+        name = {"above": "MACD > 시그널", "below": "MACD < 시그널"}
+        lines = ["📊 EWY MACD 알림 설정",
+                 "· 지표: MACD(12,26,9) — MACD선이 시그널선을 위로 뚫으면 골든, 아래로 뚫으면 데드크로스",
+                 "· 봉: 1시간·4시간(24시간, 주간거래는 직전 가격 근사 / 4시간은 KST 10·14·18·22·02·06시 시작), 일·주(정규장 종가)",
+                 "· 확인: 미국 시간 04:00~20:00 동안 매시 9분, 마감된 봉만 판정, 새 크로스만 알림",
+                 "", "현재 상태"]
+        for tf in ("1h", "4h", "1d", "1w"):
+            e = state["tf"].get(tf)
+            if e:
+                lines.append(f"· {TF_NAME[tf]}: {name[e['state']]} ({e['macd']} / {e['signal']}, {e['zero']}) RSI {e['rsi14']} · 봉 {e['bar']}")
+        alerts_status = ["\n".join(lines)]
+    else:
+        alerts_status = []
     for a in alerts:
         print("알림:", a)
-    notify([a + "\n(사실 알림이며 매매 권유가 아닙니다)" for a in alerts], state)
+    notify(alerts_status + [a + "\n(사실 알림이며 매매 권유가 아닙니다)" for a in alerts], state)
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
     json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not alerts:

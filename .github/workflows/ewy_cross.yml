@@ -6,6 +6,11 @@ on:
     - cron: "9 8-23 * * 1-5"
     - cron: "9 0-1 * * 2-6"
   workflow_dispatch:
+    inputs:
+      status:
+        description: "현재 설정·상태를 텔레그램으로 보내기"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -26,6 +31,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEND_STATUS: ${{ inputs.status }}
       - name: commit state
         run: |
           git config user.name "lab-oasis-bot"
