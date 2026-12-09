@@ -1,26 +1,27 @@
 {
- "mode": "macd_12_26_9",
+ "mode": "macd_12_26_9_ext",
+ "telegram_chat_id": 6670475341,
  "tf": {
   "1h": {
    "state": "above",
-   "macd": -0.3547,
-   "signal": -0.4214,
-   "hist": 0.0667,
+   "macd": -0.03,
+   "signal": -0.0903,
+   "hist": 0.0603,
    "zero": "0선 아래",
-   "close": 146.5,
-   "rsi14": 41.0,
-   "bar": "12/09 05:30 KST",
+   "close": 145.94,
+   "rsi14": 38.4,
+   "bar": "12/09 19:00 KST",
    "last_cross": null
   },
   "4h": {
-   "state": "above",
-   "macd": 2.0557,
-   "signal": 1.8955,
-   "hist": 0.1602,
+   "state": "below",
+   "macd": 0.8434,
+   "signal": 1.5867,
+   "hist": -0.7432,
    "zero": "0선 위",
-   "close": 146.5,
-   "rsi14": 66.1,
-   "bar": "12/09 03:30 KST",
+   "close": 146.14,
+   "rsi14": 32.8,
+   "bar": "12/09 06:00 KST",
    "last_cross": null
   },
   "1d": {
@@ -46,6 +47,5 @@
    "last_cross": null
   }
  },
- "checked_day": "2026-12-09",
- "telegram_chat_id": 6670475341
+ "checked_day": "2026-12-09"
 }
