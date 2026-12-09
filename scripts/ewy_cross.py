@@ -183,6 +183,9 @@ def main():
             entry["last_cross"] = f"{kind} {bar_time}"
             alerts.append(f"EWY {TF_NAME[tf]} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
         state["tf"][tf] = entry
+    # 점검용: 최근 4시간봉 30개(시작 KST, 종가)
+    state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2)] for t, c in data.get("4h", [])[-30:]]
+    state["debug_4h_count"] = len(data.get("4h", []))
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
     for a in alerts:
         print("알림:", a)
