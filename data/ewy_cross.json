@@ -14,9 +14,9 @@
   },
   "4h": {
    "state": "above",
-   "macd": 2.0558,
-   "signal": 1.8956,
-   "hist": 0.1601,
+   "macd": 2.0557,
+   "signal": 1.8955,
+   "hist": 0.1602,
    "zero": "0선 위",
    "close": 146.5,
    "rsi14": 66.1,
@@ -46,5 +46,6 @@
    "last_cross": null
   }
  },
- "checked_day": "2026-12-09"
+ "checked_day": "2026-12-09",
+ "telegram_chat_id": 6670475341
 }
