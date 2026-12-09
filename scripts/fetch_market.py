@@ -184,6 +184,7 @@ def tv_ratings(data):
         except Exception as e: errs.append(f"tv1W:{t}:{e.__class__.__name__}")
         try:
             d = yf.download(t, period="730d", interval="1h", auto_adjust=False, progress=False, multi_level_index=False).dropna(subset=["Close"])
+            out.setdefault(key, {})["1H"] = _slim(_rate_df(d))  # 1시간봉: 받은 그대로
             kr = t.endswith(".KS") or t == "^KS11"
             idx = d.index.tz_convert("Asia/Seoul" if kr else "America/New_York")
             split = (13, 0) if kr else (13, 30)  # 트레이딩뷰 4시간봉: 개장~4시간, 나머지
@@ -215,9 +216,9 @@ def tv_lines(data):
              "| 종목 | 기간 | 요약 | 오실레이터 | 이동평균 |", "|---|---|---|---|---|"]
     names = {**{c: KR[c] for c in KR}, "^GSPC": "S&P 500", "^NDX": "나스닥 100"}
     for t, tf in data.get("tv_rating", {}).items():
-        for k in ("4H", "1D", "1W"):
+        for k in ("1H", "4H", "1D", "1W"):
             if k in tf:
-                r = tf[k]; kn = {"1D": "1일", "4H": "4시간", "1W": "1주"}[k]
+                r = tf[k]; kn = {"1H": "1시간", "1D": "1일", "4H": "4시간", "1W": "1주"}[k]
                 lines.append(f"| {names.get(t, t)} | {kn} | {cell(r['summary'])} | {cell(r['oscillators'])} | {cell(r['moving_averages'])} |")
     return lines
 
