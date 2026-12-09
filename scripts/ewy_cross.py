@@ -2,7 +2,7 @@
 
 - 골든크로스: MACD선(12EMA-26EMA)이 시그널선(MACD의 9EMA)을 아래에서 위로 뚫을 때
 - 데드크로스: MACD선이 시그널선을 위에서 아래로 뚫을 때
-- 봉: 1시간·4시간(프리·정규·애프터 통합 04:00~20:00 ET, 4시간은 04/08/12/16시 시작), 일·주(정규장 종가)
+- 봉: 1시간·4시간(24시간: 프리·정규·애프터 실데이터 + 주간거래 20:00~04:00 ET는 직전 가격으로 근사, 4시간은 20/00/04/08/12/16시 ET 시작), 일·주(정규장 종가)
 - 마감된 봉끼리만 비교한다(진행 중인 봉은 쓰지 않음). 같은 크로스는 한 번만 알린다.
 - 데이터: Yahoo Finance(yfinance). 알림: 텔레그램 봇(Secrets TELEGRAM_BOT_TOKEN). 채팅 ID는 봇에게 온 첫 메시지에서 자동으로 찾는다.
 - 읽기 전용. 주문 기능은 없다. 사실(크로스 발생)만 알리며 매매 권유가 아니다.
@@ -15,7 +15,7 @@ ET = ZoneInfo("America/New_York")
 KST = ZoneInfo("Asia/Seoul")
 SYMBOL = "EWY"
 FAST, SLOW, SIG = 12, 26, 9
-MODE = "macd_12_26_9_ext"
+MODE = "macd_12_26_9_24h_approx"
 STATE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "ewy_cross.json")
 TF_NAME = {"1h": "1시간봉", "4h": "4시간봉", "1d": "일봉", "1w": "주봉"}
 
@@ -77,9 +77,27 @@ def bars(now_et):
                 cur[1] = float(row["Close"])
         if cur:
             res.append(cur)
-        return [tuple(x) for x in res if x[0] + timedelta(hours=hours) <= now_et]
+        # 주간거래(블루오션, 20:00~04:00 ET) 자리를 직전 가격으로 채운다(근사).
+        # 증권플러스·트레이딩뷰처럼 하루 24시간을 봉으로 그리기 위함. 한투 API 실제 분봉으로 바꿀 예정.
+        full, prev_close, prev_day = [], None, None
+        def night(day_end_20, close):
+            t = day_end_20
+            while t < day_end_20 + timedelta(hours=8):
+                full.append((t, close))
+                t += timedelta(hours=hours)
+        for st, close in res:
+            d = st.date()
+            if prev_day is not None and d != prev_day:
+                # 다음 거래일 04:00 직전 8시간(전날 20:00 ET부터)
+                night(st.replace(hour=4, minute=0) - timedelta(hours=8), prev_close)
+            full.append((st, close))
+            prev_close, prev_day = close, d
+        if res:
+            last = res[-1][0]
+            night(last.replace(hour=20, minute=0), prev_close)
+        return [tuple(x) for x in full if x[0] + timedelta(hours=hours) <= now_et]
     out["1h"] = group(1)
-    out["4h"] = group(4)  # 04-08, 08-12, 12-16, 16-20 ET
+    out["4h"] = group(4)  # 20-24, 00-04(주간거래 근사), 04-08, 08-12, 12-16, 16-20 ET
 
     d = t.history(period="2y", interval="1d", auto_adjust=False)
     daily = []
@@ -181,7 +199,8 @@ def main():
         if crossed and not first_run:
             kind = "골든크로스" if cs["state"] == "above" else "데드크로스"
             entry["last_cross"] = f"{kind} {bar_time}"
-            alerts.append(f"EWY {TF_NAME[tf]} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
+            tag = " (주간거래 근사)" if tf in ("1h", "4h") else ""
+            alerts.append(f"EWY {TF_NAME[tf]}{tag} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
         state["tf"][tf] = entry
     # 점검용: 최근 4시간봉 30개(시작 KST, 종가)
     state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2)] for t, c in data.get("4h", [])[-30:]]
