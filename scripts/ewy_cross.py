@@ -2,7 +2,7 @@
 
 - 골든크로스: MACD선(12EMA-26EMA)이 시그널선(MACD의 9EMA)을 아래에서 위로 뚫을 때
 - 데드크로스: MACD선이 시그널선을 위에서 아래로 뚫을 때
-- 봉: 1시간, 4시간(09:30~13:30, 13:30~16:00 ET), 일, 주
+- 봉: 1시간·4시간(프리·정규·애프터 통합 04:00~20:00 ET, 4시간은 04/08/12/16시 시작), 일·주(정규장 종가)
 - 마감된 봉끼리만 비교한다(진행 중인 봉은 쓰지 않음). 같은 크로스는 한 번만 알린다.
 - 데이터: Yahoo Finance(yfinance). 알림: 텔레그램 봇(Secrets TELEGRAM_BOT_TOKEN). 채팅 ID는 봇에게 온 첫 메시지에서 자동으로 찾는다.
 - 읽기 전용. 주문 기능은 없다. 사실(크로스 발생)만 알리며 매매 권유가 아니다.
@@ -15,7 +15,7 @@ ET = ZoneInfo("America/New_York")
 KST = ZoneInfo("Asia/Seoul")
 SYMBOL = "EWY"
 FAST, SLOW, SIG = 12, 26, 9
-MODE = "macd_12_26_9"
+MODE = "macd_12_26_9_ext"
 STATE_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "ewy_cross.json")
 TF_NAME = {"1h": "1시간봉", "4h": "4시간봉", "1d": "일봉", "1w": "주봉"}
 
@@ -59,31 +59,27 @@ def bars(now_et):
     t = yf.Ticker(SYMBOL)
     out = {}
 
-    h = t.history(period="60d", interval="1h", prepost=False, auto_adjust=False)
-    hourly = []
-    for ts, row in h.iterrows():
-        start = ts.tz_convert(ET).to_pydatetime()
-        end = min(start + timedelta(hours=1), start.replace(hour=16, minute=0))
-        if end <= now_et:
-            hourly.append((start, float(row["Close"])))
-    out["1h"] = hourly
-
-    four, cur_key, cur = [], None, None
-    for start, close in hourly:
-        seg = 0 if (start.hour, start.minute) < (13, 30) else 1
-        key = (start.date(), seg)
-        if key != cur_key:
-            if cur:
-                four.append(cur)
-            seg_start = start.replace(hour=9 if seg == 0 else 13, minute=30)
-            cur_key, cur = key, [seg_start, close]
-        else:
-            cur[1] = close
-    if cur:
-        seg_end = cur[0].replace(hour=13, minute=30) if cur[0].hour == 9 else cur[0].replace(hour=16, minute=0)
-        if seg_end <= now_et:
-            four.append(cur)
-    out["4h"] = [tuple(x) for x in four]
+    # 1시간·4시간봉: 프리마켓(04:00)~정규장~애프터마켓(20:00 ET) 통합. 30분봉을 받아 정시 기준으로 묶는다.
+    m = t.history(period="60d", interval="30m", prepost=True, auto_adjust=False)
+    def group(hours):
+        res, key, cur = [], None, None
+        for ts, row in m.iterrows():
+            st = ts.tz_convert(ET).to_pydatetime()
+            if not (4 <= st.hour < 20):
+                continue
+            h0 = 4 + ((st.hour - 4) // hours) * hours
+            k = (st.date(), h0)
+            if k != key:
+                if cur:
+                    res.append(cur)
+                key, cur = k, [st.replace(hour=h0, minute=0, second=0, microsecond=0), float(row["Close"])]
+            else:
+                cur[1] = float(row["Close"])
+        if cur:
+            res.append(cur)
+        return [tuple(x) for x in res if x[0] + timedelta(hours=hours) <= now_et]
+    out["1h"] = group(1)
+    out["4h"] = group(4)  # 04-08, 08-12, 12-16, 16-20 ET
 
     d = t.history(period="2y", interval="1d", auto_adjust=False)
     daily = []
