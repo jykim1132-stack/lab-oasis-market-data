@@ -1,5 +1,5 @@
 {
- "collected_at_kst": "2026-12-09 10:24",
+ "collected_at_kst": "2026-12-09 15:37",
  "groups": {
   "us_index": [
    "SPY",
@@ -447,57 +447,57 @@
    }
   },
   "XLC": {
-   "date": "2026-12-07",
-   "close": 109.91,
-   "d1": 1.74,
-   "d5": 0.59,
-   "d20": 4.89,
-   "d5_base": "2026-11-30",
-   "d20_base": "2026-11-06",
-   "vs_sma50": 2.21,
-   "vs_sma200": -1.53,
+   "date": "2026-12-08",
+   "close": 111.77,
+   "d1": 1.69,
+   "d5": 0.79,
+   "d20": 4.11,
+   "d5_base": "2026-12-01",
+   "d20_base": "2026-11-09",
+   "vs_sma50": 3.93,
+   "vs_sma200": 0.15,
    "high_52w": 120.405,
-   "vs_52w_high": -8.72,
-   "rsi14": 56.7,
-   "vol20_ann": 27.3,
+   "vs_52w_high": -7.17,
+   "rsi14": 64.0,
+   "vol20_ann": 26.7,
    "low20": 100.03,
-   "high20": 110.89,
+   "high20": 111.77,
    "ind": {
-    "sma20": 106.931,
-    "sma60": 108.491,
-    "sma120": 109.418,
-    "sma200": 111.621,
-    "bb_upper": 112.299,
-    "bb_lower": 101.563,
+    "sma20": 107.151,
+    "sma60": 108.436,
+    "sma120": 109.44,
+    "sma200": 111.603,
+    "bb_upper": 112.919,
+    "bb_lower": 101.384,
     "daily": {
-     "macd": 0.703,
-     "signal": 0.095,
-     "hist": 0.609,
+     "macd": 0.963,
+     "signal": 0.268,
+     "hist": 0.694,
      "hist_last3": [
-      0.751,
       0.609,
-      0.609
+      0.609,
+      0.694
      ],
-     "rsi14": 57.28,
-     "rsi14_ma14": 50.13,
-     "rsi7": 62.11
+     "rsi14": 61.12,
+     "rsi14_ma14": 51.28,
+     "rsi7": 68.65
     },
     "weekly": {
-     "macd": -1.504,
-     "signal": -1.64,
-     "hist": 0.136,
+     "macd": -1.356,
+     "signal": -1.611,
+     "hist": 0.255,
      "hist_last3": [
       -0.467,
       -0.185,
-      0.136
+      0.255
      ],
-     "rsi14": 50.99,
-     "rsi14_ma14": 45.37,
-     "rsi7": 55.27
+     "rsi14": 53.07,
+     "rsi14_ma14": 45.52,
+     "rsi7": 58.43
     },
-    "atr14": 2.748,
+    "atr14": 2.776,
     "vpvr_1y": {
-     "poc": 116.51,
+     "poc": 116.72,
      "vah": 118.3,
      "val": 110.08
     }
@@ -903,55 +903,55 @@
    }
   },
   "XLRE": {
-   "date": "2026-12-07",
-   "close": 44.19,
-   "d1": -0.38,
-   "d5": 1.14,
-   "d20": 0.43,
-   "d5_base": "2026-11-30",
-   "d20_base": "2026-11-06",
-   "vs_sma50": 3.15,
-   "vs_sma200": 1.4,
+   "date": "2026-12-08",
+   "close": 44.07,
+   "d1": -0.27,
+   "d5": 1.17,
+   "d20": -1.28,
+   "d5_base": "2026-12-01",
+   "d20_base": "2026-11-09",
+   "vs_sma50": 2.74,
+   "vs_sma200": 1.12,
    "high_52w": 46.455,
-   "vs_52w_high": -4.88,
-   "rsi14": 49.4,
-   "vol20_ann": 14.3,
+   "vs_52w_high": -5.13,
+   "rsi14": 55.3,
+   "vol20_ann": 13.3,
    "low20": 42.46,
-   "high20": 44.64,
+   "high20": 44.59,
    "ind": {
-    "sma20": 43.859,
-    "sma60": 42.777,
+    "sma20": 43.831,
+    "sma60": 42.792,
     "sma120": 43.737,
-    "sma200": 43.579,
-    "bb_upper": 45.044,
-    "bb_lower": 42.674,
+    "sma200": 43.582,
+    "bb_upper": 44.965,
+    "bb_lower": 42.696,
     "daily": {
-     "macd": 0.224,
-     "signal": 0.208,
-     "hist": 0.016,
+     "macd": 0.225,
+     "signal": 0.211,
+     "hist": 0.014,
      "hist_last3": [
-      -0.037,
       0.004,
-      0.016
+      0.016,
+      0.014
      ],
-     "rsi14": 56.65,
-     "rsi14_ma14": 51.72,
-     "rsi7": 59.7
+     "rsi14": 55.13,
+     "rsi14_ma14": 51.98,
+     "rsi7": 56.04
     },
     "weekly": {
-     "macd": 0.07,
-     "signal": -0.057,
-     "hist": 0.127,
+     "macd": 0.061,
+     "signal": -0.059,
+     "hist": 0.12,
      "hist_last3": [
       0.038,
       0.102,
-      0.127
+      0.12
      ],
-     "rsi14": 53.66,
-     "rsi14_ma14": 47.05,
-     "rsi7": 57.09
+     "rsi14": 53.04,
+     "rsi14_ma14": 47.0,
+     "rsi7": 55.78
     },
-    "atr14": 0.65,
+    "atr14": 0.624,
     "vpvr_1y": {
      "poc": 40.63,
      "vah": 44.03,
@@ -1360,52 +1360,52 @@
   },
   "KRW=X": {
    "date": "2026-12-09",
-   "close": 1318.88,
-   "d1": 0.55,
-   "d5": -0.65,
-   "d20": -1.72,
+   "close": 1320.29,
+   "d1": 0.65,
+   "d5": -0.54,
+   "d20": -1.61,
    "d5_base": "2026-12-02",
    "d20_base": "2026-11-11",
-   "vs_sma50": -1.27,
-   "vs_sma200": -7.87,
+   "vs_sma50": -1.17,
+   "vs_sma200": -7.77,
    "high_52w": 1587.7,
-   "vs_52w_high": -16.93,
-   "rsi14": 41.2,
-   "vol20_ann": 6.3,
+   "vs_52w_high": -16.84,
+   "rsi14": 42.5,
+   "vol20_ann": 6.4,
    "low20": 1311.71,
    "high20": 1344.3101,
    "ind": {
-    "sma20": 1331.152,
-    "sma60": 1340.872,
-    "sma120": 1388.914,
-    "sma200": 1431.577,
-    "bb_upper": 1350.364,
-    "bb_lower": 1311.94,
+    "sma20": 1331.223,
+    "sma60": 1340.896,
+    "sma120": 1388.926,
+    "sma200": 1431.584,
+    "bb_upper": 1350.264,
+    "bb_lower": 1312.181,
     "daily": {
-     "macd": -6.234,
-     "signal": -4.088,
-     "hist": -2.146,
+     "macd": -6.121,
+     "signal": -4.065,
+     "hist": -2.056,
      "hist_last3": [
       -2.229,
       -2.562,
-      -2.146
+      -2.056
      ],
-     "rsi14": 40.34,
-     "rsi14_ma14": 44.28,
-     "rsi7": 38.38
+     "rsi14": 41.51,
+     "rsi14_ma14": 44.36,
+     "rsi7": 40.85
     },
     "weekly": {
-     "macd": -34.169,
-     "signal": -33.311,
-     "hist": -0.858,
+     "macd": -34.056,
+     "signal": -33.289,
+     "hist": -0.768,
      "hist_last3": [
       -0.875,
       -1.186,
-      -0.858
+      -0.768
      ],
-     "rsi14": 34.06,
-     "rsi14_ma14": 33.91,
-     "rsi7": 32.17
+     "rsi14": 34.51,
+     "rsi14_ma14": 33.94,
+     "rsi7": 33.18
     },
     "atr14": 11.865
    }
@@ -1567,164 +1567,164 @@
    }
   },
   "DX-Y.NYB": {
-   "date": "2026-12-08",
-   "close": 104.754,
-   "d1": 0.11,
-   "d5": 0.03,
-   "d20": 3.05,
-   "d5_base": "2026-12-01",
-   "d20_base": "2026-11-09",
-   "vs_sma50": 1.94,
+   "date": "2026-12-09",
+   "close": 104.787,
+   "d1": 0.04,
+   "d5": -0.05,
+   "d20": 2.5,
+   "d5_base": "2026-12-02",
+   "d20_base": "2026-11-10",
+   "vs_sma50": 1.91,
    "vs_sma200": 4.33,
    "high_52w": 105.31,
-   "vs_52w_high": -0.53,
-   "rsi14": 67.8,
-   "vol20_ann": 4.6,
-   "low20": 102.23,
+   "vs_52w_high": -0.5,
+   "rsi14": 64.5,
+   "vol20_ann": 4.3,
+   "low20": 102.91,
    "high20": 105.04,
    "ind": {
-    "sma20": 103.971,
-    "sma60": 102.399,
-    "sma120": 101.311,
-    "sma200": 100.403,
-    "bb_upper": 105.411,
-    "bb_lower": 102.532,
+    "sma20": 104.098,
+    "sma60": 102.484,
+    "sma120": 101.343,
+    "sma200": 100.438,
+    "bb_upper": 105.335,
+    "bb_lower": 102.861,
     "daily": {
-     "macd": 0.683,
-     "signal": 0.658,
-     "hist": 0.025,
+     "macd": 0.664,
+     "signal": 0.659,
+     "hist": 0.004,
      "hist_last3": [
-      0.085,
       0.049,
-      0.025
+      0.024,
+      0.004
      ],
-     "rsi14": 66.32,
-     "rsi14_ma14": 68.19,
-     "rsi7": 64.9
+     "rsi14": 66.66,
+     "rsi14_ma14": 67.95,
+     "rsi7": 65.75
     },
     "weekly": {
-     "macd": 1.239,
-     "signal": 0.885,
-     "hist": 0.353,
+     "macd": 1.241,
+     "signal": 0.886,
+     "hist": 0.356,
      "hist_last3": [
       0.314,
       0.36,
-      0.353
+      0.356
      ],
-     "rsi14": 72.48,
-     "rsi14_ma14": 63.09,
-     "rsi7": 83.17
+     "rsi14": 72.81,
+     "rsi14_ma14": 63.12,
+     "rsi7": 84.0
     },
-    "atr14": 0.511
+    "atr14": 0.503
    }
   },
   "GC=F": {
-   "date": "2026-12-08",
-   "close": 3777.0,
-   "d1": -0.21,
-   "d5": 4.12,
-   "d20": -8.2,
-   "d5_base": "2026-12-01",
-   "d20_base": "2026-11-09",
-   "vs_sma50": -4.75,
-   "vs_sma200": -13.57,
+   "date": "2026-12-09",
+   "close": 3781.1001,
+   "d1": -0.42,
+   "d5": 2.76,
+   "d20": -6.18,
+   "d5_base": "2026-12-02",
+   "d20_base": "2026-11-10",
+   "vs_sma50": -4.46,
+   "vs_sma200": -13.34,
    "high_52w": 5586.2002,
-   "vs_52w_high": -32.39,
-   "rsi14": 45.3,
-   "vol20_ann": 33.5,
+   "vs_52w_high": -32.31,
+   "rsi14": 52.4,
+   "vol20_ann": 33.1,
    "low20": 3515.3999,
-   "high20": 4030.2,
+   "high20": 4000.5,
    "ind": {
-    "sma20": 3747.0,
-    "sma60": 4027.815,
-    "sma120": 4149.757,
-    "sma200": 4370.055,
-    "bb_upper": 4027.911,
-    "bb_lower": 3466.089,
+    "sma20": 3735.55,
+    "sma60": 4018.955,
+    "sma120": 4146.051,
+    "sma200": 4363.18,
+    "bb_upper": 3986.351,
+    "bb_lower": 3484.749,
     "daily": {
-     "macd": -71.735,
-     "signal": -100.598,
-     "hist": 28.863,
+     "macd": -61.57,
+     "signal": -92.536,
+     "hist": 30.966,
      "hist_last3": [
-      20.396,
       26.145,
-      28.863
+      30.146,
+      30.966
      ],
-     "rsi14": 47.33,
-     "rsi14_ma14": 36.71,
-     "rsi7": 57.02
+     "rsi14": 47.59,
+     "rsi14_ma14": 38.12,
+     "rsi7": 56.75
     },
     "weekly": {
-     "macd": -184.265,
-     "signal": -139.011,
-     "hist": -45.253,
+     "macd": -183.938,
+     "signal": -138.946,
+     "hist": -44.992,
      "hist_last3": [
       -67.904,
       -56.262,
-      -45.253
+      -44.992
      ],
-     "rsi14": 39.71,
+     "rsi14": 39.81,
      "rsi14_ma14": 41.1,
-     "rsi7": 39.49
+     "rsi7": 39.67
     },
-    "atr14": 128.179,
+    "atr14": 122.857,
     "vpvr_1y": {
      "poc": 4365.24,
-     "vah": 4873.07,
-     "val": 4030.28
+     "vah": 4916.29,
+     "val": 4051.89
     }
    }
   },
   "CL=F": {
-   "date": "2026-12-08",
-   "close": 82.09,
-   "d1": 0.61,
-   "d5": -5.0,
-   "d20": -5.48,
-   "d5_base": "2026-12-01",
-   "d20_base": "2026-11-09",
-   "vs_sma50": -9.78,
-   "vs_sma200": -8.1,
+   "date": "2026-12-09",
+   "close": 82.05,
+   "d1": -0.29,
+   "d5": -5.68,
+   "d20": -4.64,
+   "d5_base": "2026-12-02",
+   "d20_base": "2026-11-10",
+   "vs_sma50": -9.68,
+   "vs_sma200": -8.23,
    "high_52w": 119.48,
-   "vs_52w_high": -31.29,
-   "rsi14": 41.4,
+   "vs_52w_high": -31.33,
+   "rsi14": 47.0,
    "vol20_ann": 36.2,
    "low20": 80.17,
    "high20": 88.74,
    "ind": {
-    "sma20": 84.401,
-    "sma60": 92.034,
-    "sma120": 86.915,
-    "sma200": 89.329,
-    "bb_upper": 89.001,
-    "bb_lower": 79.801,
+    "sma20": 84.212,
+    "sma60": 91.641,
+    "sma120": 86.962,
+    "sma200": 89.412,
+    "bb_upper": 88.839,
+    "bb_lower": 79.584,
     "daily": {
-     "macd": -2.462,
-     "signal": -2.657,
-     "hist": 0.195,
+     "macd": -2.416,
+     "signal": -2.606,
+     "hist": 0.19,
      "hist_last3": [
-      0.363,
       0.232,
-      0.195
+      0.207,
+      0.19
      ],
-     "rsi14": 40.33,
-     "rsi14_ma14": 39.48,
-     "rsi7": 39.27
+     "rsi14": 40.39,
+     "rsi14_ma14": 39.9,
+     "rsi7": 39.37
     },
     "weekly": {
-     "macd": 0.312,
+     "macd": 0.309,
      "signal": 2.294,
-     "hist": -1.983,
+     "hist": -1.985,
      "hist_last3": [
       -1.533,
       -1.81,
-      -1.983
+      -1.985
      ],
-     "rsi14": 44.76,
+     "rsi14": 44.73,
      "rsi14_ma14": 53.35,
-     "rsi7": 34.07
+     "rsi7": 34.02
     },
-    "atr14": 3.185,
+    "atr14": 3.031,
     "vpvr_1y": {
      "poc": 91.42,
      "vah": 104.65,
@@ -1734,54 +1734,54 @@
   },
   "BTC-USD": {
    "date": "2026-12-09",
-   "close": 47348.1406,
-   "d1": -0.12,
-   "d5": -10.26,
-   "d20": -24.83,
+   "close": 47511.4297,
+   "d1": 0.23,
+   "d5": -9.95,
+   "d20": -24.57,
    "d5_base": "2026-12-03",
    "d20_base": "2026-11-18",
-   "vs_sma50": -30.11,
-   "vs_sma200": -32.75,
+   "vs_sma50": -29.87,
+   "vs_sma200": -32.52,
    "high_52w": 87363.7578,
-   "vs_52w_high": -45.8,
-   "rsi14": 24.3,
-   "vol20_ann": 77.0,
+   "vs_52w_high": -45.62,
+   "rsi14": 24.7,
+   "vol20_ann": 77.1,
    "low20": 43018.3359,
    "high20": 61901.8203,
    "ind": {
-    "sma20": 56162.951,
-    "sma60": 70152.921,
-    "sma120": 74131.361,
-    "sma200": 70410.836,
-    "bb_upper": 68609.785,
-    "bb_lower": 43716.116,
+    "sma20": 56171.115,
+    "sma60": 70155.642,
+    "sma120": 74132.722,
+    "sma200": 70411.653,
+    "bb_upper": 68595.003,
+    "bb_lower": 43747.227,
     "daily": {
-     "macd": -5974.153,
-     "signal": -5229.317,
-     "hist": -744.836,
+     "macd": -5961.127,
+     "signal": -5226.712,
+     "hist": -734.415,
      "hist_last3": [
       -1113.37,
       -943.319,
-      -744.836
+      -734.415
      ],
-     "rsi14": 25.64,
-     "rsi14_ma14": 24.16,
-     "rsi7": 28.41
+     "rsi14": 26.03,
+     "rsi14_ma14": 24.18,
+     "rsi7": 29.09
     },
     "weekly": {
-     "macd": -5078.077,
-     "signal": -1618.54,
-     "hist": -3459.538,
+     "macd": -5065.051,
+     "signal": -1615.934,
+     "hist": -3449.117,
      "hist_last3": [
       -1841.788,
       -2973.11,
-      -3459.538
+      -3449.117
      ],
-     "rsi14": 27.2,
-     "rsi14_ma14": 47.1,
-     "rsi7": 15.46
+     "rsi14": 27.42,
+     "rsi14_ma14": 47.11,
+     "rsi7": 15.91
     },
-    "atr14": 3698.756,
+    "atr14": 3746.206,
     "vpvr_1y": {
      "poc": 63881.34,
      "vah": 79458.79,
@@ -1791,54 +1791,54 @@
   },
   "ETH-USD": {
    "date": "2026-12-09",
-   "close": 1426.1899,
-   "d1": -1.1,
-   "d5": -11.47,
-   "d20": -19.64,
+   "close": 1416.72,
+   "d1": -1.76,
+   "d5": -12.06,
+   "d20": -20.17,
    "d5_base": "2026-12-03",
    "d20_base": "2026-11-18",
-   "vs_sma50": -26.87,
-   "vs_sma200": -31.15,
+   "vs_sma50": -27.35,
+   "vs_sma200": -31.6,
    "high_52w": 2805.499,
-   "vs_52w_high": -49.16,
-   "rsi14": 26.7,
-   "vol20_ann": 67.6,
+   "vs_52w_high": -49.5,
+   "rsi14": 26.3,
+   "vol20_ann": 67.7,
    "low20": 1327.8859,
    "high20": 1755.1898,
    "ind": {
-    "sma20": 1606.259,
-    "sma60": 2033.061,
-    "sma120": 2244.819,
-    "sma200": 2071.315,
-    "bb_upper": 1847.318,
-    "bb_lower": 1365.2,
+    "sma20": 1605.786,
+    "sma60": 2032.903,
+    "sma120": 2244.74,
+    "sma200": 2071.267,
+    "bb_upper": 1848.29,
+    "bb_lower": 1363.281,
     "daily": {
-     "macd": -147.609,
-     "signal": -143.265,
-     "hist": -4.344,
+     "macd": -148.365,
+     "signal": -143.416,
+     "hist": -4.948,
      "hist_last3": [
       -9.708,
       -6.803,
-      -4.344
+      -4.948
      ],
-     "rsi14": 28.26,
-     "rsi14_ma14": 26.84,
-     "rsi7": 30.43
+     "rsi14": 27.85,
+     "rsi14_ma14": 26.81,
+     "rsi7": 29.6
     },
     "weekly": {
-     "macd": -173.21,
-     "signal": -67.761,
-     "hist": -105.449,
+     "macd": -173.965,
+     "signal": -67.912,
+     "hist": -106.053,
      "hist_last3": [
       -74.861,
       -96.816,
-      -105.449
+      -106.053
      ],
-     "rsi14": 28.41,
-     "rsi14_ma14": 46.37,
-     "rsi7": 14.78
+     "rsi14": 28.25,
+     "rsi14_ma14": 46.36,
+     "rsi7": 14.62
     },
-    "atr14": 106.505,
+    "atr14": 108.107,
     "vpvr_1y": {
      "poc": 2314.11,
      "vah": 2555.9,
@@ -1848,7 +1848,7 @@
   },
   "^SOX": {
    "date": "2026-12-08",
-   "close": 8933.8232,
+   "close": 8933.8203,
    "d1": -0.65,
    "d5": -9.61,
    "d20": -10.96,
@@ -1868,7 +1868,7 @@
     "sma120": 11592.499,
     "sma200": 10985.173,
     "bb_upper": 10636.991,
-    "bb_lower": 8420.143,
+    "bb_lower": 8420.142,
     "daily": {
      "macd": -380.589,
      "signal": -428.524,
@@ -1883,7 +1883,7 @@
      "rsi7": 39.54
     },
     "weekly": {
-     "macd": -508.732,
+     "macd": -508.733,
      "signal": -96.656,
      "hist": -412.076,
      "hist_last3": [
@@ -2674,10 +2674,10 @@
    "1H": {
     "summary": {
      "label": "매도",
-     "score": -0.245,
-     "sell": 12,
+     "score": -0.312,
+     "sell": 13,
      "neutral": 9,
-     "buy": 5
+     "buy": 4
     },
     "oscillators": {
      "label": "중립",
@@ -2700,11 +2700,11 @@
      }
     },
     "moving_averages": {
-     "label": "매도",
-     "score": -0.4,
-     "sell": 10,
+     "label": "적극 매도",
+     "score": -0.533,
+     "sell": 11,
      "neutral": 1,
-     "buy": 4,
+     "buy": 3,
      "detail": {
       "SMA10": 1,
       "EMA10": 1,
@@ -2719,7 +2719,7 @@
       "SMA200": -1,
       "EMA200": -1,
       "Ichimoku": 0,
-      "VWMA20": 1,
+      "VWMA20": -1,
       "HMA9": -1
      }
     }
@@ -3907,24 +3907,24 @@
    "1D": {
     "summary": {
      "label": "매수",
-     "score": 0.424,
-     "sell": 2,
+     "score": 0.467,
+     "sell": 1,
      "neutral": 10,
-     "buy": 14
+     "buy": 15
     },
     "oscillators": {
-     "label": "매수",
-     "score": 0.182,
-     "sell": 0,
+     "label": "중립",
+     "score": 0.0,
+     "sell": 1,
      "neutral": 9,
-     "buy": 2,
+     "buy": 1,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": 1,
+      "Mom10": -1,
       "MACD": 1,
       "StochRSI": 0,
       "W%R14": 0,
@@ -3934,10 +3934,10 @@
     },
     "moving_averages": {
      "label": "적극 매수",
-     "score": 0.667,
-     "sell": 2,
+     "score": 0.933,
+     "sell": 0,
      "neutral": 1,
-     "buy": 12,
+     "buy": 14,
      "detail": {
       "SMA10": 1,
       "EMA10": 1,
@@ -3949,8 +3949,8 @@
       "EMA50": 1,
       "SMA100": 1,
       "EMA100": 1,
-      "SMA200": -1,
-      "EMA200": -1,
+      "SMA200": 1,
+      "EMA200": 1,
       "Ichimoku": 0,
       "VWMA20": 1,
       "HMA9": 1
@@ -4346,25 +4346,25 @@
   "XLRE": {
    "1D": {
     "summary": {
-     "label": "적극 매수",
-     "score": 0.603,
-     "sell": 0,
-     "neutral": 9,
-     "buy": 17
+     "label": "매수",
+     "score": 0.4,
+     "sell": 2,
+     "neutral": 10,
+     "buy": 14
     },
     "oscillators": {
-     "label": "매수",
-     "score": 0.273,
-     "sell": 0,
-     "neutral": 8,
-     "buy": 3,
+     "label": "중립",
+     "score": 0.0,
+     "sell": 1,
+     "neutral": 9,
+     "buy": 1,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
-      "AO": 1,
-      "Mom10": 1,
+      "AO": 0,
+      "Mom10": -1,
       "MACD": 1,
       "StochRSI": 0,
       "W%R14": 0,
@@ -4374,10 +4374,10 @@
     },
     "moving_averages": {
      "label": "적극 매수",
-     "score": 0.933,
-     "sell": 0,
+     "score": 0.8,
+     "sell": 1,
      "neutral": 1,
-     "buy": 14,
+     "buy": 13,
      "detail": {
       "SMA10": 1,
       "EMA10": 1,
@@ -4393,7 +4393,7 @@
       "EMA200": 1,
       "Ichimoku": 0,
       "VWMA20": 1,
-      "HMA9": 1
+      "HMA9": -1
      }
     }
    }
@@ -5956,25 +5956,25 @@
   "DX-Y.NYB": {
    "1D": {
     "summary": {
-     "label": "매수",
-     "score": 0.429,
-     "sell": 2,
-     "neutral": 9,
-     "buy": 14
-    },
-    "oscillators": {
-     "label": "중립",
-     "score": 0.0,
+     "label": "적극 매수",
+     "score": 0.519,
      "sell": 1,
      "neutral": 9,
-     "buy": 1,
+     "buy": 15
+    },
+    "oscillators": {
+     "label": "매수",
+     "score": 0.182,
+     "sell": 0,
+     "neutral": 9,
+     "buy": 2,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": -1,
+      "Mom10": 1,
       "MACD": 1,
       "StochRSI": 0,
       "W%R14": 0,
@@ -6011,27 +6011,27 @@
    "1D": {
     "summary": {
      "label": "매도",
-     "score": -0.212,
+     "score": -0.167,
      "sell": 12,
-     "neutral": 8,
-     "buy": 6
+     "neutral": 7,
+     "buy": 7
     },
     "oscillators": {
      "label": "중립",
-     "score": -0.091,
+     "score": 0.0,
      "sell": 2,
-     "neutral": 8,
-     "buy": 1,
+     "neutral": 7,
+     "buy": 2,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": -1,
+      "Mom10": 1,
       "MACD": 1,
       "StochRSI": 0,
-      "W%R14": 0,
+      "W%R14": -1,
       "BBPower": -1,
       "UO": 0
      }
@@ -6066,24 +6066,24 @@
    "1D": {
     "summary": {
      "label": "매도",
-     "score": -0.376,
-     "sell": 14,
-     "neutral": 10,
+     "score": -0.445,
+     "sell": 15,
+     "neutral": 9,
      "buy": 2
     },
     "oscillators": {
-     "label": "매수",
-     "score": 0.182,
-     "sell": 0,
-     "neutral": 9,
-     "buy": 2,
+     "label": "중립",
+     "score": -0.091,
+     "sell": 2,
+     "neutral": 8,
+     "buy": 1,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
-      "AO": 0,
-      "Mom10": 1,
+      "AO": -1,
+      "Mom10": -1,
       "MACD": 1,
       "StochRSI": 0,
       "W%R14": 0,
@@ -6093,10 +6093,10 @@
     },
     "moving_averages": {
      "label": "적극 매도",
-     "score": -0.933,
-     "sell": 14,
+     "score": -0.8,
+     "sell": 13,
      "neutral": 1,
-     "buy": 0,
+     "buy": 1,
      "detail": {
       "SMA10": -1,
       "EMA10": -1,
@@ -6112,7 +6112,7 @@
       "EMA200": -1,
       "Ichimoku": 0,
       "VWMA20": -1,
-      "HMA9": -1
+      "HMA9": 1
      }
     }
    }
@@ -6121,19 +6121,19 @@
    "1D": {
     "summary": {
      "label": "매도",
-     "score": -0.388,
+     "score": -0.342,
      "sell": 15,
-     "neutral": 8,
-     "buy": 3
+     "neutral": 7,
+     "buy": 4
     },
     "oscillators": {
-     "label": "중립",
-     "score": 0.091,
+     "label": "매수",
+     "score": 0.182,
      "sell": 1,
-     "neutral": 8,
-     "buy": 2,
+     "neutral": 7,
+     "buy": 3,
      "detail": {
-      "RSI14": 0,
+      "RSI14": 1,
       "Stoch": 0,
       "CCI20": 1,
       "ADX14": 0,
@@ -6175,22 +6175,22 @@
   "ETH-USD": {
    "1D": {
     "summary": {
-     "label": "매도",
-     "score": -0.479,
+     "label": "적극 매도",
+     "score": -0.524,
      "sell": 16,
-     "neutral": 8,
-     "buy": 2
+     "neutral": 9,
+     "buy": 1
     },
     "oscillators": {
-     "label": "중립",
-     "score": -0.091,
+     "label": "매도",
+     "score": -0.182,
      "sell": 2,
-     "neutral": 8,
-     "buy": 1,
+     "neutral": 9,
+     "buy": 0,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
-      "CCI20": 1,
+      "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
       "Mom10": -1,
@@ -6338,10 +6338,63 @@
    "1H": {
     "summary": {
      "label": "매도",
-     "score": -0.245,
-     "sell": 12,
+     "score": -0.424,
+     "sell": 14,
+     "neutral": 10,
+     "buy": 2
+    },
+    "oscillators": {
+     "label": "매도",
+     "score": -0.182,
+     "sell": 2,
      "neutral": 9,
-     "buy": 5
+     "buy": 0,
+     "detail": {
+      "RSI14": 0,
+      "Stoch": 0,
+      "CCI20": 0,
+      "ADX14": 0,
+      "AO": 0,
+      "Mom10": -1,
+      "MACD": -1,
+      "StochRSI": 0,
+      "W%R14": 0,
+      "BBPower": 0,
+      "UO": 0
+     }
+    },
+    "moving_averages": {
+     "label": "적극 매도",
+     "score": -0.667,
+     "sell": 12,
+     "neutral": 1,
+     "buy": 2,
+     "detail": {
+      "SMA10": -1,
+      "EMA10": -1,
+      "SMA20": -1,
+      "EMA20": -1,
+      "SMA30": -1,
+      "EMA30": -1,
+      "SMA50": -1,
+      "EMA50": -1,
+      "SMA100": 1,
+      "EMA100": 1,
+      "SMA200": -1,
+      "EMA200": -1,
+      "Ichimoku": 0,
+      "VWMA20": -1,
+      "HMA9": -1
+     }
+    }
+   },
+   "4H": {
+    "summary": {
+     "label": "매도",
+     "score": -0.179,
+     "sell": 11,
+     "neutral": 9,
+     "buy": 6
     },
     "oscillators": {
      "label": "중립",
@@ -6355,73 +6408,20 @@
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": 1,
+      "Mom10": -1,
       "MACD": -1,
       "StochRSI": 0,
       "W%R14": 0,
-      "BBPower": -1,
+      "BBPower": 1,
       "UO": 0
      }
     },
     "moving_averages": {
      "label": "매도",
-     "score": -0.4,
-     "sell": 10,
+     "score": -0.267,
+     "sell": 9,
      "neutral": 1,
-     "buy": 4,
-     "detail": {
-      "SMA10": 1,
-      "EMA10": -1,
-      "SMA20": -1,
-      "EMA20": -1,
-      "SMA30": -1,
-      "EMA30": -1,
-      "SMA50": -1,
-      "EMA50": 1,
-      "SMA100": 1,
-      "EMA100": 1,
-      "SMA200": -1,
-      "EMA200": -1,
-      "Ichimoku": 0,
-      "VWMA20": -1,
-      "HMA9": -1
-     }
-    }
-   },
-   "4H": {
-    "summary": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 8,
-     "neutral": 10,
-     "buy": 8
-    },
-    "oscillators": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 1,
-     "neutral": 9,
-     "buy": 1,
-     "detail": {
-      "RSI14": 0,
-      "Stoch": 0,
-      "CCI20": 0,
-      "ADX14": 0,
-      "AO": 0,
-      "Mom10": -1,
-      "MACD": 1,
-      "StochRSI": 0,
-      "W%R14": 0,
-      "BBPower": 0,
-      "UO": 0
-     }
-    },
-    "moving_averages": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 7,
-     "neutral": 1,
-     "buy": 7,
+     "buy": 5,
      "detail": {
       "SMA10": -1,
       "EMA10": -1,
@@ -6436,8 +6436,8 @@
       "SMA200": -1,
       "EMA200": -1,
       "Ichimoku": 0,
-      "VWMA20": 1,
-      "HMA9": 1
+      "VWMA20": -1,
+      "HMA9": -1
      }
     }
    },
@@ -6499,17 +6499,17 @@
    "1W": {
     "summary": {
      "label": "중립",
-     "score": -0.042,
+     "score": -0.088,
      "sell": 10,
-     "neutral": 8,
-     "buy": 8
+     "neutral": 9,
+     "buy": 7
     },
     "oscillators": {
-     "label": "매수",
-     "score": 0.182,
+     "label": "중립",
+     "score": 0.091,
      "sell": 1,
-     "neutral": 7,
-     "buy": 3,
+     "neutral": 8,
+     "buy": 2,
      "detail": {
       "RSI14": 0,
       "Stoch": 1,
@@ -6518,7 +6518,7 @@
       "AO": 0,
       "Mom10": 1,
       "MACD": -1,
-      "StochRSI": 1,
+      "StochRSI": 0,
       "W%R14": 0,
       "BBPower": 0,
       "UO": 0
@@ -6552,37 +6552,37 @@
    "1H": {
     "summary": {
      "label": "매도",
-     "score": -0.467,
-     "sell": 16,
-     "neutral": 8,
-     "buy": 2
+     "score": -0.491,
+     "sell": 15,
+     "neutral": 10,
+     "buy": 1
     },
     "oscillators": {
-     "label": "중립",
-     "score": 0.0,
+     "label": "매도",
+     "score": -0.182,
      "sell": 2,
-     "neutral": 7,
-     "buy": 2,
+     "neutral": 9,
+     "buy": 0,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
-      "AO": -1,
-      "Mom10": 1,
+      "AO": 0,
+      "Mom10": -1,
       "MACD": -1,
       "StochRSI": 0,
-      "W%R14": 1,
+      "W%R14": 0,
       "BBPower": 0,
       "UO": 0
      }
     },
     "moving_averages": {
      "label": "적극 매도",
-     "score": -0.933,
-     "sell": 14,
+     "score": -0.8,
+     "sell": 13,
      "neutral": 1,
-     "buy": 0,
+     "buy": 1,
      "detail": {
       "SMA10": -1,
       "EMA10": -1,
@@ -6598,7 +6598,7 @@
       "EMA200": -1,
       "Ichimoku": 0,
       "VWMA20": -1,
-      "HMA9": -1
+      "HMA9": 1
      }
     }
    },
@@ -6713,24 +6713,24 @@
    "1W": {
     "summary": {
      "label": "매도",
-     "score": -0.133,
-     "sell": 10,
+     "score": -0.224,
+     "sell": 11,
      "neutral": 10,
-     "buy": 6
+     "buy": 5
     },
     "oscillators": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 1,
+     "label": "매도",
+     "score": -0.182,
+     "sell": 2,
      "neutral": 9,
-     "buy": 1,
+     "buy": 0,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": 1,
+      "Mom10": -1,
       "MACD": -1,
       "StochRSI": 0,
       "W%R14": 0,
@@ -6766,63 +6766,10 @@
    "1H": {
     "summary": {
      "label": "매도",
-     "score": -0.267,
-     "sell": 12,
+     "score": -0.424,
+     "sell": 14,
      "neutral": 10,
-     "buy": 4
-    },
-    "oscillators": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 1,
-     "neutral": 9,
-     "buy": 1,
-     "detail": {
-      "RSI14": 0,
-      "Stoch": 0,
-      "CCI20": 0,
-      "ADX14": 0,
-      "AO": 0,
-      "Mom10": 1,
-      "MACD": -1,
-      "StochRSI": 0,
-      "W%R14": 0,
-      "BBPower": 0,
-      "UO": 0
-     }
-    },
-    "moving_averages": {
-     "label": "적극 매도",
-     "score": -0.533,
-     "sell": 11,
-     "neutral": 1,
-     "buy": 3,
-     "detail": {
-      "SMA10": 1,
-      "EMA10": -1,
-      "SMA20": -1,
-      "EMA20": -1,
-      "SMA30": -1,
-      "EMA30": -1,
-      "SMA50": -1,
-      "EMA50": -1,
-      "SMA100": 1,
-      "EMA100": 1,
-      "SMA200": -1,
-      "EMA200": -1,
-      "Ichimoku": 0,
-      "VWMA20": -1,
-      "HMA9": -1
-     }
-    }
-   },
-   "4H": {
-    "summary": {
-     "label": "중립",
-     "score": -0.091,
-     "sell": 9,
-     "neutral": 10,
-     "buy": 7
+     "buy": 2
     },
     "oscillators": {
      "label": "매도",
@@ -6845,11 +6792,64 @@
      }
     },
     "moving_averages": {
-     "label": "중립",
-     "score": 0.0,
-     "sell": 7,
+     "label": "적극 매도",
+     "score": -0.667,
+     "sell": 12,
      "neutral": 1,
-     "buy": 7,
+     "buy": 2,
+     "detail": {
+      "SMA10": -1,
+      "EMA10": -1,
+      "SMA20": -1,
+      "EMA20": -1,
+      "SMA30": -1,
+      "EMA30": -1,
+      "SMA50": -1,
+      "EMA50": -1,
+      "SMA100": 1,
+      "EMA100": 1,
+      "SMA200": -1,
+      "EMA200": -1,
+      "Ichimoku": 0,
+      "VWMA20": -1,
+      "HMA9": -1
+     }
+    }
+   },
+   "4H": {
+    "summary": {
+     "label": "중립",
+     "score": -0.088,
+     "sell": 10,
+     "neutral": 9,
+     "buy": 7
+    },
+    "oscillators": {
+     "label": "중립",
+     "score": 0.091,
+     "sell": 1,
+     "neutral": 8,
+     "buy": 2,
+     "detail": {
+      "RSI14": 0,
+      "Stoch": 0,
+      "CCI20": 0,
+      "ADX14": 0,
+      "AO": 0,
+      "Mom10": 1,
+      "MACD": -1,
+      "StochRSI": 0,
+      "W%R14": 0,
+      "BBPower": 1,
+      "UO": 0
+     }
+    },
+    "moving_averages": {
+     "label": "매도",
+     "score": -0.267,
+     "sell": 9,
+     "neutral": 1,
+     "buy": 5,
      "detail": {
       "SMA10": -1,
       "EMA10": -1,
@@ -6864,8 +6864,8 @@
       "SMA200": -1,
       "EMA200": -1,
       "Ichimoku": 0,
-      "VWMA20": 1,
-      "HMA9": 1
+      "VWMA20": -1,
+      "HMA9": -1
      }
     }
    },
@@ -6979,46 +6979,46 @@
    },
    "1H": {
     "summary": {
-     "label": "중립",
-     "score": -0.021,
-     "sell": 9,
+     "label": "매도",
+     "score": -0.403,
+     "sell": 14,
      "neutral": 9,
-     "buy": 8
+     "buy": 3
     },
     "oscillators": {
-     "label": "중립",
-     "score": 0.091,
-     "sell": 1,
+     "label": "매도",
+     "score": -0.273,
+     "sell": 3,
      "neutral": 8,
-     "buy": 2,
+     "buy": 0,
      "detail": {
       "RSI14": 0,
-      "Stoch": 0,
+      "Stoch": -1,
       "CCI20": 0,
       "ADX14": 0,
       "AO": 0,
-      "Mom10": 1,
+      "Mom10": -1,
       "MACD": -1,
       "StochRSI": 0,
       "W%R14": 0,
-      "BBPower": 1,
+      "BBPower": 0,
       "UO": 0
      }
     },
     "moving_averages": {
-     "label": "매도",
-     "score": -0.133,
-     "sell": 8,
+     "label": "적극 매도",
+     "score": -0.533,
+     "sell": 11,
      "neutral": 1,
-     "buy": 6,
+     "buy": 3,
      "detail": {
-      "SMA10": 1,
-      "EMA10": 1,
+      "SMA10": -1,
+      "EMA10": -1,
       "SMA20": -1,
       "EMA20": -1,
       "SMA30": -1,
       "EMA30": -1,
-      "SMA50": 1,
+      "SMA50": -1,
       "EMA50": 1,
       "SMA100": 1,
       "EMA100": 1,
@@ -7032,54 +7032,54 @@
    },
    "4H": {
     "summary": {
-     "label": "매수",
-     "score": 0.133,
-     "sell": 6,
-     "neutral": 10,
-     "buy": 10
+     "label": "중립",
+     "score": 0.024,
+     "sell": 9,
+     "neutral": 8,
+     "buy": 9
     },
     "oscillators": {
-     "label": "중립",
-     "score": 0.0,
+     "label": "매수",
+     "score": 0.182,
      "sell": 1,
-     "neutral": 9,
-     "buy": 1,
+     "neutral": 7,
+     "buy": 3,
      "detail": {
       "RSI14": 0,
       "Stoch": 0,
       "CCI20": 0,
       "ADX14": 0,
-      "AO": 0,
+      "AO": 1,
       "Mom10": -1,
       "MACD": 1,
       "StochRSI": 0,
       "W%R14": 0,
-      "BBPower": 0,
+      "BBPower": 1,
       "UO": 0
      }
     },
     "moving_averages": {
-     "label": "매수",
-     "score": 0.267,
-     "sell": 5,
+     "label": "매도",
+     "score": -0.133,
+     "sell": 8,
      "neutral": 1,
-     "buy": 9,
+     "buy": 6,
      "detail": {
       "SMA10": -1,
-      "EMA10": 1,
+      "EMA10": -1,
       "SMA20": 1,
       "EMA20": 1,
       "SMA30": 1,
       "EMA30": 1,
       "SMA50": 1,
-      "EMA50": 1,
+      "EMA50": -1,
       "SMA100": -1,
       "EMA100": -1,
       "SMA200": -1,
       "EMA200": -1,
       "Ichimoku": 0,
       "VWMA20": 1,
-      "HMA9": 1
+      "HMA9": -1
      }
     }
    },
