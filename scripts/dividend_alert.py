@@ -98,9 +98,8 @@ def fetch_amounts(y, m, amounts):
             continue
         want = tag + e["kind"]
         m_ = None
-        for mm in re.finditer(r"no=(\d+)", html):
-            seg = html[max(0, mm.start() - 600): mm.end() + 600]
-            if want in seg and "분배금 공지" in seg:
+        for mm in re.finditer(r'notice-view\.do\?no=(\d+)"[^>]*>\s*<h3[^>]*>([^<]+)</h3>', html):
+            if want in mm.group(2) and "분배금 공지" in mm.group(2):
                 m_ = mm.group(1)
                 break
         if os.environ.get("TEST_YM"):
@@ -111,7 +110,7 @@ def fetch_amounts(y, m, amounts):
         try:
             page = re.sub(r"<[^>]+>", " ", get(f"https://www.samsungfund.com/etf/lounge/notice-view.do?no={m_}"))
             page = re.sub(r"\s+", " ", page)
-            r = re.search(re.escape(e["code"]) + r"\s*\|?\s*[^|0-9]{2,60}?\s*\|?\s*([0-9.]+)\s*\|?\s*([0-9,]+)", page)
+            r = re.search(re.escape(e["code"]) + r"\s+\S.{0,80}?\s(\d+\.\d+)\s+([\d,]+)\b", page)
             if os.environ.get("TEST_YM"):
                 j = page.find(e["code"])
                 print("본문:", e["code"], page[j - 50: j + 150] if j >= 0 else "코드 없음")
