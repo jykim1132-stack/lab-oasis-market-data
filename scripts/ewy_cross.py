@@ -209,7 +209,14 @@ def main():
             # 최근 35봉 중 주간거래 실데이터가 없어 근사로 채운 봉이 있으면 표시
             approx = sum(1 for x in seq[-35:] if not x[2])
             tag = f" (주간거래 {approx}봉 근사)" if approx else ""
-            alerts.append(f"EWY {TF_NAME[tf]}{tag} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']} · 봉 {bar_time}")
+            # 봉 마감 시각과 발송 시각·지연을 같이 적는다(사장님 요청 2026-12-11)
+            start = seq[-1][0]
+            end = start + {"1h": timedelta(hours=1), "4h": timedelta(hours=4)}.get(tf, timedelta(0))
+            now_k = datetime.now(KST)
+            delay = int((now_k - end.astimezone(KST)).total_seconds() // 60)
+            when = (f"봉 {start.astimezone(KST).strftime('%m/%d %H:%M')}~{end.astimezone(KST).strftime('%H:%M')} KST 마감" if tf in ("1h", "4h")
+                    else f"{'일봉' if tf == '1d' else '주봉'} 마감 {end.astimezone(KST).strftime('%m/%d %H:%M')} KST")
+            alerts.append(f"EWY {TF_NAME[tf]}{tag} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']}\n⏱ {when} → 발송 {now_k.strftime('%m/%d %H:%M')} KST ({delay}분 뒤)")
         state["tf"][tf] = entry
     # 점검용: 최근 4시간봉 30개(시작 KST, 종가)
     state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2), "실" if r else "근사"] for t, c, r in data.get("4h", [])[-30:]]
