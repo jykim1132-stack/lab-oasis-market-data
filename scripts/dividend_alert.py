@@ -24,6 +24,41 @@ WD = "월화수목금토일"
 _HOL = holidays.financial_holidays("XKRX", years=range(2025, 2031))
 
 
+def holdings():
+    """Secrets DIVIDEND_HOLDINGS(예: 498400:476,0219E0:1206)에서 보유 수량을 읽는다. 공개 저장소라 파일에 적지 않는다."""
+    out = {}
+    for part in (os.environ.get("DIVIDEND_HOLDINGS") or "").split(","):
+        if ":" in part:
+            k, v = part.split(":", 1)
+            try:
+                out[k.strip()] = int(v.strip())
+            except ValueError:
+                pass
+    return out
+
+
+def est_amount(code, y, m, amounts):
+    """이번 달 공지 금액, 없으면 직전 달 금액(추정)."""
+    a = amounts.get(f"{y}-{m:02d}-{code}")
+    if a:
+        return int(a["amount"].replace(",", "")), False
+    py, pm = (y - 1, 12) if m == 1 else (y, m - 1)
+    a = amounts.get(f"{py}-{pm:02d}-{code}")
+    return (int(a["amount"].replace(",", "")), True) if a else (None, None)
+
+
+def expected_line(code, y, m, amounts):
+    qty = holdings().get(code)
+    if not qty:
+        return None
+    per, guess = est_amount(code, y, m, amounts)
+    if per is None:
+        return f"· 보유 {qty:,}주 — 예상 금액은 분배금 공지 후 계산"
+    gross = per * qty
+    tag = f"직전 달 {per}원 기준 추정" if guess else f"공지 {per}원 확정"
+    return f"· 보유 {qty:,}주 → 예상 입금 {gross:,}원(세전, {tag}) · 전액 과세여도 {int(gross * 0.846):,}원 이상"
+
+
 def is_bd(d):
     return d.weekday() < 5 and d not in _HOL
 
@@ -74,7 +109,19 @@ def month_text(y, m, amounts):
                   f"· 분배락일: {f(s['ex'])} — 이날 사면 이번 달 배당 없음",
                   f"· 입금 예정: {f(s['pay'])} 무렵 (늦으면 기준일 {f(s['record'])} 후 7영업일 안)",
                   f"· 1주당 분배금: {amt['amount']}원 (분배율 {amt['rate']}%)" if amt else "· 1주당 분배금: 운용사 공지 전 (공지 나오면 알려 드림)"]
-    lines.append("\n(일정 안내이며 매매 권유가 아닙니다)")
+        el = expected_line(e["code"], y, m, amounts)
+        if el:
+            lines.append(el)
+    tot, any_guess = 0, False
+    for e in ETFS:
+        q = holdings().get(e["code"])
+        per, guess = est_amount(e["code"], y, m, amounts)
+        if q and per:
+            tot += q * per
+            any_guess = any_guess or guess
+    if tot:
+        lines.append(f"\n💰 이번 달 예상 합계: {tot:,}원(세전{', 일부 추정' if any_guess else ''})")
+    lines.append("\n(일정 안내이며 매매 권유가 아닙니다. 분배금 중 옵션 프리미엄 부분은 비과세라 실제 세금은 15.4%보다 적을 수 있습니다)")
     return "\n".join(lines)
 
 
@@ -164,6 +211,8 @@ def main():
         fetch_amounts(ty, tm, tmp)
         print("공지 점검:", tmp)
         return
+    py, pm = (y - 1, 12) if m == 1 else (y, m - 1)
+    fetch_amounts(py, pm, st["amounts"])
     fetch_amounts(y, m, st["amounts"])
 
     def once(key, text):
@@ -188,9 +237,9 @@ def main():
             if today == s["last_buy"]:
                 once(k + "-d0", f"🔔 오늘 {f(s['last_buy'])}이 {e['name']} 마지막 매수일입니다. 오늘 장 마감까지 갖고 있으면 이번 달 배당을 받습니다.\n({amt_t})")
             if amt and today <= s["pay"]:
-                once(k + "-amt", f"💰 {e['name']} {m}월 분배금이 공지됐습니다: 1주당 {amt['amount']}원 (분배율 {amt['rate']}%)\n입금 {f(s['pay'])} 무렵 예정")
+                once(k + "-amt", f"💰 {e['name']} {m}월 분배금이 공지됐습니다: 1주당 {amt['amount']}원 (분배율 {amt['rate']}%)\n입금 {f(s['pay'])} 무렵 예정" + ("\n" + expected_line(e["code"], y, m, st["amounts"]) if expected_line(e["code"], y, m, st["amounts"]) else ""))
             if today == s["pay"]:
-                once(k + "-pay", f"💵 오늘 {f(s['pay'])} {e['name']} 분배금 입금 예정일입니다. ({amt_t})\n오늘 안 들어오면 며칠 더 걸릴 수 있어요(기준일 후 7영업일 안).")
+                once(k + "-pay", f"💵 오늘 {f(s['pay'])} {e['name']} 분배금 입금 예정일입니다. ({amt_t})" + ("\n" + expected_line(e["code"], y, m, st["amounts"]) if expected_line(e["code"], y, m, st["amounts"]) else "") + f"\n오늘 안 들어오면 며칠 더 걸릴 수 있어요(기준일 후 7영업일 안).")
 
     if os.environ.get("SEND_PREVIEW") == "true":
         msgs.append((None, month_text(y, m, st["amounts"])))
