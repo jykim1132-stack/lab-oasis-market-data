@@ -70,6 +70,7 @@ jobs:
           git pull --rebase -q && git push
       # 예약 실행(또는 loop 입력)일 때: 시작 후 약 5시간 반 동안 매시 4·19·34·49분에 반복. 스냅샷은 30분마다
       - name: loop
+        id: loop
         if: github.event_name == 'schedule' || inputs.loop
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
@@ -103,7 +104,7 @@ jobs:
         if: always() && steps.loop.conclusion != 'skipped'
         run: |
           now=$(sha256sum ~/.cache/kis/token.enc 2>/dev/null | cut -c1-16)
-          [ -n "$now" ] && [ "$now" != "$TOKEN0" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
+          [ -n "$now" ] && [ -n "$TOKEN0" ] && [ "$now" != "$TOKEN0" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || true
       - name: save KIS token (loop)
         if: always() && steps.tok.outputs.changed == 'true'
         uses: actions/cache/save@v4
