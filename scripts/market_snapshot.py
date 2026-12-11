@@ -236,7 +236,7 @@ def section(title, info):
     L = [f"## {title} — {info['price']} ({info['price_note']})"]
     if info.get("krw"):
         k = info["krw"]
-        L.append(f"직전 종가 대비 {k['ewy_pct']:+.2f}% · 원/달러 {k['usdkrw_pct']:+.2f}% → 원화 환산 {k['krw_pct']:+.2f}%")
+        L.append(f"직전 종가 대비 {k['ewy_pct']:+.2f}% · 원/달러 {k['usdkrw_ref']}→{k['usdkrw_now']} ({k['usdkrw_pct']:+.2f}%, EWY 직전 종가 시각 기준) → 원화 환산 {k['krw_pct']:+.2f}%")
     elif info.get("chg_pct") is not None:
         L.append(f"직전 종가 대비 {info['chg_pct']:+.2f}%")
     L += ["", "| 봉 | MACD(12,26,9) | 히스토 | 최근 크로스(KST) | RSI14 |", "|---|---|---|---|---|"]
@@ -298,12 +298,21 @@ def main():
         dl = daily_levels(dates, o, h, l, c, price, live)
         wd, wc = weekly(dates, c)
         ewy_pct = pct(price, ref_close)
-        krw = snap["quotes"].get("KRW=X", {})
         k = None
-        if ewy_pct is not None and krw.get("chg_pct") is not None:
-            k = {"ewy_pct": ewy_pct, "usdkrw_pct": krw["chg_pct"],
-                 "krw_pct": round(((1 + ewy_pct / 100) * (1 + krw["chg_pct"] / 100) - 1) * 100, 2),
-                 "note": "원/달러 등락은 Yahoo KRW=X 일봉 최근값 기준"}
+        try:  # 원/달러: EWY 직전 종가 시각(16:00 ET)의 환율 → 지금 환율 (Yahoo KRW=X 60분봉)
+            fx = yf.download("KRW=X", period="7d", interval="60m", auto_adjust=False, progress=False)["Close"].dropna()
+            fx = fx.iloc[:, 0] if hasattr(fx, "columns") else fx
+            ref_d = dates[-2] if live else dates[-1]
+            ref_t = datetime.strptime(ref_d, "%Y-%m-%d").replace(hour=16, tzinfo=ET)
+            before = fx[[t.to_pydatetime() <= ref_t for t in fx.index]]
+            fx_ref, fx_now = float(before.iloc[-1]), float(fx.iloc[-1])
+            fx_pct = pct(fx_now, fx_ref)
+            k = {"ewy_pct": ewy_pct, "usdkrw_pct": fx_pct,
+                 "krw_pct": round(((1 + ewy_pct / 100) * (1 + fx_pct / 100) - 1) * 100, 2),
+                 "usdkrw_ref": round(fx_ref, 2), "usdkrw_now": round(fx_now, 2),
+                 "note": f"원/달러는 EWY 직전 종가 시각({ref_d} 16:00 ET) 값 {fx_ref:.2f} → 최근 {fx_now:.2f} (Yahoo KRW=X 60분봉)"}
+        except Exception as e:
+            errors.append(f"원화 환산: {e.__class__.__name__}")
         snap["focus"]["EWY"] = {"price": round(price, 2), "price_note": note, "krw": k, "daily": dl,
                                 "tf": {**intr, "1d": tf_pack(dates, c), "1w": tf_pack(wd, wc)},
                                 "tf_note": "1h·4h는 마감된 봉(24시간: 주간거래는 한투 실데이터, 빈 구간은 직전가 근사). 일·주는 최신 일봉 포함(장중이면 진행 중 값)"}
@@ -350,7 +359,7 @@ def main():
         L.append("- 등록된 일정 없음(data/events.json 기준)")
     if errors:
         L += ["", "⚠️ 수집 오류: " + "; ".join(errors)]
-    L += ["", "출처: Yahoo Finance(yfinance), 한국투자증권 Open API(EWY 주간거래), data/events.json. 상태 '최근값'은 24시간 시세의 수집 시점 값."]
+    L += ["", "출처: Yahoo Finance(yfinance), 한국투자증권 Open API(EWY 주간거래), data/events.json. 상태 '최근값'은 24시간 시세의 수집 시점 값. 환율·지수류 '직전 대비'는 Yahoo 일봉 행 기준이라 다른 출처(예: Twelve Data)와 다를 수 있음."]
     open(os.path.join(ROOT, "snapshot.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L[:12]))
 
