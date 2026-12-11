@@ -1,0 +1,289 @@
+{
+ "note": "주요 일정. 공식 출처에서 확인한 것만. 시각은 KST 기준(가능할 때), 원문 시각도 같이.",
+ "updated": "2026-12-11",
+ "events": [
+  {
+   "date": "2026-12-18",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "OPEX_US",
+   "title": "미국 옵션 만기(12월, 분기 쿼드러플 위칭)",
+   "source": "규칙: 매월 셋째 금요일 (OCC/거래소 규정); NYSE 휴장일(12/25,1/1,1/18,2/15,3/26)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2026-12-24",
+   "time_local": "13:00 ET 조기 마감",
+   "kst": "2026-12-25 03:00",
+   "region": "US",
+   "type": "EARLY_CLOSE_US",
+   "title": "NYSE 조기 마감(13:00 ET, 옵션 13:15)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  },
+  {
+   "date": "2026-12-25",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 휴장(성탄절)",
+   "source": "규칙: 관공서의 공휴일에 관한 규정상 12월 25일 공휴일 → KRX 휴장 (2026 공식 페이지 직접 확인은 못 함)"
+  },
+  {
+   "date": "2026-12-25",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "HOLIDAY_US",
+   "title": "NYSE 휴장(크리스마스)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  },
+  {
+   "date": "2026-12-31",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 연말 휴장",
+   "source": "https://global.krx.co.kr/contents/GLB/01/0109/0109000000/guide_to_trading_in_the_korean_stock_market.pdf (연말 휴장 규칙; 12/31 목요일)"
+  },
+  {
+   "date": "2027-01-01",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 휴장(신정)",
+   "source": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474 (우주항공청 2027년 월력요항, 2026-06-29) + KRX 휴장 규칙: 관공서 공휴일 휴장"
+  },
+  {
+   "date": "2027-01-01",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "HOLIDAY_US",
+   "title": "NYSE 휴장(새해)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  },
+  {
+   "date": "2027-01-08",
+   "time_local": "08:30 ET",
+   "kst": "2027-01-08 22:30",
+   "region": "US",
+   "type": "JOBS",
+   "title": "미국 12월 고용보고서",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-01-13",
+   "time_local": "08:30 ET",
+   "kst": "2027-01-13 22:30",
+   "region": "US",
+   "type": "CPI",
+   "title": "미국 12월 CPI 발표",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-01-14",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "OPEX_KR",
+   "title": "코스피200 옵션 만기(1월)",
+   "source": "규칙: 결제월 두 번째 목요일, 휴장일이면 직전 거래일 (KRX 파생상품시장 업무규정); KRX 휴장일(1/1, 2/8, 2/9, 3/1)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-01-15",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "OPEX_US",
+   "title": "미국 월물 옵션 만기(1월)",
+   "source": "규칙: 매월 셋째 금요일 (OCC/거래소 규정); NYSE 휴장일(12/25,1/1,1/18,2/15,3/26)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-01-18",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "HOLIDAY_US",
+   "title": "NYSE 휴장(마틴 루터 킹 데이)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  },
+  {
+   "date": "2027-01-27",
+   "time_local": "14:00 ET",
+   "kst": "2027-01-28 04:00",
+   "region": "US",
+   "type": "FOMC",
+   "title": "FOMC 금리 결정(성명)",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (1/26-27, 3/16-17*; *=SEP)"
+  },
+  {
+   "date": "2027-02-05",
+   "time_local": "08:30 ET",
+   "kst": "2027-02-05 22:30",
+   "region": "US",
+   "type": "JOBS",
+   "title": "미국 1월 고용보고서",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-02-08",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 휴장(설 연휴)",
+   "source": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474 (우주항공청 2027년 월력요항, 2026-06-29) + KRX 휴장 규칙: 관공서 공휴일 휴장 (설 연휴 2/6~2/8, 2/7 설날)"
+  },
+  {
+   "date": "2027-02-09",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 휴장(설 대체공휴일)",
+   "source": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474 (우주항공청 2027년 월력요항, 2026-06-29) + KRX 휴장 규칙: 관공서 공휴일 휴장 (연휴 2/6~2/9, 대체공휴일 포함 → 평일 2/9)"
+  },
+  {
+   "date": "2027-02-09",
+   "time_local": null,
+   "kst": null,
+   "region": "GLOBAL",
+   "type": "MSCI",
+   "title": "MSCI 2월 분기 리뷰 발표",
+   "source": "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf"
+  },
+  {
+   "date": "2027-02-11",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "OPEX_KR",
+   "title": "코스피200 옵션 만기(2월)",
+   "source": "규칙: 결제월 두 번째 목요일, 휴장일이면 직전 거래일 (KRX 파생상품시장 업무규정); KRX 휴장일(1/1, 2/8, 2/9, 3/1)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-02-11",
+   "time_local": "08:30 ET",
+   "kst": "2027-02-11 22:30",
+   "region": "US",
+   "type": "CPI",
+   "title": "미국 1월 CPI 발표",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-02-15",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "HOLIDAY_US",
+   "title": "NYSE 휴장(대통령의 날)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  },
+  {
+   "date": "2027-02-19",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "OPEX_US",
+   "title": "미국 월물 옵션 만기(2월)",
+   "source": "규칙: 매월 셋째 금요일 (OCC/거래소 규정); NYSE 휴장일(12/25,1/1,1/18,2/15,3/26)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-03-01",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "HOLIDAY_KR",
+   "title": "KRX 휴장(삼일절)",
+   "source": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474 (우주항공청 2027년 월력요항, 2026-06-29) + KRX 휴장 규칙: 관공서 공휴일 휴장"
+  },
+  {
+   "date": "2027-03-01",
+   "time_local": null,
+   "kst": null,
+   "region": "GLOBAL",
+   "type": "MSCI",
+   "title": "MSCI 2월 리뷰 적용일(effective)",
+   "source": "https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf"
+  },
+  {
+   "date": "2027-03-05",
+   "time_local": "08:30 ET",
+   "kst": "2027-03-05 22:30",
+   "region": "US",
+   "type": "JOBS",
+   "title": "미국 2월 고용보고서",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-03-10",
+   "time_local": "08:30 ET",
+   "kst": "2027-03-10 22:30",
+   "region": "US",
+   "type": "CPI",
+   "title": "미국 2월 CPI 발표",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-03-11",
+   "time_local": null,
+   "kst": null,
+   "region": "KR",
+   "type": "OPEX_KR",
+   "title": "코스피200 선물·옵션 동시 만기(3월)",
+   "source": "규칙: 결제월 두 번째 목요일, 휴장일이면 직전 거래일 (KRX 파생상품시장 업무규정); KRX 휴장일(1/1, 2/8, 2/9, 3/1)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-03-17",
+   "time_local": "14:00 ET",
+   "kst": "2027-03-18 03:00",
+   "region": "US",
+   "type": "FOMC",
+   "title": "FOMC 금리 결정(성명·점도표)",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (1/26-27, 3/16-17*; *=SEP)"
+  },
+  {
+   "date": "2027-03-19",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "OPEX_US",
+   "title": "미국 옵션 만기(3월, 쿼드러플 위칭)",
+   "source": "규칙: 매월 셋째 금요일 (OCC/거래소 규정); NYSE 휴장일(12/25,1/1,1/18,2/15,3/26)과 겹치지 않음 확인"
+  },
+  {
+   "date": "2027-03-26",
+   "time_local": null,
+   "kst": null,
+   "region": "US",
+   "type": "HOLIDAY_US",
+   "title": "NYSE 휴장(성금요일)",
+   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+  }
+ ],
+ "not_confirmed": [
+  {
+   "item": "한국은행 금통위 통화정책방향 결정회의 2027년 1월·2월 (보도 기준 1/14, 2/25)",
+   "reason": "BOK 공식 게시물(2026-10-29 'policy-setting meeting dates for 2027')은 날짜를 첨부 PDF에만 담고 있는데 첨부 파일 fetch가 거부됨; 한국은행 일정 페이지에는 2027 날짜 미게시. 2026년 12월 남은 회의는 없음(2026 마지막 11/26, BOK 영문 페이지 확인)"
+  },
+  {
+   "item": "KRX 2027년 첫 거래일(1/4) 개장 지연(10:00 개장 여부)",
+   "reason": "KRX 공식 공지 미확인(보통 12월 중순 발표). KRX 휴장일 페이지에는 2027 항목 없음"
+  },
+  {
+   "item": "NYSE 공식 페이지(nyse.com hours-calendars)",
+   "reason": "fetch 거부됨 — 대신 ICE(NYSE 모회사) 공식 보도자료로 휴장·조기마감 확인"
+  },
+  {
+   "item": "KRX 2027 휴장일 KRX 자체 공지",
+   "reason": "KRX 휴장일 페이지에 2027 미게시, kind/regulation.krx.co.kr fetch 실패 — 정부 월력요항(우주항공청)+KRX 공휴일 휴장 규칙으로 대체 확인"
+  },
+  {
+   "item": "MSCI 발표·적용 시각",
+   "reason": "MSCI 일정 PDF에 시각 표기 없음(날짜만 확인)"
+  }
+ ]
+}

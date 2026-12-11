@@ -61,6 +61,8 @@ def bars(now_et, day_bars):
 
     # 1시간·4시간봉: 프리마켓(04:00)~정규장~애프터마켓(20:00 ET) 통합. 30분봉을 받아 정시 기준으로 묶는다.
     m = t.history(period="60d", interval="30m", prepost=True, auto_adjust=False)
+    if len(m):  # 스냅샷용: 진행 중 봉 포함 마지막 가격(시각 ET, 가격)
+        out["_last"] = (m.index[-1].tz_convert(ET).to_pydatetime(), float(m["Close"].iloc[-1]))
     day_items = sorted(day_bars.items())
     def group(hours):
         res, key, cur = [], None, None
