@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-12 20:05",
+ "generated_kst": "2026-12-12 20:29",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 47632.5586,
+   "price": 47716.2109,
    "date": "2026-12-12",
-   "chg_pct": 1.5,
+   "chg_pct": 1.67,
    "status": "최근값",
    "prev_close": 46930.4453,
    "source": "Yahoo"
@@ -243,8 +243,8 @@
     },
     "4h": {
      "state": "MACD<시그널",
-     "macd": -1.19,
-     "signal": -0.925,
+     "macd": -1.192,
+     "signal": -0.928,
      "hist": -0.264,
      "hist_dir": "증가",
      "zero": "0선 아래",
@@ -359,9 +359,9 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -947.955,
-     "signal": -507.588,
-     "hist": -440.367,
+     "macd": -947.903,
+     "signal": -507.545,
+     "hist": -440.357,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
@@ -375,9 +375,9 @@
     },
     "4h": {
      "state": "MACD<시그널",
-     "macd": 172.512,
-     "signal": 580.0,
-     "hist": -407.488,
+     "macd": 172.489,
+     "signal": 579.902,
+     "hist": -407.413,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
