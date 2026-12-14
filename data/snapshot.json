@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-15 08:19",
+ "generated_kst": "2026-12-15 08:49",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -117,36 +117,36 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1323.98,
+   "price": 1324.08,
    "date": "2026-12-14",
-   "chg_pct": -0.15,
+   "chg_pct": -0.14,
    "status": "최근값",
    "prev_close": 1325.91,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3684.7,
+   "price": 3680.6001,
    "date": "2026-12-14",
-   "chg_pct": -1.58,
+   "chg_pct": -1.69,
    "status": "최근값",
    "prev_close": 3743.7,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 77.35,
+   "price": 77.3,
    "date": "2026-12-14",
-   "chg_pct": 0.19,
+   "chg_pct": 0.13,
    "status": "최근값",
    "prev_close": 77.2,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45447.3516,
+   "price": 45730.1289,
    "date": "2026-12-14",
-   "chg_pct": -4.49,
+   "chg_pct": -3.9,
    "status": "최근값",
    "prev_close": 47585.7734,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 140.33,
-   "price_note": "애프터마켓 12/15 08:00 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
+   "price": 141.52,
+   "price_note": "애프터마켓 12/15 08:30 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
    "krw": {
-    "ewy_pct": 0.62,
-    "usdkrw_pct": -0.03,
-    "krw_pct": 0.59,
+    "ewy_pct": 1.47,
+    "usdkrw_pct": -0.02,
+    "krw_pct": 1.45,
     "usdkrw_ref": 1324.37,
-    "usdkrw_now": 1323.97,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-14 16:00 ET) 값 1324.37 → 최근 1323.97 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1324.08,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-14 16:00 ET) 값 1324.37 → 최근 1324.08 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -0.11,
-    "vs_sma50": -6.83,
-    "vs_sma200": -14.85,
+    "vs_sma20": 0.74,
+    "vs_sma50": -6.04,
+    "vs_sma200": -14.13,
     "sma20": 140.48,
     "sma50": 150.62,
     "sma200": 164.8,
     "bb_upper": 156.29,
     "bb_lower": 124.67,
-    "bb_pctb": 49.5,
+    "bb_pctb": 53.3,
     "atr14": 6.101,
-    "atr14_pct": 4.35,
-    "stop_1_5atr": 131.18,
-    "stop_2atr": 128.13,
+    "atr14_pct": 4.31,
+    "stop_1_5atr": 132.37,
+    "stop_2atr": 129.32,
     "high_52w": 220.89,
     "low_52w": 88.4,
-    "vs_52w_high": -36.47,
-    "vs_52w_low": 58.74,
+    "vs_52w_high": -35.93,
+    "vs_52w_low": 60.09,
     "ref_session": {
      "date": "2026-12-14",
      "high": 144.43,
@@ -190,36 +190,36 @@
     },
     "levels_above": [
      {
-      "name": "20일선",
-      "price": 140.48,
-      "dist_pct": 0.11
-     },
-     {
       "name": "스윙 고점(2026-11-19)",
       "price": 141.72,
-      "dist_pct": 0.99
+      "dist_pct": 0.14
      },
      {
       "name": "직전세션 고가(2026-12-14)",
       "price": 144.43,
-      "dist_pct": 2.92
+      "dist_pct": 2.06
+     },
+     {
+      "name": "50일선",
+      "price": 150.62,
+      "dist_pct": 6.43
      }
     ],
     "levels_below": [
      {
+      "name": "20일선",
+      "price": 140.48,
+      "dist_pct": -0.73
+     },
+     {
       "name": "직전세션 종가(2026-12-14)",
       "price": 139.47,
-      "dist_pct": -0.61
+      "dist_pct": -1.45
      },
      {
       "name": "직전세션 저가(2026-12-14)",
       "price": 139.36,
-      "dist_pct": -0.69
-     },
-     {
-      "name": "스윙 저점(2026-11-05)",
-      "price": 131.65,
-      "dist_pct": -6.18
+      "dist_pct": -1.53
      }
     ]
    },
