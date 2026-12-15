@@ -4,34 +4,34 @@
  "tf": {
   "1h": {
    "state": "below",
-   "macd": -0.4687,
-   "signal": -0.3419,
-   "hist": -0.1267,
+   "macd": -0.6072,
+   "signal": -0.395,
+   "hist": -0.2122,
    "zero": "0선 아래",
-   "close": 141.04,
-   "rsi14": 48.7,
-   "bar": "12/15 08:00 KST",
+   "close": 138.9,
+   "rsi14": 42.5,
+   "bar": "12/15 09:00 KST",
    "last_cross": "데드크로스 12/15 01:00 KST"
   },
   "4h": {
    "state": "below",
-   "macd": -1.3898,
-   "signal": -1.166,
-   "hist": -0.2238,
+   "macd": -1.5364,
+   "signal": -1.2401,
+   "hist": -0.2963,
    "zero": "0선 아래",
-   "close": 139.495,
-   "rsi14": 23.6,
-   "bar": "12/15 02:00 KST",
+   "close": 138.9,
+   "rsi14": 27.8,
+   "bar": "12/15 06:00 KST",
    "last_cross": "데드크로스 12/10 22:00 KST"
   },
   "1d": {
-   "state": "above",
-   "macd": -1.1713,
-   "signal": -1.9796,
-   "hist": 0.8083,
+   "state": "below",
+   "macd": NaN,
+   "signal": NaN,
+   "hist": NaN,
    "zero": "0선 아래",
-   "close": 139.47,
-   "rsi14": 53.0,
+   "close": NaN,
+   "rsi14": NaN,
    "bar": "12/15 06:00 KST",
    "last_cross": null
   },
@@ -48,11 +48,6 @@
   }
  },
  "debug_4h": [
-  [
-   "12/08 06:00",
-   143.5,
-   "실"
-  ],
   [
    "12/08 10:00",
    143.5,
@@ -197,9 +192,14 @@
    "12/15 02:00",
    139.49,
    "실"
+  ],
+  [
+   "12/15 06:00",
+   138.9,
+   "실"
   ]
  ],
- "kis": "OK None 0개",
- "debug_4h_count": 357,
+ "kis": "OK BAA 1개",
+ "debug_4h_count": 358,
  "checked_day": "2026-12-15"
 }
