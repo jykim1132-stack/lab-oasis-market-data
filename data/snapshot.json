@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-16 07:21",
+ "generated_kst": "2026-12-16 07:49",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 105.795,
+   "price": 105.798,
    "date": "2026-12-15",
    "chg_pct": -0.12,
    "status": "최근값",
@@ -117,9 +117,9 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1340.08,
+   "price": 1339.99,
    "date": "2026-12-15",
-   "chg_pct": 1.27,
+   "chg_pct": 1.26,
    "status": "최근값",
    "prev_close": 1323.3199,
    "source": "Yahoo"
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45208.0781,
+   "price": 44937.8008,
    "date": "2026-12-15",
-   "chg_pct": -1.07,
+   "chg_pct": -1.66,
    "status": "최근값",
    "prev_close": 45696.6406,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 119.0,
-   "price_note": "애프터마켓 12/16 07:00 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
+   "price": 119.02,
+   "price_note": "애프터마켓 12/16 07:30 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
    "krw": {
-    "ewy_pct": -0.27,
-    "usdkrw_pct": 0.03,
-    "krw_pct": -0.24,
+    "ewy_pct": -0.25,
+    "usdkrw_pct": 0.02,
+    "krw_pct": -0.23,
     "usdkrw_ref": 1339.7,
-    "usdkrw_now": 1340.08,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-15 16:00 ET) 값 1339.70 → 최근 1340.08 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1339.99,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-15 16:00 ET) 값 1339.70 → 최근 1339.99 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -14.77,
-    "vs_sma50": -20.23,
-    "vs_sma200": -27.73,
+    "vs_sma20": -14.75,
+    "vs_sma50": -20.22,
+    "vs_sma200": -27.72,
     "sma20": 139.62,
     "sma50": 149.18,
     "sma200": 164.66,
     "bb_upper": 157.88,
     "bb_lower": 121.36,
-    "bb_pctb": -6.5,
+    "bb_pctb": -6.4,
     "atr14": 7.107,
     "atr14_pct": 5.97,
-    "stop_1_5atr": 108.34,
-    "stop_2atr": 104.79,
+    "stop_1_5atr": 108.36,
+    "stop_2atr": 104.81,
     "high_52w": 220.89,
     "low_52w": 88.4,
-    "vs_52w_high": -46.13,
-    "vs_52w_low": 34.62,
+    "vs_52w_high": -46.12,
+    "vs_52w_low": 34.64,
     "ref_session": {
      "date": "2026-12-15",
      "high": 121.2,
@@ -192,29 +192,29 @@
      {
       "name": "직전세션 종가(2026-12-15)",
       "price": 119.32,
-      "dist_pct": 0.27
+      "dist_pct": 0.25
      },
      {
       "name": "직전세션 고가(2026-12-15)",
       "price": 121.2,
-      "dist_pct": 1.85
+      "dist_pct": 1.83
      },
      {
       "name": "볼린저 하단",
       "price": 121.36,
-      "dist_pct": 1.98
+      "dist_pct": 1.96
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 저가(2026-12-15)",
       "price": 118.47,
-      "dist_pct": -0.44
+      "dist_pct": -0.46
      },
      {
       "name": "20일 저가",
       "price": 118.47,
-      "dist_pct": -0.44
+      "dist_pct": -0.46
      }
     ]
    },
