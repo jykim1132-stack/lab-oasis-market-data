@@ -3,15 +3,15 @@
  "telegram_chat_id": 6670475341,
  "tf": {
   "1h": {
-   "state": "below",
-   "macd": -5.51,
-   "signal": -5.4734,
-   "hist": -0.0366,
+   "state": "above",
+   "macd": -5.2981,
+   "signal": -5.4383,
+   "hist": 0.1402,
    "zero": "0선 아래",
-   "close": 120.08,
-   "rsi14": 12.5,
-   "bar": "12/15 22:00 KST",
-   "last_cross": "데드크로스 12/15 01:00 KST"
+   "close": 119.68,
+   "rsi14": 8.6,
+   "bar": "12/15 23:00 KST",
+   "last_cross": "골든크로스 12/15 23:00 KST"
   },
   "4h": {
    "state": "below",
@@ -201,5 +201,5 @@
  ],
  "kis": "<urlopen error timed out>",
  "debug_4h_count": 355,
- "checked_day": "2026-12-15"
+ "checked_day": "2026-12-16"
 }
