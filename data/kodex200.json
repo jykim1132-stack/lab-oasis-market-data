@@ -2,7 +2,7 @@
   "code": "069500",
   "name": "KODEX 200",
   "source": "네이버 금융 차트 데이터(fchart.stock.naver.com)",
-  "collected_at_kst": "2026-12-17 07:21",
+  "collected_at_kst": "2026-12-17 10:46",
   "base_date": "2026-12-16",
   "close": 78300.0,
   "prev_date": "2026-12-15",
@@ -19,6 +19,6 @@
   "vs_sma200_pct": -22.99,
   "high_52w": 151933.0,
   "vs_52w_high_pct": -48.46,
-  "bars_used": 260,
-  "intraday_bar_dropped": false
+  "bars_used": 259,
+  "intraday_bar_dropped": true
 }
