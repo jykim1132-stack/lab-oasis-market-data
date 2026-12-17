@@ -279,7 +279,7 @@
 },
 "last_fetch": {
 "ok": true,
-"new_token": true,
+"new_token": false,
 "added": 0,
 "excd": "BAA",
 "fetched": 47,
@@ -287,6 +287,6 @@
 "12/16 14:00",
 "12/17 17:50"
 ],
-"at": "2026-12-18 06:34 KST"
+"at": "2026-12-18 07:22 KST"
 }
 }
