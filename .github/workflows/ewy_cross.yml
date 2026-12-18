@@ -30,6 +30,10 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Delayed scheduled runs can have an old event SHA. Read the live branch state.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -61,17 +65,12 @@ jobs:
         run: python scripts/market_snapshot.py
         continue-on-error: true
       - name: commit state
-        run: |
-          git config user.name "lab-oasis-bot"
-          git config user.email "lab-oasis-bot@users.noreply.github.com"
-          git add data/ewy_cross.json data/ewy_daymarket.json data/snapshot.json data/snapshot.md
-          git diff --cached --quiet && exit 0
-          git commit -m "EWY cross state $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
-          git pull --rebase -q && git push
+        id: commit_state
+        run: bash scripts/commit_ewy_state.sh
       # 예약 실행(또는 loop 입력)일 때: 시작 후 약 5시간 반 동안 매시 4·19·34·49분에 반복. 스냅샷은 30분마다
       - name: loop
         id: loop
-        if: github.event_name == 'schedule' || inputs.loop
+        if: ${{ !cancelled() && (steps.commit_state.outcome == 'success' || steps.commit_state.outcome == 'failure') && (github.event_name == 'schedule' || inputs.loop) }}
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
@@ -82,7 +81,17 @@ jobs:
         run: |
           sha() { sha256sum ~/.cache/kis/token.enc 2>/dev/null | cut -c1-16; }
           echo "TOKEN0=$(sha)" >> "$GITHUB_ENV"
-          end=$(( $(date +%s) + 325*60 )); i=0
+          end=$(( $(date +%s) + 325*60 )); i=0; sync_failed=0
+          if [ "${{ steps.commit_state.outcome }}" = failure ]; then
+            # Retry before the next calculation; never calculate on an unresolved rebase.
+            if bash scripts/commit_ewy_state.sh; then
+              sync_failed=0
+            else
+              rc=$?
+              [ "$rc" -eq 1 ] || exit "$rc"
+              sync_failed=1
+            fi
+          fi
           while :; do
             now=$(date +%s); wait=$(( 900 - (now - 240) % 900 )); nxt=$(( now + wait ))
             [ "$nxt" -gt "$end" ] && break
@@ -92,13 +101,17 @@ jobs:
             sleep "$wait"; i=$((i+1))
             python scripts/ewy_cross.py || echo "ewy_cross 실패(계속)"
             [ $((i % 2)) = 0 ] && { python scripts/market_snapshot.py >/dev/null || echo "스냅샷 실패(계속)"; }
-            git add data/ewy_cross.json data/ewy_daymarket.json data/snapshot.json data/snapshot.md
-            if ! git diff --cached --quiet; then
-              git commit -q -m "EWY cross state $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
-              git pull --rebase -q && git push -q || { sleep 20; git pull --rebase -q && git push -q; } || echo "push 실패(다음 회차에 다시)"
+            if bash scripts/commit_ewy_state.sh; then
+              sync_failed=0
+            else
+              rc=$?
+              [ "$rc" -eq 1 ] || exit "$rc"
+              sync_failed=1
+              echo "::warning::EWY state push failed; will retry on the next check"
             fi
           done
           echo "반복 ${i}회 끝"
+          exit "$sync_failed"
       # 반복 중에 토큰이 새로 발급됐으면(남은 시간 1시간 미만일 때만) 캐시에 저장
       - id: tok
         if: always() && steps.loop.conclusion != 'skipped'
