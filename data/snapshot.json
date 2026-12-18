@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-19 07:49",
+ "generated_kst": "2026-12-19 08:19",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45879.0781,
+   "price": 45637.3711,
    "date": "2026-12-18",
-   "chg_pct": 2.47,
+   "chg_pct": 1.93,
    "status": "최근값",
    "prev_close": 44772.5352,
    "source": "Yahoo"
@@ -155,7 +155,7 @@
  "focus": {
   "EWY": {
    "price": 125.5,
-   "price_note": "애프터마켓 12/19 07:00 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
+   "price_note": "애프터마켓 12/19 07:30 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
    "krw": {
     "ewy_pct": 0.1,
     "usdkrw_pct": 0.08,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.357,
-     "signal": 0.179,
-     "hist": 0.178,
+     "macd": 0.364,
+     "signal": 0.216,
+     "hist": 0.148,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/19 01:00",
-      "bars_ago": 5
+      "bars_ago": 6
      },
-     "rsi14": 58.3,
-     "last_bar": "12/19 06:00",
-     "close": 125.69,
+     "rsi14": 56.5,
+     "last_bar": "12/19 07:00",
+     "close": 125.5,
      "approx_bars_last35": 0
     },
     "4h": {
