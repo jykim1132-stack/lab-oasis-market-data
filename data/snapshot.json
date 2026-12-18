@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-18 18:04",
+ "generated_kst": "2026-12-18 18:34",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 178300.0,
+   "price": 178500.0,
    "date": "2026-12-18",
-   "chg_pct": -1.38,
+   "chg_pct": -1.27,
    "status": "종가",
    "prev_close": 180800.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1229000.0,
+   "price": 1230000.0,
    "date": "2026-12-18",
-   "chg_pct": -1.29,
+   "chg_pct": -1.2,
    "status": "종가",
    "prev_close": 1245000.0,
    "source": "네이버 금융"
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 20.95,
+   "price": 20.88,
    "date": "2026-12-18",
-   "chg_pct": 2.8,
+   "chg_pct": 2.45,
    "status": "최근값",
    "prev_close": 20.38,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.08,
+   "price": 106.102,
    "date": "2026-12-18",
-   "chg_pct": 0.03,
+   "chg_pct": 0.05,
    "status": "최근값",
    "prev_close": 106.05,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1345.62,
+   "price": 1346.23,
    "date": "2026-12-18",
-   "chg_pct": -0.56,
+   "chg_pct": -0.52,
    "status": "최근값",
    "prev_close": 1353.2,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3686.3,
+   "price": 3670.5,
    "date": "2026-12-18",
-   "chg_pct": -1.29,
+   "chg_pct": -1.72,
    "status": "최근값",
    "prev_close": 3734.6001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.12,
+   "price": 79.91,
    "date": "2026-12-18",
-   "chg_pct": -1.71,
+   "chg_pct": -1.96,
    "status": "최근값",
    "prev_close": 81.51,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 44614.8516,
+   "price": 44636.3281,
    "date": "2026-12-18",
-   "chg_pct": -0.35,
+   "chg_pct": -0.3,
    "status": "최근값",
    "prev_close": 44772.5352,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 123.81,
+   "price": 123.87,
    "price_note": "프리마켓 12/18 18:00 KST, Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)",
    "krw": {
-    "ewy_pct": -3.86,
-    "usdkrw_pct": 0.43,
-    "krw_pct": -3.45,
+    "ewy_pct": -3.81,
+    "usdkrw_pct": 0.48,
+    "krw_pct": -3.35,
     "usdkrw_ref": 1339.83,
-    "usdkrw_now": 1345.63,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-17 16:00 ET) 값 1339.83 → 최근 1345.63 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1346.23,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-17 16:00 ET) 값 1339.83 → 최근 1346.23 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -10.69,
-    "vs_sma50": -15.67,
-    "vs_sma200": -24.77,
+    "vs_sma20": -10.65,
+    "vs_sma50": -15.63,
+    "vs_sma200": -24.74,
     "sma20": 138.63,
     "sma50": 146.82,
     "sma200": 164.59,
     "bb_upper": 158.62,
     "bb_lower": 118.65,
-    "bb_pctb": 12.9,
+    "bb_pctb": 13.1,
     "atr14": 6.723,
     "atr14_pct": 5.43,
-    "stop_1_5atr": 113.73,
-    "stop_2atr": 110.36,
+    "stop_1_5atr": 113.79,
+    "stop_2atr": 110.42,
     "high_52w": 220.89,
     "low_52w": 88.4,
-    "vs_52w_high": -43.95,
-    "vs_52w_low": 40.06,
+    "vs_52w_high": -43.92,
+    "vs_52w_low": 40.12,
     "ref_session": {
      "date": "2026-12-17",
      "high": 128.92,
@@ -192,34 +192,34 @@
      {
       "name": "직전세션 종가(2026-12-17)",
       "price": 128.78,
-      "dist_pct": 4.01
+      "dist_pct": 3.96
      },
      {
       "name": "직전세션 고가(2026-12-17)",
       "price": 128.92,
-      "dist_pct": 4.13
+      "dist_pct": 4.08
      },
      {
       "name": "20일선",
       "price": 138.63,
-      "dist_pct": 11.97
+      "dist_pct": 11.92
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 저가(2026-12-17)",
       "price": 123.74,
-      "dist_pct": -0.06
+      "dist_pct": -0.1
      },
      {
       "name": "스윙 저점(2026-11-20)",
       "price": 122.18,
-      "dist_pct": -1.32
+      "dist_pct": -1.36
      },
      {
       "name": "볼린저 하단",
       "price": 118.65,
-      "dist_pct": -4.17
+      "dist_pct": -4.22
      }
     ]
    },
