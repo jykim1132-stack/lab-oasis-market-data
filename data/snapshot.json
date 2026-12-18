@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-18 13:34",
+ "generated_kst": "2026-12-18 14:04",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "장중",
@@ -27,7 +27,7 @@
   },
   "069500.KS": {
    "name": "KODEX 200",
-   "price": 80320.0,
+   "price": 80315.0,
    "date": "2026-12-18",
    "chg_pct": 0.12,
    "status": "장중",
@@ -36,27 +36,27 @@
   },
   "^KS11": {
    "name": "코스피",
-   "price": 5160.25,
+   "price": 5159.53,
    "date": "2026-12-18",
-   "chg_pct": 0.13,
+   "chg_pct": 0.11,
    "status": "장중",
    "prev_close": 5153.66,
    "source": "네이버 금융"
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 177600.0,
+   "price": 177900.0,
    "date": "2026-12-18",
-   "chg_pct": -1.77,
+   "chg_pct": -1.6,
    "status": "장중",
    "prev_close": 180800.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1226000.0,
+   "price": 1223000.0,
    "date": "2026-12-18",
-   "chg_pct": -1.53,
+   "chg_pct": -1.77,
    "status": "장중",
    "prev_close": 1245000.0,
    "source": "네이버 금융"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 105.985,
+   "price": 106.05,
    "date": "2026-12-17",
-   "chg_pct": -0.6,
+   "chg_pct": -0.53,
    "status": "최근값",
    "prev_close": 106.62,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1343.48,
+   "price": 1343.54,
    "date": "2026-12-18",
-   "chg_pct": -0.72,
+   "chg_pct": -0.71,
    "status": "최근값",
    "prev_close": 1353.2,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3691.7,
+   "price": 3734.6001,
    "date": "2026-12-17",
-   "chg_pct": 1.45,
+   "chg_pct": 2.63,
    "status": "최근값",
    "prev_close": 3638.8,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.67,
+   "price": 81.51,
    "date": "2026-12-17",
-   "chg_pct": 2.97,
+   "chg_pct": 4.05,
    "status": "최근값",
    "prev_close": 78.34,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 44677.5391,
+   "price": 44576.4609,
    "date": "2026-12-18",
-   "chg_pct": 1.57,
+   "chg_pct": 1.34,
    "status": "최근값",
    "prev_close": 43988.5391,
    "source": "Yahoo"
@@ -155,14 +155,14 @@
  "focus": {
   "EWY": {
    "price": 123.7,
-   "price_note": "주간거래(블루오션) 12/18 13:40 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
+   "price_note": "주간거래(블루오션) 12/18 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -3.94,
     "usdkrw_pct": 0.27,
     "krw_pct": -3.68,
     "usdkrw_ref": 1339.83,
-    "usdkrw_now": 1343.48,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-17 16:00 ET) 값 1339.83 → 최근 1343.48 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1343.42,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-17 16:00 ET) 값 1339.83 → 최근 1343.42 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -10.77,
@@ -226,36 +226,36 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": 0.413,
-     "signal": 0.832,
-     "hist": -0.419,
+     "macd": 0.263,
+     "signal": 0.718,
+     "hist": -0.455,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "데드",
       "bar": "12/18 08:00",
-      "bars_ago": 4
+      "bars_ago": 5
      },
-     "rsi14": 45.9,
-     "last_bar": "12/18 12:00",
-     "close": 123.88,
+     "rsi14": 45.1,
+     "last_bar": "12/18 13:00",
+     "close": 123.7,
      "approx_bars_last35": 0
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": -3.063,
-     "signal": -4.468,
-     "hist": 1.404,
-     "hist_dir": "증가",
+     "macd": -2.946,
+     "signal": -4.163,
+     "hist": 1.218,
+     "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "골든",
       "bar": "12/17 06:00",
-      "bars_ago": 6
+      "bars_ago": 7
      },
-     "rsi14": 45.5,
-     "last_bar": "12/18 06:00",
-     "close": 126.11,
+     "rsi14": 41.6,
+     "last_bar": "12/18 10:00",
+     "close": 123.7,
      "approx_bars_last35": 0
     },
     "1d": {
@@ -359,19 +359,19 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 248.978,
-     "signal": -72.555,
-     "hist": 321.532,
+     "macd": 263.847,
+     "signal": -5.274,
+     "hist": 269.122,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/16 12:00",
-      "bars_ago": 12
+      "bars_ago": 13
      },
      "rsi14": 54.6,
-     "last_bar": "12/18 12:00",
-     "close": 80340.0
+     "last_bar": "12/18 13:00",
+     "close": 80345.0
     },
     "4h": {
      "state": "MACD<시그널",
