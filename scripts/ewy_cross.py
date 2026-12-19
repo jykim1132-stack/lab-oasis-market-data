@@ -240,23 +240,17 @@ def main():
     state["debug_4h_count"] = len(data.get("4h", []))
     state["checked_day"] = datetime.now(KST).strftime("%Y-%m-%d")  # 60일 무활동 정지 방지용(하루 1번 바뀜)
     if os.environ.get("SEND_STATUS") == "true":
-        name = {"above": "MACD > 시그널", "below": "MACD < 시그널"}
-        lines = ["📊 EWY MACD 알림 설정",
-                 "· 지표: MACD(12,26,9) — MACD선이 시그널선을 위로 뚫으면 골든, 아래로 뚫으면 데드크로스",
-                 "· 봉: 1시간·4시간(24시간 — 프리·정규·애프터는 야후, 주간거래는 한투 API 실데이터를 매일 쌓아 씀 / 4시간은 KST 10·14·18·22·02·06시 시작), 일·주(정규장 종가)",
-                 "· 확인: 평일 15분마다, 마감된 봉만 판정, 새 크로스만 알림",
-                 "· 모든 알림은 사실 알림이며 매매 권유가 아닙니다",
-                 f"· 한투 주간거래 데이터: {state['kis']} · 최근 1시간봉 35개 중 근사 {sum(1 for x in data.get('1h', [])[-35:] if not x[2])}개",
-                 "", "현재 상태"]
-        for tf in ("1h", "4h", "1d", "1w"):
+        lines = [f"📊 EWY 지금 상태 ({datetime.now(KST).strftime('%m/%d %H:%M')})", ""]
+        for tf, lab in (("1h", "1시간"), ("4h", "4시간"), ("1d", "일봉"), ("1w", "주봉")):
             e = state["tf"].get(tf)
             if e:
-                lines.append(f"· {TF_NAME[tf]}: {name[e['state']]} ({e['macd']} / {e['signal']}, {e['zero']}) RSI {e['rsi14']} · 봉 {e['bar']}")
+                icon = "🟢" if e["state"] == "above" else "🔴"
+                lines.append(f"{lab:<4} {icon} · RSI {round(e['rsi14'])} · {e['zero']}")
+        kis_ok = not kis_info.get("error")
+        lines += ["", "🟢 MACD가 시그널 위 · 🔴 아래",
+                  "15분마다 확인 · 새 크로스만 알림 · 매매 권유 아님",
+                  "주간거래 데이터 정상" if kis_ok else "⚠️ 주간거래 데이터 오류"]
         alerts_status = ["\n".join(lines)]
-        e1 = state["tf"].get("1h")
-        if e1:
-            st = datetime.now(KST).replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
-            alerts_status.append("[새 형식 미리보기]\n" + format_alert("1h", "골든크로스" if e1["state"] == "above" else "데드크로스", e1, st, st + timedelta(hours=1), datetime.now(KST)))
     else:
         alerts_status = []
     for a in alerts:
