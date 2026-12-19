@@ -181,6 +181,26 @@ def notify(texts, state):
                 print("ntfy 실패:", e)
 
 
+
+def _num(v):
+    # MACD·시그널은 읽기 쉽게: 1 이상이면 소수 둘째, 그보다 작으면 셋째 자리까지
+    return f"{v:.2f}" if abs(v) >= 1 else f"{v:.3f}"
+
+
+def format_alert(tf, kind, cs, start, end, now_k, approx=0):
+    """한눈에 보이는 4줄 알림(사장님 승인 2026-12-19): 색·신호 / 가격·RSI / 시간 / MACD 세부"""
+    icon = "🟢" if kind == "골든크로스" else "🔴"
+    s, e = start.astimezone(KST), end.astimezone(KST)
+    if tf in ("1h", "4h"):
+        when = f"{s.strftime('%m/%d %H')}~{e.strftime('%H')}시 봉 ({now_k.strftime('%H:%M')} 발송)"
+    else:
+        when = f"{e.strftime('%m/%d')} {TF_NAME[tf]} 마감 ({now_k.strftime('%H:%M')} 발송)"
+    tail = " · 주간거래 일부 추정" if approx and tf in ("1h", "4h") else ""
+    return (f"{icon} EWY {TF_NAME[tf]} · {kind}\n"
+            f"종가 {cs['close']:.2f} · RSI {cs['rsi14']}\n"
+            f"⏱ {when}\n"
+            f"MACD {_num(cs['macd'])} / 시그널 {_num(cs['signal'])} · {cs['zero']}{tail}")
+
 def main():
     now_et = datetime.now(ET)
     try:
@@ -208,17 +228,11 @@ def main():
         if crossed and not first_run:
             kind = "골든크로스" if cs["state"] == "above" else "데드크로스"
             entry["last_cross"] = f"{kind} {bar_time}"
-            # 최근 35봉 중 주간거래 실데이터가 없어 근사로 채운 봉이 있으면 표시
+            # 최근 35봉 중 주간거래 실데이터가 없어 직전가로 채운 봉이 있으면 표시
             approx = sum(1 for x in seq[-35:] if not x[2])
-            tag = f" (주간거래 {approx}봉 근사)" if approx else ""
-            # 봉 마감 시각과 발송 시각·지연을 같이 적는다(사장님 요청 2026-12-11)
             start = seq[-1][0]
             end = start + {"1h": timedelta(hours=1), "4h": timedelta(hours=4)}.get(tf, timedelta(0))
-            now_k = datetime.now(KST)
-            delay = int((now_k - end.astimezone(KST)).total_seconds() // 60)
-            when = (f"봉 {start.astimezone(KST).strftime('%m/%d %H:%M')}~{end.astimezone(KST).strftime('%H:%M')} KST 마감" if tf in ("1h", "4h")
-                    else f"{'일봉' if tf == '1d' else '주봉'} 마감 {end.astimezone(KST).strftime('%m/%d %H:%M')} KST")
-            alerts.append(f"EWY {TF_NAME[tf]}{tag} MACD {kind}(MACD {cs['macd']} / 시그널 {cs['signal']}, {cs['zero']}) · 종가 {cs['close']} · RSI14 {cs['rsi14']}\n⏱ {when} → 발송 {now_k.strftime('%m/%d %H:%M')} KST ({delay}분 뒤)")
+            alerts.append(format_alert(tf, kind, cs, start, end, datetime.now(KST), approx))
         state["tf"][tf] = entry
     # 점검용: 최근 4시간봉 30개(시작 KST, 종가)
     state["debug_4h"] = [[t.astimezone(KST).strftime("%m/%d %H:%M"), round(c, 2), "실" if r else "근사"] for t, c, r in data.get("4h", [])[-30:]]
@@ -231,6 +245,7 @@ def main():
                  "· 지표: MACD(12,26,9) — MACD선이 시그널선을 위로 뚫으면 골든, 아래로 뚫으면 데드크로스",
                  "· 봉: 1시간·4시간(24시간 — 프리·정규·애프터는 야후, 주간거래는 한투 API 실데이터를 매일 쌓아 씀 / 4시간은 KST 10·14·18·22·02·06시 시작), 일·주(정규장 종가)",
                  "· 확인: 평일 15분마다, 마감된 봉만 판정, 새 크로스만 알림",
+                 "· 모든 알림은 사실 알림이며 매매 권유가 아닙니다",
                  f"· 한투 주간거래 데이터: {state['kis']} · 최근 1시간봉 35개 중 근사 {sum(1 for x in data.get('1h', [])[-35:] if not x[2])}개",
                  "", "현재 상태"]
         for tf in ("1h", "4h", "1d", "1w"):
@@ -238,11 +253,15 @@ def main():
             if e:
                 lines.append(f"· {TF_NAME[tf]}: {name[e['state']]} ({e['macd']} / {e['signal']}, {e['zero']}) RSI {e['rsi14']} · 봉 {e['bar']}")
         alerts_status = ["\n".join(lines)]
+        e1 = state["tf"].get("1h")
+        if e1:
+            st = datetime.now(KST).replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+            alerts_status.append("[새 형식 미리보기]\n" + format_alert("1h", "골든크로스" if e1["state"] == "above" else "데드크로스", e1, st, st + timedelta(hours=1), datetime.now(KST)))
     else:
         alerts_status = []
     for a in alerts:
         print("알림:", a)
-    notify(alerts_status + [a + "\n(사실 알림이며 매매 권유가 아닙니다)" for a in alerts], state)
+    notify(alerts_status + alerts, state)
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
     json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not alerts:
