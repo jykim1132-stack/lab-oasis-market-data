@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 46945.5703,
+   "price": 46887.8281,
    "date": "2026-12-19",
-   "chg_pct": 4.85,
+   "chg_pct": 4.72,
    "status": "최근값",
    "prev_close": 44772.5352,
    "source": "Yahoo"
