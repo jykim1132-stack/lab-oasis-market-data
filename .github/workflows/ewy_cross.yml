@@ -9,6 +9,10 @@ on:
     #   약 5시간 반 동안 15분마다 스스로 반복 확인하게 바꿈(아래 loop). 다음 실행을 스스로 거는 방식은 쓰지 않는다
     - cron: "4,19,34,49 * * * 1-5"
     - cron: "4,19,34,49 0-1 * * 6"
+  # 미리보기 요청(2026-12-19): 이 파일을 바꿔 올리면 설정 안내+새 형식 미리보기를 텔레그램으로 보낸다
+  push:
+    branches: [main]
+    paths: ["data/ewy_preview_request.txt"]
   workflow_dispatch:
     inputs:
       status:
@@ -53,7 +57,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SEND_STATUS: ${{ inputs.status }}
+          SEND_STATUS: ${{ inputs.status || github.event_name == 'push' }}
       - name: save KIS token
         if: steps.run.outputs.kis_new_token == 'true'
         uses: actions/cache/save@v4
