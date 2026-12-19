@@ -4,55 +4,50 @@
  "tf": {
   "1h": {
    "state": "above",
-   "macd": 0.3868,
-   "signal": 0.2498,
+   "macd": 0.4211,
+   "signal": 0.2841,
    "hist": 0.137,
    "zero": "0선 위",
-   "close": 125.77,
-   "rsi14": 68.1,
-   "bar": "12/19 08:00 KST",
+   "close": 126.029,
+   "rsi14": 74.3,
+   "bar": "12/19 09:00 KST",
    "last_cross": "골든크로스 12/19 01:00 KST"
   },
   "4h": {
    "state": "above",
-   "macd": -2.1894,
-   "signal": -3.1861,
-   "hist": 0.9968,
+   "macd": -1.9236,
+   "signal": -2.9336,
+   "hist": 1.01,
    "zero": "0선 아래",
-   "close": 125.39,
-   "rsi14": 62.2,
-   "bar": "12/19 02:00 KST",
+   "close": 126.029,
+   "rsi14": 65.0,
+   "bar": "12/19 06:00 KST",
    "last_cross": "골든크로스 12/17 06:00 KST"
   },
   "1d": {
    "state": "below",
-   "macd": -5.009,
-   "signal": -3.3664,
-   "hist": -1.6425,
+   "macd": NaN,
+   "signal": NaN,
+   "hist": NaN,
    "zero": "0선 아래",
-   "close": 125.38,
-   "rsi14": 36.9,
+   "close": NaN,
+   "rsi14": NaN,
    "bar": "12/19 06:00 KST",
    "last_cross": "데드크로스 12/16 06:00 KST"
   },
   "1w": {
    "state": "below",
-   "macd": -8.1633,
-   "signal": -3.225,
-   "hist": -4.9382,
+   "macd": NaN,
+   "signal": NaN,
+   "hist": NaN,
    "zero": "0선 아래",
-   "close": 125.38,
-   "rsi14": 29.0,
+   "close": NaN,
+   "rsi14": NaN,
    "bar": "12/19 06:00 KST",
    "last_cross": null
   }
  },
  "debug_4h": [
-  [
-   "12/12 06:00",
-   143.03,
-   "실"
-  ],
   [
    "12/14 10:00",
    141.82,
@@ -197,9 +192,14 @@
    "12/19 02:00",
    125.39,
    "실"
+  ],
+  [
+   "12/19 06:00",
+   126.03,
+   "실"
   ]
  ],
  "kis": "OK BAA 46개",
- "debug_4h_count": 357,
+ "debug_4h_count": 358,
  "checked_day": "2026-12-19"
 }
