@@ -26,23 +26,23 @@
   },
   "1d": {
    "state": "below",
-   "macd": NaN,
-   "signal": NaN,
-   "hist": NaN,
+   "macd": -5.009,
+   "signal": -3.3664,
+   "hist": -1.6425,
    "zero": "0선 아래",
-   "close": NaN,
-   "rsi14": NaN,
+   "close": 125.38,
+   "rsi14": 36.9,
    "bar": "12/19 06:00 KST",
    "last_cross": "데드크로스 12/16 06:00 KST"
   },
   "1w": {
    "state": "below",
-   "macd": NaN,
-   "signal": NaN,
-   "hist": NaN,
+   "macd": -8.1633,
+   "signal": -3.225,
+   "hist": -4.9382,
    "zero": "0선 아래",
-   "close": NaN,
-   "rsi14": NaN,
+   "close": 125.38,
+   "rsi14": 29.0,
    "bar": "12/19 06:00 KST",
    "last_cross": null
   }
