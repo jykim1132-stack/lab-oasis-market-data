@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-21 21:49",
+ "generated_kst": "2026-12-21 22:19",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.4,
+   "price": 17.3,
    "date": "2026-12-21",
-   "chg_pct": 0.06,
+   "chg_pct": -0.52,
    "status": "최근값",
    "prev_close": 17.39,
    "source": "Yahoo"
@@ -108,16 +108,16 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.138,
+   "price": 106.134,
    "date": "2026-12-21",
-   "chg_pct": -0.14,
+   "chg_pct": -0.15,
    "status": "최근값",
    "prev_close": 106.29,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.1801,
+   "price": 1333.14,
    "date": "2026-12-21",
    "chg_pct": -0.42,
    "status": "최근값",
@@ -126,27 +126,27 @@
   },
   "GC=F": {
    "name": "금",
-   "price": 3654.6001,
+   "price": 3660.0,
    "date": "2026-12-21",
-   "chg_pct": -0.63,
+   "chg_pct": -0.49,
    "status": "최근값",
    "prev_close": 3677.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.08,
+   "price": 81.14,
    "date": "2026-12-21",
-   "chg_pct": -0.21,
+   "chg_pct": -0.14,
    "status": "최근값",
    "prev_close": 81.25,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45075.9609,
+   "price": 45017.0508,
    "date": "2026-12-21",
-   "chg_pct": -2.87,
+   "chg_pct": -2.99,
    "status": "최근값",
    "prev_close": 46406.3281,
    "source": "Yahoo"
@@ -161,8 +161,8 @@
     "usdkrw_pct": -0.73,
     "krw_pct": 0.95,
     "usdkrw_ref": 1342.98,
-    "usdkrw_now": 1333.18,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1333.18 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1333.12,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1333.12 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.72,
@@ -226,36 +226,36 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.908,
-     "signal": 0.775,
-     "hist": 0.133,
+     "macd": 0.855,
+     "signal": 0.791,
+     "hist": 0.064,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/19 01:00",
-      "bars_ago": 19
+      "bars_ago": 20
      },
-     "rsi14": 67.3,
-     "last_bar": "12/21 20:00",
-     "close": 128.21,
+     "rsi14": 59.5,
+     "last_bar": "12/21 21:00",
+     "close": 127.53,
      "approx_bars_last35": 0
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": -1.223,
-     "signal": -2.367,
-     "hist": 1.144,
-     "hist_dir": "증가",
+     "macd": -0.994,
+     "signal": -2.092,
+     "hist": 1.098,
+     "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "골든",
       "bar": "12/17 06:00",
-      "bars_ago": 14
+      "bars_ago": 15
      },
-     "rsi14": 51.7,
-     "last_bar": "12/21 14:00",
-     "close": 127.83,
+     "rsi14": 50.9,
+     "last_bar": "12/21 18:00",
+     "close": 127.53,
      "approx_bars_last35": 0
     },
     "1d": {
