@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-21 16:34",
+ "generated_kst": "2026-12-21 17:04",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 185200.0,
+   "price": 185400.0,
    "date": "2026-12-21",
-   "chg_pct": 4.16,
+   "chg_pct": 4.27,
    "status": "종가",
    "prev_close": 177800.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1246000.0,
+   "price": 1245000.0,
    "date": "2026-12-21",
-   "chg_pct": 1.8,
+   "chg_pct": 1.72,
    "status": "종가",
    "prev_close": 1224000.0,
    "source": "네이버 금융"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.361,
+   "price": 106.341,
    "date": "2026-12-21",
-   "chg_pct": 0.07,
+   "chg_pct": 0.05,
    "status": "최근값",
    "prev_close": 106.29,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.77,
+   "price": 1334.04,
    "date": "2026-12-21",
-   "chg_pct": -0.38,
+   "chg_pct": -0.36,
    "status": "최근값",
    "prev_close": 1338.8,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3666.8,
+   "price": 3670.6001,
    "date": "2026-12-21",
-   "chg_pct": -0.3,
+   "chg_pct": -0.2,
    "status": "최근값",
    "prev_close": 3677.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.5,
+   "price": 80.46,
    "date": "2026-12-21",
-   "chg_pct": -0.92,
+   "chg_pct": -0.97,
    "status": "최근값",
    "prev_close": 81.25,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45976.2188,
+   "price": 45883.1484,
    "date": "2026-12-21",
-   "chg_pct": -0.93,
+   "chg_pct": -1.13,
    "status": "최근값",
    "prev_close": 46406.3281,
    "source": "Yahoo"
@@ -161,8 +161,8 @@
     "usdkrw_pct": -0.67,
     "krw_pct": 1.01,
     "usdkrw_ref": 1342.98,
-    "usdkrw_now": 1333.98,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1333.98 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1334.04,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1334.04 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.72,
