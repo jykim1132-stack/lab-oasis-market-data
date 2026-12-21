@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-22 06:34",
+ "generated_kst": "2026-12-22 07:04",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.197,
+   "price": 106.181,
    "date": "2026-12-21",
-   "chg_pct": -0.09,
+   "chg_pct": -0.1,
    "status": "최근값",
    "prev_close": 106.29,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.3101,
-   "date": "2026-12-21",
-   "chg_pct": -0.41,
+   "price": 1332.9399,
+   "date": "2026-12-22",
+   "chg_pct": -0.44,
    "status": "최근값",
    "prev_close": 1338.8,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3636.6001,
+   "price": 3636.0,
    "date": "2026-12-21",
-   "chg_pct": -1.12,
+   "chg_pct": -1.14,
    "status": "최근값",
    "prev_close": 3677.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.79,
+   "price": 81.8,
    "date": "2026-12-21",
-   "chg_pct": 0.66,
+   "chg_pct": 0.68,
    "status": "최근값",
    "prev_close": 81.25,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 44814.9219,
+   "price": 44910.0117,
    "date": "2026-12-21",
-   "chg_pct": -3.43,
+   "chg_pct": -3.22,
    "status": "최근값",
    "prev_close": 46406.3281,
    "source": "Yahoo"
@@ -160,9 +160,9 @@
     "ewy_pct": 0.07,
     "usdkrw_pct": 0.0,
     "krw_pct": 0.07,
-    "usdkrw_ref": 1333.26,
-    "usdkrw_now": 1333.26,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1333.26 → 최근 1333.26 (Yahoo KRW=X 60분봉)"
+    "usdkrw_ref": 1332.94,
+    "usdkrw_now": 1332.94,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1332.94 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.86,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": 0.319,
-     "signal": 0.48,
-     "hist": -0.161,
+     "macd": 0.31,
+     "signal": 0.446,
+     "hist": -0.135,
      "hist_dir": "증가",
      "zero": "0선 위",
      "last_cross": {
       "kind": "데드",
       "bar": "12/21 23:00",
-      "bars_ago": 6
+      "bars_ago": 7
      },
-     "rsi14": 54.0,
-     "last_bar": "12/22 05:00",
-     "close": 126.96,
+     "rsi14": 55.5,
+     "last_bar": "12/22 06:00",
+     "close": 127.12,
      "approx_bars_last35": 0
     },
     "4h": {
