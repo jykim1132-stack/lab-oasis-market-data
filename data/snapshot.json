@@ -1,7 +1,7 @@
 {
- "generated_kst": "2026-12-21 17:34",
+ "generated_kst": "2026-12-21 18:04",
  "market_state": {
-  "us": "주간거래(블루오션)",
+  "us": "프리마켓",
   "kr": "마감/휴장",
   "kr_open": false,
   "us_regular": false
@@ -54,9 +54,9 @@
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1246000.0,
+   "price": 1247000.0,
    "date": "2026-12-21",
-   "chg_pct": 1.8,
+   "chg_pct": 1.88,
    "status": "종가",
    "prev_close": 1224000.0,
    "source": "네이버 금융"
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.71,
+   "price": 17.72,
    "date": "2026-12-21",
-   "chg_pct": 1.84,
+   "chg_pct": 1.9,
    "status": "최근값",
    "prev_close": 17.39,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.358,
+   "price": 106.301,
    "date": "2026-12-21",
-   "chg_pct": 0.06,
+   "chg_pct": 0.01,
    "status": "최근값",
    "prev_close": 106.29,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1334.8,
+   "price": 1334.28,
    "date": "2026-12-21",
-   "chg_pct": -0.3,
+   "chg_pct": -0.34,
    "status": "최근값",
    "prev_close": 1338.8,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3662.7,
+   "price": 3664.0,
    "date": "2026-12-21",
-   "chg_pct": -0.41,
+   "chg_pct": -0.38,
    "status": "최근값",
    "prev_close": 3677.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.47,
+   "price": 80.42,
    "date": "2026-12-21",
-   "chg_pct": -0.96,
+   "chg_pct": -1.02,
    "status": "최근값",
    "prev_close": 81.25,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45573.2695,
+   "price": 45342.3711,
    "date": "2026-12-21",
-   "chg_pct": -1.8,
+   "chg_pct": -2.29,
    "status": "최근값",
    "prev_close": 46406.3281,
    "source": "Yahoo"
@@ -155,14 +155,14 @@
  "focus": {
   "EWY": {
    "price": 127.5,
-   "price_note": "주간거래(블루오션) 12/22 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
+   "price_note": "프리마켓 12/22 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": 1.69,
-    "usdkrw_pct": -0.63,
-    "krw_pct": 1.05,
+    "usdkrw_pct": -0.65,
+    "krw_pct": 1.03,
     "usdkrw_ref": 1342.98,
-    "usdkrw_now": 1334.55,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1334.55 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1334.22,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-18 16:00 ET) 값 1342.98 → 최근 1334.22 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.72,
