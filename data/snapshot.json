@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-22 16:49",
+ "generated_kst": "2026-12-22 17:19",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 178600.0,
+   "price": 178300.0,
    "date": "2026-12-22",
-   "chg_pct": -4.08,
+   "chg_pct": -4.24,
    "status": "종가",
    "prev_close": 186200.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1180000.0,
+   "price": 1176000.0,
    "date": "2026-12-22",
-   "chg_pct": -5.37,
+   "chg_pct": -5.69,
    "status": "종가",
    "prev_close": 1247000.0,
    "source": "네이버 금융"
@@ -108,16 +108,16 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.288,
+   "price": 106.193,
    "date": "2026-12-22",
-   "chg_pct": 0.12,
+   "chg_pct": 0.03,
    "status": "최근값",
    "prev_close": 106.16,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1340.1801,
+   "price": 1340.17,
    "date": "2026-12-22",
    "chg_pct": -0.17,
    "status": "최근값",
@@ -126,27 +126,27 @@
   },
   "GC=F": {
    "name": "금",
-   "price": 3611.8,
+   "price": 3607.2,
    "date": "2026-12-22",
-   "chg_pct": -0.66,
+   "chg_pct": -0.79,
    "status": "최근값",
    "prev_close": 3635.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.73,
+   "price": 81.55,
    "date": "2026-12-22",
-   "chg_pct": -0.26,
+   "chg_pct": -0.48,
    "status": "최근값",
    "prev_close": 81.94,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 44854.3008,
+   "price": 44976.3594,
    "date": "2026-12-22",
-   "chg_pct": -0.29,
+   "chg_pct": -0.02,
    "status": "최근값",
    "prev_close": 44984.3203,
    "source": "Yahoo"
@@ -161,8 +161,8 @@
     "usdkrw_pct": 0.54,
     "krw_pct": -1.55,
     "usdkrw_ref": 1332.94,
-    "usdkrw_now": 1340.09,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1340.09 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1340.11,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1340.11 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.84,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -0.367,
-     "signal": -0.02,
-     "hist": -0.347,
-     "hist_dir": "증가",
+     "macd": -0.43,
+     "signal": -0.076,
+     "hist": -0.355,
+     "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "데드",
-      "bar": "12/21 23:00",
+      "bar": "12/22 00:00",
       "bars_ago": 16
      },
-     "rsi14": 38.5,
-     "last_bar": "12/22 15:00",
-     "close": 124.53,
+     "rsi14": 36.3,
+     "last_bar": "12/22 16:00",
+     "close": 124.05,
      "approx_bars_last35": 0
     },
     "4h": {
