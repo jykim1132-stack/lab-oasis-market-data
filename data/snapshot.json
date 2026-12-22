@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-22 20:49",
+ "generated_kst": "2026-12-22 21:19",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.73,
+   "price": 17.71,
    "date": "2026-12-22",
-   "chg_pct": 4.29,
+   "chg_pct": 4.18,
    "status": "최근값",
    "prev_close": 17.0,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.165,
+   "price": 106.15,
    "date": "2026-12-22",
-   "chg_pct": 0.0,
+   "chg_pct": -0.01,
    "status": "최근값",
    "prev_close": 106.16,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1338.78,
+   "price": 1338.2,
    "date": "2026-12-22",
-   "chg_pct": -0.27,
+   "chg_pct": -0.31,
    "status": "최근값",
    "prev_close": 1342.4,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3604.8,
+   "price": 3607.0,
    "date": "2026-12-22",
-   "chg_pct": -0.86,
+   "chg_pct": -0.79,
    "status": "최근값",
    "prev_close": 3635.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 82.71,
+   "price": 82.78,
    "date": "2026-12-22",
-   "chg_pct": 0.94,
+   "chg_pct": 1.03,
    "status": "최근값",
    "prev_close": 81.94,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 45400.3711,
+   "price": 45420.2305,
    "date": "2026-12-22",
-   "chg_pct": 0.92,
+   "chg_pct": 0.97,
    "status": "최근값",
    "prev_close": 44984.3203,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "프리마켓 12/23 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -2.08,
-    "usdkrw_pct": 0.44,
-    "krw_pct": -1.65,
+    "usdkrw_pct": 0.39,
+    "krw_pct": -1.7,
     "usdkrw_ref": 1332.94,
-    "usdkrw_now": 1338.78,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1338.78 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1338.18,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1338.18 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.84,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -0.563,
-     "signal": -0.277,
-     "hist": -0.286,
+     "macd": -0.614,
+     "signal": -0.344,
+     "hist": -0.27,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "데드",
       "bar": "12/22 01:00",
-      "bars_ago": 18
+      "bars_ago": 19
      },
-     "rsi14": 36.5,
-     "last_bar": "12/22 19:00",
-     "close": 123.96,
+     "rsi14": 34.4,
+     "last_bar": "12/22 20:00",
+     "close": 123.64,
      "approx_bars_last35": 0
     },
     "4h": {
