@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-22 17:19",
+ "generated_kst": "2026-12-22 17:49",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 178300.0,
+   "price": 178100.0,
    "date": "2026-12-22",
-   "chg_pct": -4.24,
+   "chg_pct": -4.35,
    "status": "종가",
    "prev_close": 186200.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1176000.0,
+   "price": 1173000.0,
    "date": "2026-12-22",
-   "chg_pct": -5.69,
+   "chg_pct": -5.93,
    "status": "종가",
    "prev_close": 1247000.0,
    "source": "네이버 금융"
@@ -90,11 +90,11 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.0,
-   "date": "2026-12-21",
-   "chg_pct": -2.24,
+   "price": 17.58,
+   "date": "2026-12-22",
+   "chg_pct": 3.41,
    "status": "최근값",
-   "prev_close": 17.39,
+   "prev_close": 17.0,
    "source": "Yahoo"
   },
   "^TNX": {
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.193,
+   "price": 106.122,
    "date": "2026-12-22",
-   "chg_pct": 0.03,
+   "chg_pct": -0.04,
    "status": "최근값",
    "prev_close": 106.16,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1340.17,
+   "price": 1340.58,
    "date": "2026-12-22",
-   "chg_pct": -0.17,
+   "chg_pct": -0.14,
    "status": "최근값",
    "prev_close": 1342.4,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3607.2,
+   "price": 3612.6001,
    "date": "2026-12-22",
-   "chg_pct": -0.79,
+   "chg_pct": -0.64,
    "status": "최근값",
    "prev_close": 3635.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.55,
+   "price": 82.55,
    "date": "2026-12-22",
-   "chg_pct": -0.48,
+   "chg_pct": 0.74,
    "status": "최근값",
    "prev_close": 81.94,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 44976.3594,
+   "price": 45459.9297,
    "date": "2026-12-22",
-   "chg_pct": -0.02,
+   "chg_pct": 1.06,
    "status": "최근값",
    "prev_close": 44984.3203,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "주간거래(블루오션) 12/23 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -2.08,
-    "usdkrw_pct": 0.54,
-    "krw_pct": -1.55,
+    "usdkrw_pct": 0.56,
+    "krw_pct": -1.53,
     "usdkrw_ref": 1332.94,
-    "usdkrw_now": 1340.11,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1340.11 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1340.38,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1340.38 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.84,
@@ -226,26 +226,26 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -0.43,
-     "signal": -0.076,
-     "hist": -0.355,
+     "macd": -0.397,
+     "signal": -0.043,
+     "hist": -0.354,
      "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "데드",
-      "bar": "12/22 00:00",
-      "bars_ago": 16
+      "bar": "12/22 01:00",
+      "bars_ago": 15
      },
-     "rsi14": 36.3,
+     "rsi14": 36.8,
      "last_bar": "12/22 16:00",
      "close": 124.05,
      "approx_bars_last35": 0
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": -0.779,
-     "signal": -1.324,
-     "hist": 0.545,
+     "macd": -0.838,
+     "signal": -1.421,
+     "hist": 0.582,
      "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
@@ -253,7 +253,7 @@
       "bar": "12/17 06:00",
       "bars_ago": 19
      },
-     "rsi14": 44.0,
+     "rsi14": 45.7,
      "last_bar": "12/22 10:00",
      "close": 124.86,
      "approx_bars_last35": 0
