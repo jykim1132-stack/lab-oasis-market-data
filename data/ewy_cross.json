@@ -26,12 +26,12 @@
   },
   "1d": {
    "state": "below",
-   "macd": NaN,
-   "signal": NaN,
-   "hist": NaN,
+   "macd": -5.197,
+   "signal": -3.7325,
+   "hist": -1.4644,
    "zero": "0선 아래",
-   "close": NaN,
-   "rsi14": NaN,
+   "close": 127.41,
+   "rsi14": 34.9,
    "bar": "12/22 06:00 KST",
    "last_cross": "데드크로스 12/16 06:00 KST"
   },
@@ -199,7 +199,7 @@
    "실"
   ]
  ],
- "kis": "OK BAA 8개",
+ "kis": "OK BAA 10개",
  "debug_4h_count": 358,
  "checked_day": "2026-12-22"
 }
