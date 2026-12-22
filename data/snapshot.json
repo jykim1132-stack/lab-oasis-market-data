@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-23 07:49",
+ "generated_kst": "2026-12-23 08:19",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.132,
+   "price": 106.126,
    "date": "2026-12-22",
    "chg_pct": -0.03,
    "status": "최근값",
@@ -117,36 +117,36 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1336.62,
+   "price": 1336.9,
    "date": "2026-12-22",
-   "chg_pct": -0.43,
+   "chg_pct": -0.41,
    "status": "최근값",
    "prev_close": 1342.4,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3615.8,
+   "price": 3619.1001,
    "date": "2026-12-22",
-   "chg_pct": -0.55,
+   "chg_pct": -0.46,
    "status": "최근값",
    "prev_close": 3635.8999,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 84.52,
+   "price": 84.37,
    "date": "2026-12-22",
-   "chg_pct": 3.15,
+   "chg_pct": 2.97,
    "status": "최근값",
    "prev_close": 81.94,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48573.75,
+   "price": 48336.75,
    "date": "2026-12-22",
-   "chg_pct": 7.98,
+   "chg_pct": 7.45,
    "status": "최근값",
    "prev_close": 44984.3203,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "애프터마켓 12/23 13:50 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": 0.12,
-    "usdkrw_pct": -0.01,
-    "krw_pct": 0.11,
+    "usdkrw_pct": 0.0,
+    "krw_pct": 0.12,
     "usdkrw_ref": 1336.82,
-    "usdkrw_now": 1336.62,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-22 16:00 ET) 값 1336.82 → 최근 1336.62 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1336.85,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-22 16:00 ET) 값 1336.82 → 최근 1336.85 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.48,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": -0.346,
-     "signal": -0.5,
-     "hist": 0.154,
+     "macd": -0.192,
+     "signal": -0.438,
+     "hist": 0.247,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "골든",
       "bar": "12/23 03:00",
-      "bars_ago": 3
+      "bars_ago": 4
      },
-     "rsi14": 52.9,
-     "last_bar": "12/23 06:00",
-     "close": 124.95,
+     "rsi14": 59.8,
+     "last_bar": "12/23 07:00",
+     "close": 125.88,
      "approx_bars_last35": 0
     },
     "4h": {
