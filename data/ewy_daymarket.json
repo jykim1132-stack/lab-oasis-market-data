@@ -427,10 +427,15 @@
 "2026-12-23T23:20:00-05:00": 125.18
 },
 "last_fetch": {
-"ok": false,
+"ok": true,
 "new_token": false,
 "added": 0,
-"error": "<urlopen error timed out>",
+"excd": "BAA",
+"fetched": 29,
+"range": [
+"12/22 14:00",
+"12/23 17:20"
+],
 "at": "2026-12-23 19:04 KST"
 }
 }
