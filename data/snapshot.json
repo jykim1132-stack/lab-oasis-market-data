@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-23 20:04",
+ "generated_kst": "2026-12-23 20:34",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.23,
+   "price": 17.25,
    "date": "2026-12-23",
-   "chg_pct": 1.35,
+   "chg_pct": 1.47,
    "status": "최근값",
    "prev_close": 17.0,
    "source": "Yahoo"
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.287,
+   "price": 106.291,
    "date": "2026-12-23",
    "chg_pct": 0.12,
    "status": "최근값",
@@ -117,7 +117,7 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1338.39,
+   "price": 1338.5,
    "date": "2026-12-23",
    "chg_pct": 0.52,
    "status": "최근값",
@@ -126,27 +126,27 @@
   },
   "GC=F": {
    "name": "금",
-   "price": 3620.2,
+   "price": 3623.3,
    "date": "2026-12-23",
-   "chg_pct": 0.36,
+   "chg_pct": 0.44,
    "status": "최근값",
    "prev_close": 3607.3,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.66,
+   "price": 81.56,
    "date": "2026-12-23",
-   "chg_pct": -3.18,
+   "chg_pct": -3.3,
    "status": "최근값",
    "prev_close": 84.34,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 47166.0117,
+   "price": 47099.2188,
    "date": "2026-12-23",
-   "chg_pct": -1.7,
+   "chg_pct": -1.84,
    "status": "최근값",
    "prev_close": 47983.5195,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "프리마켓 12/24 13:30 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -1.75,
-    "usdkrw_pct": 0.41,
-    "krw_pct": -1.35,
+    "usdkrw_pct": 0.42,
+    "krw_pct": -1.34,
     "usdkrw_ref": 1332.94,
-    "usdkrw_now": 1338.39,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1338.39 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1338.5,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-21 16:00 ET) 값 1332.94 → 최근 1338.50 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.54,
