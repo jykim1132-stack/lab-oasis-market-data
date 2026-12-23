@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-24 07:34",
+ "generated_kst": "2026-12-24 08:04",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -117,7 +117,7 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1337.13,
+   "price": 1337.05,
    "date": "2026-12-23",
    "chg_pct": 0.42,
    "status": "최근값",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 47110.3789,
+   "price": 46905.1719,
    "date": "2026-12-23",
-   "chg_pct": -1.82,
+   "chg_pct": -2.25,
    "status": "최근값",
    "prev_close": 47983.5195,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "애프터마켓 12/24 13:30 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -1.7,
-    "usdkrw_pct": 0.0,
+    "usdkrw_pct": -0.0,
     "krw_pct": -1.7,
     "usdkrw_ref": 1337.08,
-    "usdkrw_now": 1337.13,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1337.13 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1337.05,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1337.05 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.26,
@@ -226,19 +226,19 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.48,
-     "signal": 0.288,
-     "hist": 0.192,
+     "macd": 0.552,
+     "signal": 0.341,
+     "hist": 0.211,
      "hist_dir": "증가",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/24 02:00",
-      "bars_ago": 4
+      "bars_ago": 5
      },
-     "rsi14": 64.9,
-     "last_bar": "12/24 06:00",
-     "close": 127.56,
+     "rsi14": 65.6,
+     "last_bar": "12/24 07:00",
+     "close": 127.69,
      "approx_bars_last35": 0
     },
     "4h": {
