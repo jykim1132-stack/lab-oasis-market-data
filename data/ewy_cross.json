@@ -4,11 +4,11 @@
  "tf": {
   "1h": {
    "state": "above",
-   "macd": 0.2527,
-   "signal": 0.1001,
-   "hist": 0.1526,
+   "macd": 0.2519,
+   "signal": 0.0999,
+   "hist": 0.152,
    "zero": "0선 위",
-   "close": 126.36,
+   "close": 126.35,
    "rsi14": 59.5,
    "bar": "12/23 19:00 KST",
    "last_cross": "골든크로스 12/23 03:00 KST"
