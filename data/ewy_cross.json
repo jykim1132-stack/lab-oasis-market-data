@@ -4,9 +4,9 @@
  "tf": {
   "1h": {
    "state": "above",
-   "macd": 0.0904,
-   "signal": -0.0385,
-   "hist": 0.1289,
+   "macd": 0.0807,
+   "signal": -0.0479,
+   "hist": 0.1286,
    "zero": "0선 위",
    "close": 124.76,
    "rsi14": 55.2,
@@ -199,7 +199,7 @@
    "실"
   ]
  ],
- "kis": "OK BAA 9개",
+ "kis": "OK BAA 11개",
  "debug_4h_count": 359,
  "checked_day": "2026-12-23"
 }
