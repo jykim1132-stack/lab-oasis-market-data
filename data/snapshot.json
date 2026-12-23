@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-24 06:19",
+ "generated_kst": "2026-12-24 06:34",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 15.73,
+   "price": 15.68,
    "date": "2026-12-23",
-   "chg_pct": -7.47,
+   "chg_pct": -7.76,
    "status": "최근값",
    "prev_close": 17.0,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.336,
+   "price": 106.33,
    "date": "2026-12-23",
-   "chg_pct": 0.17,
+   "chg_pct": 0.16,
    "status": "최근값",
    "prev_close": 106.16,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1337.71,
+   "price": 1337.25,
    "date": "2026-12-23",
-   "chg_pct": 0.47,
+   "chg_pct": 0.43,
    "status": "최근값",
    "prev_close": 1331.51,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3638.7,
+   "price": 3638.3999,
    "date": "2026-12-23",
-   "chg_pct": 0.87,
+   "chg_pct": 0.86,
    "status": "최근값",
    "prev_close": 3607.3,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.27,
+   "price": 81.19,
    "date": "2026-12-23",
-   "chg_pct": -3.64,
+   "chg_pct": -3.73,
    "status": "최근값",
    "prev_close": 84.34,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 46911.6406,
+   "price": 46923.3398,
    "date": "2026-12-23",
-   "chg_pct": -2.23,
+   "chg_pct": -2.21,
    "status": "최근값",
    "prev_close": 47983.5195,
    "source": "Yahoo"
@@ -160,9 +160,9 @@
     "ewy_pct": -1.7,
     "usdkrw_pct": 0.0,
     "krw_pct": -1.7,
-    "usdkrw_ref": 1337.39,
-    "usdkrw_now": 1337.39,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.39 → 최근 1337.39 (Yahoo KRW=X 60분봉)"
+    "usdkrw_ref": 1337.25,
+    "usdkrw_now": 1337.25,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.25 → 최근 1337.25 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -9.26,
@@ -359,9 +359,9 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": 193.668,
-     "signal": 280.933,
-     "hist": -87.266,
+     "macd": 193.67,
+     "signal": 280.936,
+     "hist": -87.267,
      "hist_dir": "증가",
      "zero": "0선 위",
      "last_cross": {
@@ -375,9 +375,9 @@
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": -64.314,
-     "signal": -216.4,
-     "hist": 152.086,
+     "macd": -64.268,
+     "signal": -216.355,
+     "hist": 152.087,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
