@@ -429,13 +429,13 @@
 "last_fetch": {
 "ok": true,
 "new_token": false,
-"added": 1,
+"added": 0,
 "excd": "BAA",
 "fetched": 29,
 "range": [
 "12/22 14:00",
 "12/23 17:20"
 ],
-"at": "2026-12-23 18:04 KST"
+"at": "2026-12-23 18:19 KST"
 }
 }
