@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-24 21:04",
+ "generated_kst": "2026-12-24 21:34",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 15.55,
+   "price": 15.57,
    "date": "2026-12-24",
-   "chg_pct": -0.83,
+   "chg_pct": -0.7,
    "status": "최근값",
    "prev_close": 15.68,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.246,
+   "price": 106.219,
    "date": "2026-12-24",
-   "chg_pct": -0.12,
+   "chg_pct": -0.14,
    "status": "최근값",
    "prev_close": 106.37,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.98,
+   "price": 1334.73,
    "date": "2026-12-24",
-   "chg_pct": -0.18,
+   "chg_pct": -0.12,
    "status": "최근값",
    "prev_close": 1336.33,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3658.2,
+   "price": 3653.8,
    "date": "2026-12-24",
-   "chg_pct": 1.09,
+   "chg_pct": 0.97,
    "status": "최근값",
    "prev_close": 3618.6001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.08,
+   "price": 80.73,
    "date": "2026-12-24",
-   "chg_pct": -0.26,
+   "chg_pct": -0.69,
    "status": "최근값",
    "prev_close": 81.29,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48249.9805,
+   "price": 48341.6992,
    "date": "2026-12-24",
-   "chg_pct": 2.66,
+   "chg_pct": 2.86,
    "status": "최근값",
    "prev_close": 46998.7852,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "프리마켓 12/25 13:40 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -0.67,
-    "usdkrw_pct": -0.23,
-    "krw_pct": -0.9,
+    "usdkrw_pct": -0.18,
+    "krw_pct": -0.85,
     "usdkrw_ref": 1337.08,
-    "usdkrw_now": 1333.98,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1333.98 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1334.73,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1334.73 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -8.11,
