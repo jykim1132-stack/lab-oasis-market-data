@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-25 05:49",
+ "generated_kst": "2026-12-25 06:19",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -117,9 +117,9 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.4,
+   "price": 1332.9,
    "date": "2026-12-24",
-   "chg_pct": -0.22,
+   "chg_pct": -0.26,
    "status": "최근값",
    "prev_close": 1336.33,
    "source": "Yahoo"
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48342.5195,
+   "price": 48462.3008,
    "date": "2026-12-24",
-   "chg_pct": 2.86,
+   "chg_pct": 3.11,
    "status": "최근값",
    "prev_close": 46998.7852,
    "source": "Yahoo"
@@ -160,9 +160,9 @@
     "ewy_pct": -0.16,
     "usdkrw_pct": 0.0,
     "krw_pct": -0.16,
-    "usdkrw_ref": 1333.4,
-    "usdkrw_now": 1333.4,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.40 → 최근 1333.40 (Yahoo KRW=X 60분봉)"
+    "usdkrw_ref": 1332.9,
+    "usdkrw_now": 1332.9,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1332.90 → 최근 1332.90 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -8.03,
@@ -226,36 +226,36 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": 0.162,
-     "signal": 0.249,
-     "hist": -0.087,
+     "macd": 0.126,
+     "signal": 0.224,
+     "hist": -0.099,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "데드",
       "bar": "12/25 02:00",
-      "bars_ago": 2
+      "bars_ago": 3
      },
-     "rsi14": 49.5,
-     "last_bar": "12/25 04:00",
-     "close": 126.69,
+     "rsi14": 48.4,
+     "last_bar": "12/25 05:00",
+     "close": 126.6,
      "approx_bars_last35": 1
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": 0.122,
-     "signal": -0.208,
-     "hist": 0.33,
-     "hist_dir": "증가",
+     "macd": 0.123,
+     "signal": -0.141,
+     "hist": 0.265,
+     "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/17 06:00",
-      "bars_ago": 34
+      "bars_ago": 35
      },
-     "rsi14": 53.8,
-     "last_bar": "12/24 22:00",
-     "close": 127.47,
+     "rsi14": 50.7,
+     "last_bar": "12/25 02:00",
+     "close": 126.6,
      "approx_bars_last35": 0
     },
     "1d": {
