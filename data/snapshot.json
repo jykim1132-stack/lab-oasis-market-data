@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-24 19:34",
+ "generated_kst": "2026-12-24 20:04",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -45,9 +45,9 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 183800.0,
+   "price": 183900.0,
    "date": "2026-12-24",
-   "chg_pct": 0.82,
+   "chg_pct": 0.88,
    "status": "종가",
    "prev_close": 182300.0,
    "source": "네이버 금융"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.291,
+   "price": 106.278,
    "date": "2026-12-24",
-   "chg_pct": -0.07,
+   "chg_pct": -0.09,
    "status": "최근값",
    "prev_close": 106.37,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1335.03,
+   "price": 1334.75,
    "date": "2026-12-24",
-   "chg_pct": -0.1,
+   "chg_pct": -0.12,
    "status": "최근값",
    "prev_close": 1336.33,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3666.0,
+   "price": 3662.8999,
    "date": "2026-12-24",
-   "chg_pct": 1.31,
+   "chg_pct": 1.22,
    "status": "최근값",
    "prev_close": 3618.6001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.94,
+   "price": 81.13,
    "date": "2026-12-24",
-   "chg_pct": -0.43,
+   "chg_pct": -0.2,
    "status": "최근값",
    "prev_close": 81.29,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48249.3984,
+   "price": 48095.5117,
    "date": "2026-12-24",
-   "chg_pct": 2.66,
+   "chg_pct": 2.33,
    "status": "최근값",
    "prev_close": 46998.7852,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "프리마켓 12/25 13:40 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
    "krw": {
     "ewy_pct": -0.67,
-    "usdkrw_pct": -0.16,
-    "krw_pct": -0.83,
+    "usdkrw_pct": -0.17,
+    "krw_pct": -0.84,
     "usdkrw_ref": 1337.08,
-    "usdkrw_now": 1334.88,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1334.88 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1334.75,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-23 16:00 ET) 값 1337.08 → 최근 1334.75 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -8.11,
