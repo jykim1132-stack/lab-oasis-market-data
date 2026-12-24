@@ -4,13 +4,13 @@
  "tf": {
   "1h": {
    "state": "above",
-   "macd": 0.5515,
-   "signal": 0.3407,
-   "hist": 0.2109,
+   "macd": 0.5887,
+   "signal": 0.3903,
+   "hist": 0.1984,
    "zero": "0선 위",
-   "close": 127.69,
-   "rsi14": 68.2,
-   "bar": "12/24 07:00 KST",
+   "close": 127.53,
+   "rsi14": 63.2,
+   "bar": "12/24 08:00 KST",
    "last_cross": "골든크로스 12/24 02:00 KST"
   },
   "4h": {
@@ -199,7 +199,7 @@
    "실"
   ]
  ],
- "kis": "OK BAA 29개",
+ "kis": "OK None 0개",
  "debug_4h_count": 357,
  "checked_day": "2026-12-24"
 }
