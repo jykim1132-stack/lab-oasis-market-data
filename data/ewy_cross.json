@@ -26,12 +26,12 @@
   },
   "1d": {
    "state": "below",
-   "macd": NaN,
-   "signal": NaN,
-   "hist": NaN,
+   "macd": -5.4327,
+   "signal": -4.5782,
+   "hist": -0.8545,
    "zero": "0선 아래",
-   "close": NaN,
-   "rsi14": NaN,
+   "close": 126.69,
+   "rsi14": 33.1,
    "bar": "12/25 06:00 KST",
    "last_cross": "데드크로스 12/16 06:00 KST"
   },
