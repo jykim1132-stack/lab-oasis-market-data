@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-25 23:34",
+ "generated_kst": "2026-12-26 00:04",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49586.3516,
+   "price": 49475.5586,
    "date": "2026-12-25",
-   "chg_pct": 0.81,
+   "chg_pct": 0.59,
    "status": "최근값",
    "prev_close": 49187.4961,
    "source": "Yahoo"
@@ -433,33 +433,6 @@
  },
  "note": "사실·계산만. 매매 권유 아님.",
  "events_7d": [
-  {
-   "date": "2026-12-24",
-   "time_local": "13:00 ET 조기 마감",
-   "kst": "2026-12-25 03:00",
-   "region": "US",
-   "type": "EARLY_CLOSE_US",
-   "title": "NYSE 조기 마감(13:00 ET, 옵션 13:15)",
-   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
-  },
-  {
-   "date": "2026-12-25",
-   "time_local": null,
-   "kst": null,
-   "region": "KR",
-   "type": "HOLIDAY_KR",
-   "title": "KRX 휴장(성탄절)",
-   "source": "규칙: 관공서의 공휴일에 관한 규정상 12월 25일 공휴일 → KRX 휴장 (2026 공식 페이지 직접 확인은 못 함)"
-  },
-  {
-   "date": "2026-12-25",
-   "time_local": null,
-   "kst": null,
-   "region": "US",
-   "type": "HOLIDAY_US",
-   "title": "NYSE 휴장(크리스마스)",
-   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
-  },
   {
    "date": "2026-12-31",
    "time_local": null,
