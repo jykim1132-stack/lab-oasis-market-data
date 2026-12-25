@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-25 22:04",
+ "generated_kst": "2026-12-25 22:34",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -117,7 +117,7 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1342.13,
+   "price": 1342.14,
    "date": "2026-12-25",
    "chg_pct": 0.44,
    "status": "최근값",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49906.8906,
+   "price": 49612.4805,
    "date": "2026-12-25",
-   "chg_pct": 1.46,
+   "chg_pct": 0.86,
    "status": "최근값",
    "prev_close": 49187.4961,
    "source": "Yahoo"
@@ -161,8 +161,8 @@
     "usdkrw_pct": 0.65,
     "krw_pct": 0.82,
     "usdkrw_ref": 1333.43,
-    "usdkrw_now": 1342.13,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1342.13 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1342.14,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1342.14 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.73,
