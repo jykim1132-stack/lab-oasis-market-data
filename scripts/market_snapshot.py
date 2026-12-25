@@ -5,8 +5,8 @@
   + 일정(data/events.json, 공식 출처 확인분만).
 - 값마다 기준 시각(KST)·출처·장중/종가 여부를 적는다. 사실·계산만 담는다(매매 권유 아님). 주문 기능 없음.
 """
-import json, os, sys
-from datetime import datetime, timedelta
+import json, math, os, sys
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -93,7 +93,33 @@ def load_events():
         return []
 
 
-def market_states(now, events):
+def load_blue_ocean_calendar():
+    """공식 ATS 휴장일: 미국 동부시간의 야간 세션 시작일 기준."""
+    try:
+        with open(os.path.join(ROOT, "blue_ocean_holidays.json"), encoding="utf-8") as f:
+            raw = json.load(f)
+        first = date.fromisoformat(raw["coverage_start"])
+        last = date.fromisoformat(raw["coverage_end"])
+        closed = {date.fromisoformat(d) for d in raw["closed_session_starts"]}
+        if first > last or not closed or any(d < first or d > last for d in closed):
+            return None
+        return first, last, closed
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def blue_ocean_open(ts, calendar):
+    """True=정규 ATS 세션, False=휴장/장외, None=달력 미확인."""
+    et = ts.astimezone(ET)
+    if not is_day_session(et):
+        return False
+    start = et.date() if et.hour >= 20 else et.date() - timedelta(days=1)
+    if calendar is None or not calendar[0] <= start <= calendar[1]:
+        return None
+    return start not in calendar[2]
+
+
+def market_states(now, events, boat_calendar):
     hol = lambda t: {e["date"] for e in events if e.get("type") == t}
     et = now.astimezone(ET)
     t, d = et.hour + et.minute / 60, et.strftime("%Y-%m-%d")
@@ -105,7 +131,9 @@ def market_states(now, events):
     else:
         us = None
     if us is None:
-        us = "주간거래(블루오션)" if is_day_session(et) else "휴장/장외"
+        boats = blue_ocean_open(et, boat_calendar)
+        us = ("주간거래(블루오션)" if boats is True else
+              "주간거래 상태 미확인" if boats is None else "휴장/장외")
     k = now.astimezone(KST)
     kt = k.hour + k.minute / 60
     kr_open = k.weekday() < 5 and k.strftime("%Y-%m-%d") not in hol("HOLIDAY_KR") and 9 <= kt < 15.5
@@ -198,29 +226,71 @@ def kodex_intraday(now):
     return {"1h": f(h1), "4h": f(h4)}
 
 
-def ewy_intraday(now):
+def ewy_intraday(now, events, boat_calendar):
+    # Snapshot-only validation. Do not change the alert engine or its stored state.
+    day = {}
     try:
-        store = json.load(open(os.path.join(ROOT, "ewy_daymarket.json"), encoding="utf-8"))
-        day = {datetime.fromisoformat(k): v for k, v in store.get("bars", {}).items()}
-    except Exception:
-        day = {}
+        with open(os.path.join(ROOT, "ewy_daymarket.json"), encoding="utf-8") as f:
+            store = json.load(f)
+        for k, v in store.get("bars", {}).items():
+            try:
+                st = datetime.fromisoformat(k)
+                if st.tzinfo is None or not math.isfinite(v) or v <= 0:
+                    continue
+                # KIS 저장 키는 봉 시작 ET. 완료된 실제 개장 세션의 봉만 사용.
+                if st + timedelta(minutes=10) <= now and blue_ocean_open(st, boat_calendar) is True:
+                    day[st] = v
+            except (TypeError, ValueError):
+                continue
+    except (OSError, ValueError, AttributeError):
+        pass
     data = ec.bars(now.astimezone(ET), day)
     out = {}
-    for tf in ("1h", "4h"):
-        seq = data.get(tf, [])
+    for tf, hours in (("1h", 1), ("4h", 4)):
+        seq = []
+        for bar in data.get(tf, []):
+            t = bar[0].astimezone(ET)
+            if t + timedelta(hours=hours) > now:
+                continue
+            if t.hour >= 20 or t.hour < 4:
+                # The alert engine may synthesize overnight bars. Exclude closed or
+                # unknown ATS sessions from snapshot indicators only.
+                if blue_ocean_open(t, boat_calendar) is not True:
+                    continue
+            elif market_states(t, events, boat_calendar)["us"] == "휴장/장외":
+                continue
+            seq.append(bar)
         out[tf] = tf_pack([t.astimezone(KST).strftime("%m/%d %H:%M") for t, _, _ in seq], [c for _, c, _ in seq])
         if out[tf]:
             out[tf]["approx_bars_last35"] = sum(1 for x in seq[-35:] if not x[2])
-    # 현재가: 야후 30분봉(프리·정규·애프터) 마지막 값과 한투 주간거래 10분봉 마지막 값 중 더 최근 것
     cands = []
     if data.get("_last"):
         t, p = data["_last"]
-        cands.append((t, p, "Yahoo 30분봉(프리·정규·애프터, 진행 중 봉 포함)"))
+        et = t.astimezone(ET)
+        # Yahoo's time labels the start of a 30m bar; a current bar is indicative,
+        # explicitly marked as potentially incomplete, never a future value.
+        if (t <= now and 4 <= et.hour < 20 and math.isfinite(p) and p > 0 and
+                market_states(t, events, boat_calendar)["us"] in ("프리마켓", "정규장", "애프터마켓")):
+            cands.append((t, p, "Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)"))
     if day:
         t = max(day)
-        cands.append((t + timedelta(minutes=10), day[t], "한투 API 주간거래 10분봉(EXCD=BAA)"))
+        cands.append((t + timedelta(minutes=10), day[t], "한투 API 주간거래 10분봉 마감(EXCD=BAA)"))
     last = max(cands, key=lambda x: x[0]) if cands else None
     return out, last
+
+
+def ewy_display_price(now, dates, closes, live, ms, last, events):
+    price = closes[-1]
+    note = f"일봉 {dates[-1]} {'장중' if live else '종가'}, Yahoo"
+    # Compare ET close (13:00 on early-close days), not the same date at 06:00 KST.
+    end_hour = 13 if any(e.get("type") == "EARLY_CLOSE_US" and e["date"] == dates[-1]
+                         for e in events) else 16
+    baseline = datetime.strptime(dates[-1], "%Y-%m-%d").replace(
+        hour=0 if live else end_hour, tzinfo=ET)
+    if last and baseline < last[0] <= now:
+        price = last[1]
+        note = f"{ms['us']} · 최근 유효값 {last[0].astimezone(KST).strftime('%m/%d %H:%M')} KST, {last[2]}"
+    return price, note
 
 
 def fmt_tf(name, p):
@@ -252,11 +322,14 @@ def section(title, info):
     return L
 
 
-def main():
-    now = datetime.now(KST)
+def main(now=None):
+    now = now or datetime.now(KST)
     events = load_events()
-    ms = market_states(now, events)
+    boat_calendar = load_blue_ocean_calendar()
+    ms = market_states(now, events, boat_calendar)
     errors = []
+    if ms["us"] == "주간거래 상태 미확인":
+        errors.append("Blue Ocean ATS 휴장 달력 미확인")
     snap = {"generated_kst": now.strftime("%Y-%m-%d %H:%M"), "market_state": ms, "quotes": {}, "focus": {},
             "sources": {"daily": "Yahoo Finance 일봉(yfinance, 16종목 일괄)", "ewy_intraday": "Yahoo 30분봉 + 한투 API 주간거래 10분봉",
                         "kodex_intraday": "Yahoo 60분봉", "events": "data/events.json(공식 출처 확인분)"},
@@ -287,13 +360,10 @@ def main():
 
     # EWY
     try:
-        intr, last = ewy_intraday(now)
+        intr, last = ewy_intraday(now, events, boat_calendar)
         dates, o, h, l, c = frames["EWY"]
         live = is_live("US", dates[-1], now, ms)
-        price, note = c[-1], f"일봉 {dates[-1]} {'장중' if live else '종가'}, Yahoo"
-        if last and last[0].astimezone(KST) > datetime.strptime(dates[-1], "%Y-%m-%d").replace(hour=6, tzinfo=KST):
-            price = last[1]
-            note = f"{ms['us']} {last[0].astimezone(KST).strftime('%m/%d %H:%M')} KST, {last[2]}"
+        price, note = ewy_display_price(now, dates, c, live, ms, last, events)
         ref_close = c[-2] if live else c[-1]
         dl = daily_levels(dates, o, h, l, c, price, live)
         wd, wc = weekly(dates, c)
@@ -315,7 +385,7 @@ def main():
             errors.append(f"원화 환산: {e.__class__.__name__}")
         snap["focus"]["EWY"] = {"price": round(price, 2), "price_note": note, "krw": k, "daily": dl,
                                 "tf": {**intr, "1d": tf_pack(dates, c), "1w": tf_pack(wd, wc)},
-                                "tf_note": "1h·4h는 마감된 봉(24시간: 주간거래는 한투 실데이터, 빈 구간은 직전가 근사). 일·주는 최신 일봉 포함(장중이면 진행 중 값)"}
+                                "tf_note": "1h·4h는 마감된 봉(휴장/미확인 ATS 제외, 개장 주간거래는 한투 실데이터, 빈 구간은 직전가 근사). 일·주는 최신 일봉 포함(장중이면 진행 중 값)"}
     except Exception as e:
         errors.append(f"EWY 분석: {e.__class__.__name__}: {e}")
 
