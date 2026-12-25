@@ -1,7 +1,7 @@
 {
- "generated_kst": "2026-12-25 13:34",
+ "generated_kst": "2026-12-25 14:04",
  "market_state": {
-  "us": "주간거래(블루오션)",
+  "us": "휴장/장외",
   "kr": "마감/휴장",
   "kr_open": false,
   "us_regular": false
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.064,
+   "price": 106.06,
    "date": "2026-12-24",
    "chg_pct": -0.29,
    "status": "최근값",
@@ -117,9 +117,9 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1333.01,
+   "price": 1332.45,
    "date": "2026-12-25",
-   "chg_pct": -0.24,
+   "chg_pct": -0.28,
    "status": "최근값",
    "prev_close": 1336.25,
    "source": "Yahoo"
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49306.3906,
+   "price": 49331.6406,
    "date": "2026-12-25",
-   "chg_pct": 4.91,
+   "chg_pct": 4.96,
    "status": "최근값",
    "prev_close": 46998.7852,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 126.49,
-   "price_note": "주간거래(블루오션) 12/25 13:40 KST, 한투 API 주간거래 10분봉(EXCD=BAA)",
+   "price": 126.9,
+   "price_note": "휴장/장외 · 최근 유효값 12/25 06:30 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
-    "ewy_pct": -0.16,
+    "ewy_pct": 0.17,
     "usdkrw_pct": -0.03,
-    "krw_pct": -0.19,
+    "krw_pct": 0.14,
     "usdkrw_ref": 1333.43,
-    "usdkrw_now": 1333.01,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1333.01 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1333.02,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1333.02 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -8.03,
-    "vs_sma50": -11.21,
-    "vs_sma200": -23.1,
+    "vs_sma20": -7.73,
+    "vs_sma50": -10.92,
+    "vs_sma200": -22.85,
     "sma20": 137.53,
     "sma50": 142.45,
     "sma200": 164.49,
     "bb_upper": 159.11,
     "bb_lower": 115.95,
-    "bb_pctb": 24.4,
+    "bb_pctb": 25.4,
     "atr14": 5.537,
-    "atr14_pct": 4.38,
-    "stop_1_5atr": 118.18,
-    "stop_2atr": 115.42,
+    "atr14_pct": 4.36,
+    "stop_1_5atr": 118.59,
+    "stop_2atr": 115.83,
     "high_52w": 220.89,
     "low_52w": 94.0,
-    "vs_52w_high": -42.74,
-    "vs_52w_low": 34.56,
+    "vs_52w_high": -42.55,
+    "vs_52w_low": 35.0,
     "ref_session": {
      "date": "2026-12-24",
      "high": 127.71,
@@ -190,55 +190,55 @@
     },
     "levels_above": [
      {
-      "name": "직전세션 종가(2026-12-24)",
-      "price": 126.69,
-      "dist_pct": 0.16
-     },
-     {
       "name": "직전세션 고가(2026-12-24)",
       "price": 127.71,
-      "dist_pct": 0.96
+      "dist_pct": 0.64
      },
      {
       "name": "20일선",
       "price": 137.53,
-      "dist_pct": 8.73
+      "dist_pct": 8.38
+     },
+     {
+      "name": "스윙 고점(2026-11-19)",
+      "price": 141.72,
+      "dist_pct": 11.68
      }
     ],
     "levels_below": [
      {
+      "name": "직전세션 종가(2026-12-24)",
+      "price": 126.69,
+      "dist_pct": -0.17
+     },
+     {
       "name": "직전세션 저가(2026-12-24)",
       "price": 126.21,
-      "dist_pct": -0.22
+      "dist_pct": -0.54
      },
      {
       "name": "스윙 저점(2026-11-20)",
       "price": 122.18,
-      "dist_pct": -3.41
-     },
-     {
-      "name": "20일 저가",
-      "price": 118.48,
-      "dist_pct": -6.33
+      "dist_pct": -3.72
      }
     ]
    },
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": 0.123,
-     "signal": 0.175,
-     "hist": -0.051,
-     "hist_dir": "감소",
+     "macd": 0.119,
+     "signal": 0.203,
+     "hist": -0.084,
+     "hist_dir": "증가",
      "zero": "0선 위",
      "last_cross": {
       "kind": "데드",
       "bar": "12/25 02:00",
-      "bars_ago": 7
+      "bars_ago": 4
      },
-     "rsi14": 47.8,
-     "last_bar": "12/25 12:00",
-     "close": 126.61,
+     "rsi14": 52.1,
+     "last_bar": "12/25 06:00",
+     "close": 126.9,
      "approx_bars_last35": 1
     },
     "4h": {
@@ -291,7 +291,7 @@
      "close": 126.69
     }
    },
-   "tf_note": "1h·4h는 마감된 봉(24시간: 주간거래는 한투 실데이터, 빈 구간은 직전가 근사). 일·주는 최신 일봉 포함(장중이면 진행 중 값)"
+   "tf_note": "1h·4h는 마감된 봉(휴장/미확인 ATS 제외, 개장 주간거래는 한투 실데이터, 빈 구간은 직전가 근사). 일·주는 최신 일봉 포함(장중이면 진행 중 값)"
   },
   "069500.KS": {
    "price": 81495,
