@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-25 16:04",
+ "generated_kst": "2026-12-25 16:19",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -144,11 +144,11 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49676.1094,
+   "price": 49749.1289,
    "date": "2026-12-25",
-   "chg_pct": 5.7,
+   "chg_pct": 1.14,
    "status": "최근값",
-   "prev_close": 46998.7852,
+   "prev_close": 49187.4961,
    "source": "Yahoo"
   }
  },
