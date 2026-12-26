@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-26 08:34",
+ "generated_kst": "2026-12-26 09:04",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -117,11 +117,11 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1332.78,
-   "date": "2026-12-25",
-   "chg_pct": -0.26,
+   "price": 1336.25,
+   "date": "2026-12-24",
+   "chg_pct": -0.01,
    "status": "최근값",
-   "prev_close": 1336.25,
+   "prev_close": 1336.33,
    "source": "Yahoo"
   },
   "GC=F": {
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49909.3516,
-   "date": "2026-12-25",
-   "chg_pct": 1.47,
+   "price": 49854.7695,
+   "date": "2026-12-26",
+   "chg_pct": 1.36,
    "status": "최근값",
    "prev_close": 49187.4961,
    "source": "Yahoo"
