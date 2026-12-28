@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-28 18:19",
+ "generated_kst": "2026-12-28 18:49",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 179200.0,
+   "price": 178800.0,
    "date": "2026-12-28",
-   "chg_pct": -2.56,
+   "chg_pct": -2.77,
    "status": "종가",
    "prev_close": 183900.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1121000.0,
+   "price": 1119000.0,
    "date": "2026-12-28",
-   "chg_pct": -4.6,
+   "chg_pct": -4.77,
    "status": "종가",
    "prev_close": 1175000.0,
    "source": "네이버 금융"
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 17.1,
+   "price": 17.2,
    "date": "2026-12-28",
-   "chg_pct": 15.38,
+   "chg_pct": 16.06,
    "status": "최근값",
    "prev_close": 14.82,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.452,
+   "price": 106.38,
    "date": "2026-12-28",
-   "chg_pct": 0.37,
+   "chg_pct": 0.3,
    "status": "최근값",
    "prev_close": 106.06,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1340.8199,
+   "price": 1339.78,
    "date": "2026-12-28",
-   "chg_pct": 0.34,
+   "chg_pct": 0.26,
    "status": "최근값",
    "prev_close": 1336.25,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3614.7,
+   "price": 3613.2,
    "date": "2026-12-28",
-   "chg_pct": -0.88,
+   "chg_pct": -0.92,
    "status": "최근값",
    "prev_close": 3646.7,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 81.18,
+   "price": 81.29,
    "date": "2026-12-28",
-   "chg_pct": 0.31,
+   "chg_pct": 0.44,
    "status": "최근값",
    "prev_close": 80.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48215.2109,
+   "price": 48302.8008,
    "date": "2026-12-28",
-   "chg_pct": -2.08,
+   "chg_pct": -1.9,
    "status": "최근값",
    "prev_close": 49236.9883,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 123.07,
-   "price_note": "프리마켓 · 최근 유효값 12/28 18:00 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
+   "price": 122.98,
+   "price_note": "프리마켓 · 최근 유효값 12/28 18:30 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
-    "ewy_pct": -2.86,
-    "usdkrw_pct": 0.55,
-    "krw_pct": -2.33,
+    "ewy_pct": -2.93,
+    "usdkrw_pct": 0.52,
+    "krw_pct": -2.43,
     "usdkrw_ref": 1333.43,
-    "usdkrw_now": 1340.82,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1340.82 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1340.38,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1340.38 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -10.51,
-    "vs_sma50": -13.61,
-    "vs_sma200": -25.18,
+    "vs_sma20": -10.58,
+    "vs_sma50": -13.67,
+    "vs_sma200": -25.24,
     "sma20": 137.53,
     "sma50": 142.45,
     "sma200": 164.49,
     "bb_upper": 159.11,
     "bb_lower": 115.95,
-    "bb_pctb": 16.5,
+    "bb_pctb": 16.3,
     "atr14": 5.537,
     "atr14_pct": 4.5,
-    "stop_1_5atr": 114.76,
-    "stop_2atr": 112.0,
+    "stop_1_5atr": 114.67,
+    "stop_2atr": 111.91,
     "high_52w": 220.89,
     "low_52w": 94.0,
-    "vs_52w_high": -44.28,
-    "vs_52w_low": 30.93,
+    "vs_52w_high": -44.33,
+    "vs_52w_low": 30.83,
     "ref_session": {
      "date": "2026-12-24",
      "high": 127.71,
@@ -192,34 +192,34 @@
      {
       "name": "직전세션 저가(2026-12-24)",
       "price": 126.21,
-      "dist_pct": 2.55
+      "dist_pct": 2.63
      },
      {
       "name": "직전세션 종가(2026-12-24)",
       "price": 126.69,
-      "dist_pct": 2.94
+      "dist_pct": 3.02
      },
      {
       "name": "직전세션 고가(2026-12-24)",
       "price": 127.71,
-      "dist_pct": 3.77
+      "dist_pct": 3.85
      }
     ],
     "levels_below": [
      {
       "name": "스윙 저점(2026-11-20)",
       "price": 122.18,
-      "dist_pct": -0.72
+      "dist_pct": -0.65
      },
      {
       "name": "20일 저가",
       "price": 118.48,
-      "dist_pct": -3.73
+      "dist_pct": -3.66
      },
      {
       "name": "볼린저 하단",
       "price": 115.95,
-      "dist_pct": -5.78
+      "dist_pct": -5.71
      }
     ]
    },
