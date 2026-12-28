@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-28 17:19",
+ "generated_kst": "2026-12-28 17:49",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -90,11 +90,11 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 14.82,
-   "date": "2026-12-24",
-   "chg_pct": -5.48,
+   "price": 17.15,
+   "date": "2026-12-28",
+   "chg_pct": 15.72,
    "status": "최근값",
-   "prev_close": 15.68,
+   "prev_close": 14.82,
    "source": "Yahoo"
   },
   "^TNX": {
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.43,
+   "price": 106.404,
    "date": "2026-12-28",
-   "chg_pct": 0.35,
+   "chg_pct": 0.32,
    "status": "최근값",
    "prev_close": 106.06,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1339.3101,
+   "price": 1339.54,
    "date": "2026-12-28",
-   "chg_pct": 0.23,
+   "chg_pct": 0.25,
    "status": "최근값",
    "prev_close": 1336.25,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3611.0,
+   "price": 3611.8,
    "date": "2026-12-28",
-   "chg_pct": -0.98,
+   "chg_pct": -0.96,
    "status": "최근값",
    "prev_close": 3646.7,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.98,
+   "price": 81.1,
    "date": "2026-12-28",
-   "chg_pct": 0.06,
+   "chg_pct": 0.21,
    "status": "최근값",
    "prev_close": 80.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 47955.6914,
+   "price": 48191.8398,
    "date": "2026-12-28",
-   "chg_pct": -2.6,
+   "chg_pct": -2.12,
    "status": "최근값",
    "prev_close": 49236.9883,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "주간거래(블루오션) · 최근 유효값 12/25 06:30 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
     "ewy_pct": 0.17,
-    "usdkrw_pct": 0.44,
-    "krw_pct": 0.61,
+    "usdkrw_pct": 0.46,
+    "krw_pct": 0.63,
     "usdkrw_ref": 1333.43,
-    "usdkrw_now": 1339.31,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1339.31 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1339.54,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-24 16:00 ET) 값 1333.43 → 최근 1339.54 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.73,
