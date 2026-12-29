@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-29 17:34",
+ "generated_kst": "2026-12-29 17:49",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.354,
+   "price": 106.36,
    "date": "2026-12-29",
    "chg_pct": -0.04,
    "status": "최근값",
@@ -117,36 +117,36 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1329.28,
+   "price": 1329.6801,
    "date": "2026-12-29",
-   "chg_pct": -0.3,
+   "chg_pct": -0.27,
    "status": "최근값",
    "prev_close": 1333.25,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3634.2,
+   "price": 3633.7,
    "date": "2026-12-29",
-   "chg_pct": 0.86,
+   "chg_pct": 0.85,
    "status": "최근값",
    "prev_close": 3603.1001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.63,
+   "price": 80.66,
    "date": "2026-12-29",
-   "chg_pct": 0.93,
+   "chg_pct": 0.96,
    "status": "최근값",
    "prev_close": 79.89,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48579.3516,
+   "price": 48717.4805,
    "date": "2026-12-29",
-   "chg_pct": -0.79,
+   "chg_pct": -0.51,
    "status": "최근값",
    "prev_close": 48965.0312,
    "source": "Yahoo"
@@ -161,8 +161,8 @@
     "usdkrw_pct": -0.7,
     "krw_pct": 1.35,
     "usdkrw_ref": 1338.64,
-    "usdkrw_now": 1329.28,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-28 16:00 ET) 값 1338.64 → 최근 1329.28 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1329.31,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-28 16:00 ET) 값 1338.64 → 최근 1329.31 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -6.9,
