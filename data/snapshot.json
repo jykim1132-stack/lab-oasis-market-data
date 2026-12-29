@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-29 16:34",
+ "generated_kst": "2026-12-29 17:04",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 180900.0,
+   "price": 180800.0,
    "date": "2026-12-29",
-   "chg_pct": 1.01,
+   "chg_pct": 0.95,
    "status": "종가",
    "prev_close": 179100.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1162000.0,
+   "price": 1163000.0,
    "date": "2026-12-29",
-   "chg_pct": 3.84,
+   "chg_pct": 3.93,
    "status": "종가",
    "prev_close": 1119000.0,
    "source": "네이버 금융"
@@ -117,36 +117,36 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1330.2,
+   "price": 1329.78,
    "date": "2026-12-29",
-   "chg_pct": -0.23,
+   "chg_pct": -0.26,
    "status": "최근값",
    "prev_close": 1333.25,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3630.0,
+   "price": 3628.0,
    "date": "2026-12-29",
-   "chg_pct": 0.75,
+   "chg_pct": 0.69,
    "status": "최근값",
    "prev_close": 3603.1001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.81,
+   "price": 80.47,
    "date": "2026-12-29",
-   "chg_pct": 1.15,
+   "chg_pct": 0.73,
    "status": "최근값",
    "prev_close": 79.89,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48757.2383,
+   "price": 48411.7812,
    "date": "2026-12-29",
-   "chg_pct": -0.42,
+   "chg_pct": -1.13,
    "status": "최근값",
    "prev_close": 48965.0312,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 127.57,
-   "price_note": "주간거래(블루오션) · 최근 유효값 12/29 15:30 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
+   "price": 127.74,
+   "price_note": "주간거래(블루오션) · 최근 유효값 12/29 16:50 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
    "krw": {
-    "ewy_pct": 2.09,
+    "ewy_pct": 2.22,
     "usdkrw_pct": -0.63,
-    "krw_pct": 1.45,
+    "krw_pct": 1.58,
     "usdkrw_ref": 1338.64,
-    "usdkrw_now": 1330.2,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-28 16:00 ET) 값 1338.64 → 최근 1330.20 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1330.18,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-28 16:00 ET) 값 1338.64 → 최근 1330.18 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -6.87,
-    "vs_sma50": -10.05,
-    "vs_sma200": -22.45,
+    "vs_sma20": -6.75,
+    "vs_sma50": -9.93,
+    "vs_sma200": -22.35,
     "sma20": 136.99,
     "sma50": 141.83,
     "sma200": 164.5,
     "bb_upper": 159.24,
     "bb_lower": 114.73,
-    "bb_pctb": 28.9,
+    "bb_pctb": 29.2,
     "atr14": 5.35,
     "atr14_pct": 4.19,
-    "stop_1_5atr": 119.54,
-    "stop_2atr": 116.87,
+    "stop_1_5atr": 119.71,
+    "stop_2atr": 117.04,
     "high_52w": 220.89,
     "low_52w": 95.05,
-    "vs_52w_high": -42.25,
-    "vs_52w_low": 34.21,
+    "vs_52w_high": -42.17,
+    "vs_52w_low": 34.39,
     "ref_session": {
      "date": "2026-12-28",
      "high": 125.25,
@@ -192,53 +192,53 @@
      {
       "name": "20일선",
       "price": 136.99,
-      "dist_pct": 7.38
+      "dist_pct": 7.24
      },
      {
       "name": "스윙 고점(2026-11-19)",
       "price": 141.72,
-      "dist_pct": 11.09
+      "dist_pct": 10.94
      },
      {
       "name": "50일선",
       "price": 141.83,
-      "dist_pct": 11.18
+      "dist_pct": 11.03
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 고가(2026-12-28)",
       "price": 125.25,
-      "dist_pct": -1.82
+      "dist_pct": -1.95
      },
      {
       "name": "직전세션 종가(2026-12-28)",
       "price": 124.96,
-      "dist_pct": -2.05
+      "dist_pct": -2.18
      },
      {
       "name": "직전세션 저가(2026-12-28)",
       "price": 123.36,
-      "dist_pct": -3.3
+      "dist_pct": -3.43
      }
     ]
    },
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.639,
-     "signal": 0.243,
-     "hist": 0.396,
+     "macd": 0.672,
+     "signal": 0.294,
+     "hist": 0.378,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
-      "bar": "12/29 00:00",
+      "bar": "12/29 01:00",
       "bars_ago": 15
      },
-     "rsi14": 74.6,
-     "last_bar": "12/29 15:00",
-     "close": 127.57,
+     "rsi14": 68.9,
+     "last_bar": "12/29 16:00",
+     "close": 127.74,
      "approx_bars_last35": 1
     },
     "4h": {
