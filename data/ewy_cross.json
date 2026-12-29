@@ -3,21 +3,21 @@
  "telegram_chat_id": 6670475341,
  "tf": {
   "1h": {
-   "state": "above",
-   "macd": 0.4957,
-   "signal": 0.4866,
-   "hist": 0.0092,
+   "state": "below",
+   "macd": 0.4404,
+   "signal": 0.4692,
+   "hist": -0.0288,
    "zero": "0선 위",
-   "close": 126.63,
-   "rsi14": 67.1,
-   "bar": "12/29 22:00 KST",
-   "last_cross": "골든크로스 12/29 00:00 KST"
+   "close": 126.43,
+   "rsi14": 63.9,
+   "bar": "12/29 23:00 KST",
+   "last_cross": "데드크로스 12/29 23:00 KST"
   },
   "4h": {
    "state": "above",
-   "macd": 0.0256,
-   "signal": -0.1325,
-   "hist": 0.1581,
+   "macd": 0.0205,
+   "signal": -0.137,
+   "hist": 0.1575,
    "zero": "0선 위",
    "close": 126.86,
    "rsi14": 50.9,
@@ -180,7 +180,7 @@
   ],
   [
    "12/29 06:00",
-   125.4,
+   125.25,
    "실"
   ],
   [
@@ -201,5 +201,5 @@
  ],
  "kis": "OK BAA 21개",
  "debug_4h_count": 355,
- "checked_day": "2026-12-29"
+ "checked_day": "2026-12-30"
 }
