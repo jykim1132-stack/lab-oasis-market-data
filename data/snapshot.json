@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-30 16:19",
+ "generated_kst": "2026-12-30 16:49",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -45,18 +45,18 @@
   },
   "005930.KS": {
    "name": "삼성전자",
-   "price": 176100.0,
+   "price": 176200.0,
    "date": "2026-12-30",
-   "chg_pct": -2.38,
+   "chg_pct": -2.33,
    "status": "종가",
    "prev_close": 180400.0,
    "source": "네이버 금융"
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1122000.0,
+   "price": 1121000.0,
    "date": "2026-12-30",
-   "chg_pct": -2.94,
+   "chg_pct": -3.03,
    "status": "종가",
    "prev_close": 1156000.0,
    "source": "네이버 금융"
@@ -117,36 +117,36 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1331.79,
+   "price": 1331.5699,
    "date": "2026-12-30",
-   "chg_pct": -0.4,
+   "chg_pct": -0.42,
    "status": "최근값",
    "prev_close": 1337.14,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3574.8,
+   "price": 3570.2,
    "date": "2026-12-30",
-   "chg_pct": 0.3,
+   "chg_pct": 0.17,
    "status": "최근값",
    "prev_close": 3564.2,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 77.93,
+   "price": 78.04,
    "date": "2026-12-30",
-   "chg_pct": -1.27,
+   "chg_pct": -1.13,
    "status": "최근값",
    "prev_close": 78.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48512.5508,
+   "price": 48600.2383,
    "date": "2026-12-30",
-   "chg_pct": 1.0,
+   "chg_pct": 1.18,
    "status": "최근값",
    "prev_close": 48033.0781,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "주간거래(블루오션) · 최근 유효값 12/30 15:40 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
    "krw": {
     "ewy_pct": 0.73,
-    "usdkrw_pct": -0.04,
-    "krw_pct": 0.69,
+    "usdkrw_pct": 0.0,
+    "krw_pct": 0.73,
     "usdkrw_ref": 1331.53,
-    "usdkrw_now": 1330.98,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1330.98 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1331.57,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1331.57 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.52,

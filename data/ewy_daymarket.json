@@ -542,13 +542,13 @@
 "last_fetch": {
 "ok": true,
 "new_token": false,
-"added": 1,
+"added": 0,
 "excd": "BAA",
 "fetched": 16,
 "range": [
 "12/29 14:10",
 "12/30 15:30"
 ],
-"at": "2026-12-30 16:34 KST"
+"at": "2026-12-30 16:49 KST"
 }
 }
