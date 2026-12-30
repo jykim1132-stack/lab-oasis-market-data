@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-30 22:04",
+ "generated_kst": "2026-12-30 22:34",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,9 +90,9 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 15.53,
+   "price": 15.51,
    "date": "2026-12-30",
-   "chg_pct": -0.13,
+   "chg_pct": -0.26,
    "status": "최근값",
    "prev_close": 15.55,
    "source": "Yahoo"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.933,
+   "price": 106.971,
    "date": "2026-12-30",
-   "chg_pct": 0.12,
+   "chg_pct": 0.15,
    "status": "최근값",
    "prev_close": 106.81,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1332.98,
+   "price": 1333.08,
    "date": "2026-12-30",
-   "chg_pct": -0.31,
+   "chg_pct": -0.3,
    "status": "최근값",
    "prev_close": 1337.14,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3538.6001,
+   "price": 3535.7,
    "date": "2026-12-30",
-   "chg_pct": -0.72,
+   "chg_pct": -0.8,
    "status": "최근값",
    "prev_close": 3564.2,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 76.76,
+   "price": 77.01,
    "date": "2026-12-30",
-   "chg_pct": -2.75,
+   "chg_pct": -2.43,
    "status": "최근값",
    "prev_close": 78.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48561.5898,
+   "price": 48577.9688,
    "date": "2026-12-30",
-   "chg_pct": 1.1,
+   "chg_pct": 1.13,
    "status": "최근값",
    "prev_close": 48033.0781,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 126.08,
+   "price": 125.85,
    "price_note": "프리마켓 · 최근 유효값 12/30 22:00 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
-    "ewy_pct": 0.98,
-    "usdkrw_pct": 0.11,
-    "krw_pct": 1.09,
+    "ewy_pct": 0.79,
+    "usdkrw_pct": 0.09,
+    "krw_pct": 0.88,
     "usdkrw_ref": 1331.53,
-    "usdkrw_now": 1332.98,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1332.98 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1332.78,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1332.78 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -7.29,
-    "vs_sma50": -10.78,
-    "vs_sma200": -23.36,
+    "vs_sma20": -7.46,
+    "vs_sma50": -10.94,
+    "vs_sma200": -23.5,
     "sma20": 135.99,
     "sma50": 141.32,
     "sma200": 164.51,
     "bb_upper": 158.55,
     "bb_lower": 113.43,
-    "bb_pctb": 28.0,
+    "bb_pctb": 27.5,
     "atr14": 5.342,
     "atr14_pct": 4.24,
-    "stop_1_5atr": 118.07,
-    "stop_2atr": 115.4,
+    "stop_1_5atr": 117.84,
+    "stop_2atr": 115.17,
     "high_52w": 220.89,
     "low_52w": 97.22,
-    "vs_52w_high": -42.92,
-    "vs_52w_low": 29.69,
+    "vs_52w_high": -43.03,
+    "vs_52w_low": 29.45,
     "ref_session": {
      "date": "2026-12-29",
      "high": 127.44,
@@ -192,41 +192,41 @@
      {
       "name": "직전세션 고가(2026-12-29)",
       "price": 127.44,
-      "dist_pct": 1.08
+      "dist_pct": 1.26
      },
      {
       "name": "20일선",
       "price": 135.99,
-      "dist_pct": 7.86
+      "dist_pct": 8.06
      },
      {
       "name": "50일선",
       "price": 141.32,
-      "dist_pct": 12.08
+      "dist_pct": 12.29
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 종가(2026-12-29)",
       "price": 124.86,
-      "dist_pct": -0.97
+      "dist_pct": -0.79
      },
      {
       "name": "직전세션 저가(2026-12-29)",
       "price": 124.76,
-      "dist_pct": -1.05
+      "dist_pct": -0.87
      },
      {
       "name": "스윙 저점(2026-12-22)",
       "price": 123.11,
-      "dist_pct": -2.36
+      "dist_pct": -2.18
      }
     ]
    },
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.04,
+     "macd": 0.041,
      "signal": 0.033,
      "hist": 0.007,
      "hist_dir": "증가",
@@ -236,16 +236,16 @@
       "bar": "12/30 21:00",
       "bars_ago": 0
      },
-     "rsi14": 53.3,
+     "rsi14": 53.4,
      "last_bar": "12/30 21:00",
-     "close": 126.09,
+     "close": 126.1,
      "approx_bars_last35": 2
     },
     "4h": {
      "state": "MACD>시그널",
-     "macd": -0.033,
+     "macd": -0.032,
      "signal": -0.076,
-     "hist": 0.043,
+     "hist": 0.044,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
@@ -255,7 +255,7 @@
      },
      "rsi14": 50.2,
      "last_bar": "12/30 18:00",
-     "close": 126.09,
+     "close": 126.1,
      "approx_bars_last35": 0
     },
     "1d": {
