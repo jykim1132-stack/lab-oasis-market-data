@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-30 16:49",
+ "generated_kst": "2026-12-30 17:19",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -54,9 +54,9 @@
   },
   "000660.KS": {
    "name": "SK하이닉스",
-   "price": 1121000.0,
+   "price": 1122000.0,
    "date": "2026-12-30",
-   "chg_pct": -3.03,
+   "chg_pct": -2.94,
    "status": "종가",
    "prev_close": 1156000.0,
    "source": "네이버 금융"
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.789,
+   "price": 106.818,
    "date": "2026-12-30",
-   "chg_pct": -0.02,
+   "chg_pct": 0.01,
    "status": "최근값",
    "prev_close": 106.81,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1331.5699,
+   "price": 1332.29,
    "date": "2026-12-30",
-   "chg_pct": -0.42,
+   "chg_pct": -0.36,
    "status": "최근값",
    "prev_close": 1337.14,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3570.2,
+   "price": 3572.7,
    "date": "2026-12-30",
-   "chg_pct": 0.17,
+   "chg_pct": 0.24,
    "status": "최근값",
    "prev_close": 3564.2,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 78.04,
+   "price": 78.25,
    "date": "2026-12-30",
-   "chg_pct": -1.13,
+   "chg_pct": -0.86,
    "status": "최근값",
    "prev_close": 78.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48600.2383,
+   "price": 48580.9688,
    "date": "2026-12-30",
-   "chg_pct": 1.18,
+   "chg_pct": 1.14,
    "status": "최근값",
    "prev_close": 48033.0781,
    "source": "Yahoo"
@@ -158,11 +158,11 @@
    "price_note": "주간거래(블루오션) · 최근 유효값 12/30 15:40 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
    "krw": {
     "ewy_pct": 0.73,
-    "usdkrw_pct": 0.0,
-    "krw_pct": 0.73,
+    "usdkrw_pct": 0.06,
+    "krw_pct": 0.79,
     "usdkrw_ref": 1331.53,
-    "usdkrw_now": 1331.57,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1331.57 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1332.29,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-29 16:00 ET) 값 1331.53 → 최근 1332.29 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -7.52,
@@ -226,20 +226,20 @@
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": 0.079,
-     "signal": 0.033,
-     "hist": 0.046,
+     "macd": 0.06,
+     "signal": 0.039,
+     "hist": 0.021,
      "hist_dir": "감소",
      "zero": "0선 위",
      "last_cross": {
       "kind": "골든",
       "bar": "12/30 11:00",
-      "bars_ago": 4
+      "bars_ago": 5
      },
      "rsi14": 49.2,
-     "last_bar": "12/30 15:00",
+     "last_bar": "12/30 16:00",
      "close": 125.77,
-     "approx_bars_last35": 1
+     "approx_bars_last35": 2
     },
     "4h": {
      "state": "MACD>시그널",
