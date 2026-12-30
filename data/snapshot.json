@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-31 08:04",
+ "generated_kst": "2026-12-31 08:34",
  "market_state": {
   "us": "애프터마켓",
   "kr": "마감/휴장",
@@ -108,45 +108,45 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.96,
+   "price": 106.981,
    "date": "2026-12-30",
-   "chg_pct": 0.14,
+   "chg_pct": 0.16,
    "status": "최근값",
    "prev_close": 106.81,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1334.72,
+   "price": 1334.25,
    "date": "2026-12-30",
-   "chg_pct": -0.18,
+   "chg_pct": -0.22,
    "status": "최근값",
    "prev_close": 1337.14,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3537.0,
+   "price": 3534.5,
    "date": "2026-12-30",
-   "chg_pct": -0.76,
+   "chg_pct": -0.83,
    "status": "최근값",
    "prev_close": 3564.2,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 77.43,
+   "price": 77.42,
    "date": "2026-12-30",
-   "chg_pct": -1.9,
+   "chg_pct": -1.91,
    "status": "최근값",
    "prev_close": 78.93,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49693.25,
+   "price": 49780.3789,
    "date": "2026-12-30",
-   "chg_pct": 3.46,
+   "chg_pct": 3.64,
    "status": "최근값",
    "prev_close": 48033.0781,
    "source": "Yahoo"
@@ -155,14 +155,14 @@
  "focus": {
   "EWY": {
    "price": 123.73,
-   "price_note": "애프터마켓 · 최근 유효값 12/31 07:30 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
+   "price_note": "애프터마켓 · 최근 유효값 12/31 08:00 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
     "ewy_pct": -0.0,
-    "usdkrw_pct": -0.06,
-    "krw_pct": -0.06,
+    "usdkrw_pct": -0.09,
+    "krw_pct": -0.09,
     "usdkrw_ref": 1335.52,
-    "usdkrw_now": 1334.72,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1334.72 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1334.36,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1334.36 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -8.16,
@@ -226,9 +226,9 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -0.566,
-     "signal": -0.378,
-     "hist": -0.188,
+     "macd": -0.579,
+     "signal": -0.38,
+     "hist": -0.198,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
@@ -236,9 +236,9 @@
       "bar": "12/30 22:00",
       "bars_ago": 9
      },
-     "rsi14": 31.9,
+     "rsi14": 29.2,
      "last_bar": "12/31 07:00",
-     "close": 123.73,
+     "close": 123.57,
      "approx_bars_last35": 1
     },
     "4h": {
