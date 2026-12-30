@@ -3,15 +3,15 @@
  "telegram_chat_id": 6670475341,
  "tf": {
   "1h": {
-   "state": "above",
-   "macd": 0.0452,
-   "signal": 0.0399,
-   "hist": 0.0052,
+   "state": "below",
+   "macd": 0.0291,
+   "signal": 0.0378,
+   "hist": -0.0087,
    "zero": "0선 위",
-   "close": 125.78,
-   "rsi14": 57.7,
-   "bar": "12/30 17:00 KST",
-   "last_cross": "골든크로스 12/30 11:00 KST"
+   "close": 125.73,
+   "rsi14": 60.6,
+   "bar": "12/30 18:00 KST",
+   "last_cross": "데드크로스 12/30 18:00 KST"
   },
   "4h": {
    "state": "above",
