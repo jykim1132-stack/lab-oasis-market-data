@@ -517,12 +517,8 @@
 "ok": true,
 "new_token": false,
 "added": 0,
-"excd": "BAA",
-"fetched": 21,
-"range": [
-"12/28 14:20",
-"12/29 17:50"
-],
-"at": "2026-12-30 08:49 KST"
+"excd": null,
+"fetched": 0,
+"at": "2026-12-30 09:04 KST"
 }
 }
