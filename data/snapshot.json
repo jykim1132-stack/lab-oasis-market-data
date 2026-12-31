@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-31 22:19",
+ "generated_kst": "2026-12-31 22:49",
  "market_state": {
   "us": "프리마켓",
   "kr": "마감/휴장",
@@ -90,36 +90,36 @@
   },
   "^VIX": {
    "name": "VIX",
-   "price": 18.07,
+   "price": 17.86,
    "date": "2026-12-31",
-   "chg_pct": 7.43,
+   "chg_pct": 6.18,
    "status": "최근값",
    "prev_close": 16.82,
    "source": "Yahoo"
   },
   "^TNX": {
    "name": "미 10년물(%)",
-   "price": 5.056,
-   "date": "2026-12-30",
-   "chg_pct": -0.16,
+   "price": 5.152,
+   "date": "2026-12-31",
+   "chg_pct": 1.9,
    "status": "최근값",
-   "prev_close": 5.064,
+   "prev_close": 5.056,
    "source": "Yahoo"
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 107.075,
+   "price": 107.187,
    "date": "2026-12-31",
-   "chg_pct": 0.07,
+   "chg_pct": 0.17,
    "status": "최근값",
    "prev_close": 107.0,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1328.49,
+   "price": 1328.48,
    "date": "2026-12-31",
-   "chg_pct": -0.15,
+   "chg_pct": -0.16,
    "status": "최근값",
    "prev_close": 1330.55,
    "source": "Yahoo"
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 50885.7695,
+   "price": 50865.0781,
    "date": "2026-12-31",
-   "chg_pct": 1.9,
+   "chg_pct": 1.86,
    "status": "최근값",
    "prev_close": 49938.2031,
    "source": "Yahoo"
@@ -155,14 +155,14 @@
  "focus": {
   "EWY": {
    "price": 123.95,
-   "price_note": "프리마켓 · 최근 유효값 12/31 22:00 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
+   "price_note": "프리마켓 · 최근 유효값 12/31 22:30 KST, Yahoo 30분봉(프리·정규·애프터, 봉 시작 시각·진행 중 포함)",
    "krw": {
     "ewy_pct": 0.18,
-    "usdkrw_pct": -0.51,
-    "krw_pct": -0.33,
+    "usdkrw_pct": -0.53,
+    "krw_pct": -0.35,
     "usdkrw_ref": 1335.52,
-    "usdkrw_now": 1328.77,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1328.77 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1328.48,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1328.48 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
     "vs_sma20": -8.0,
