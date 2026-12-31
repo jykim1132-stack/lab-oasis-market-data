@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-31 12:34",
+ "generated_kst": "2026-12-31 12:49",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -108,7 +108,7 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 106.97,
+   "price": 106.972,
    "date": "2026-12-30",
    "chg_pct": 0.15,
    "status": "최근값",
@@ -117,9 +117,9 @@
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1328.52,
+   "price": 1329.1,
    "date": "2026-12-31",
-   "chg_pct": -0.15,
+   "chg_pct": -0.11,
    "status": "최근값",
    "prev_close": 1330.55,
    "source": "Yahoo"
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 50860.8281,
+   "price": 50991.0781,
    "date": "2026-12-31",
-   "chg_pct": 5.89,
+   "chg_pct": 6.16,
    "status": "최근값",
    "prev_close": 48033.0781,
    "source": "Yahoo"
@@ -154,34 +154,34 @@
  },
  "focus": {
   "EWY": {
-   "price": 124.45,
-   "price_note": "주간거래(블루오션) · 최근 유효값 12/31 12:30 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
+   "price": 124.5,
+   "price_note": "주간거래(블루오션) · 최근 유효값 12/31 12:40 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
    "krw": {
-    "ewy_pct": 0.58,
-    "usdkrw_pct": -0.52,
-    "krw_pct": 0.06,
+    "ewy_pct": 0.62,
+    "usdkrw_pct": -0.48,
+    "krw_pct": 0.14,
     "usdkrw_ref": 1335.52,
-    "usdkrw_now": 1328.52,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1328.52 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1329.1,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1329.10 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -7.63,
-    "vs_sma50": -11.52,
-    "vs_sma200": -24.33,
+    "vs_sma20": -7.59,
+    "vs_sma50": -11.49,
+    "vs_sma200": -24.3,
     "sma20": 134.73,
     "sma50": 140.66,
     "sma200": 164.46,
     "bb_upper": 157.05,
     "bb_lower": 112.4,
-    "bb_pctb": 27.0,
+    "bb_pctb": 27.1,
     "atr14": 5.199,
     "atr14_pct": 4.18,
-    "stop_1_5atr": 116.65,
-    "stop_2atr": 114.05,
+    "stop_1_5atr": 116.7,
+    "stop_2atr": 114.1,
     "high_52w": 220.89,
     "low_52w": 97.22,
-    "vs_52w_high": -43.66,
-    "vs_52w_low": 28.01,
+    "vs_52w_high": -43.64,
+    "vs_52w_low": 28.06,
     "ref_session": {
      "date": "2026-12-30",
      "high": 126.03,
@@ -192,43 +192,43 @@
      {
       "name": "직전세션 고가(2026-12-30)",
       "price": 126.03,
-      "dist_pct": 1.27
+      "dist_pct": 1.23
      },
      {
       "name": "스윙 고점(2026-12-24)",
       "price": 127.71,
-      "dist_pct": 2.62
+      "dist_pct": 2.58
      },
      {
       "name": "20일선",
       "price": 134.73,
-      "dist_pct": 8.26
+      "dist_pct": 8.21
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 종가(2026-12-30)",
       "price": 123.73,
-      "dist_pct": -0.58
+      "dist_pct": -0.62
      },
      {
       "name": "직전세션 저가(2026-12-30)",
       "price": 123.42,
-      "dist_pct": -0.83
+      "dist_pct": -0.87
      },
      {
       "name": "스윙 저점(2026-12-22)",
       "price": 123.11,
-      "dist_pct": -1.08
+      "dist_pct": -1.12
      }
     ]
    },
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -0.493,
-     "signal": -0.491,
-     "hist": -0.002,
+     "macd": -0.494,
+     "signal": -0.493,
+     "hist": -0.001,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
@@ -236,16 +236,16 @@
       "bar": "12/30 22:00",
       "bars_ago": 13
      },
-     "rsi14": 50.1,
+     "rsi14": 50.2,
      "last_bar": "12/31 11:00",
      "close": 124.7,
      "approx_bars_last35": 1
     },
     "4h": {
      "state": "MACD<시그널",
-     "macd": -0.464,
-     "signal": -0.219,
-     "hist": -0.245,
+     "macd": -0.47,
+     "signal": -0.222,
+     "hist": -0.249,
      "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
@@ -359,9 +359,9 @@
    "tf": {
     "1h": {
      "state": "MACD<시그널",
-     "macd": -391.39,
-     "signal": -237.352,
-     "hist": -154.038,
+     "macd": -391.698,
+     "signal": -237.478,
+     "hist": -154.22,
      "hist_dir": "증가",
      "zero": "0선 아래",
      "last_cross": {
@@ -375,9 +375,9 @@
     },
     "4h": {
      "state": "MACD<시그널",
-     "macd": -185.445,
-     "signal": -79.546,
-     "hist": -105.9,
+     "macd": -185.475,
+     "signal": -79.582,
+     "hist": -105.893,
      "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
