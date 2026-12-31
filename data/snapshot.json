@@ -1,5 +1,5 @@
 {
- "generated_kst": "2026-12-31 15:49",
+ "generated_kst": "2026-12-31 16:19",
  "market_state": {
   "us": "주간거래(블루오션)",
   "kr": "마감/휴장",
@@ -108,80 +108,80 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 107.028,
+   "price": 107.059,
    "date": "2026-12-31",
-   "chg_pct": 0.03,
+   "chg_pct": 0.06,
    "status": "최근값",
    "prev_close": 107.0,
    "source": "Yahoo"
   },
   "KRW=X": {
    "name": "원/달러",
-   "price": 1327.4399,
+   "price": 1328.41,
    "date": "2026-12-31",
-   "chg_pct": -0.23,
+   "chg_pct": -0.16,
    "status": "최근값",
    "prev_close": 1330.55,
    "source": "Yahoo"
   },
   "GC=F": {
    "name": "금",
-   "price": 3576.1001,
+   "price": 3581.3999,
    "date": "2026-12-31",
-   "chg_pct": 1.2,
+   "chg_pct": 1.35,
    "status": "최근값",
    "prev_close": 3533.6001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 79.39,
+   "price": 79.72,
    "date": "2026-12-31",
-   "chg_pct": 3.97,
+   "chg_pct": 4.4,
    "status": "최근값",
    "prev_close": 76.36,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 51104.3281,
+   "price": 50952.9297,
    "date": "2026-12-31",
-   "chg_pct": 6.39,
+   "chg_pct": 2.03,
    "status": "최근값",
-   "prev_close": 48033.0781,
+   "prev_close": 49938.2031,
    "source": "Yahoo"
   }
  },
  "focus": {
   "EWY": {
-   "price": 124.51,
-   "price_note": "주간거래(블루오션) · 최근 유효값 12/31 15:10 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
+   "price": 124.08,
+   "price_note": "주간거래(블루오션) · 최근 유효값 12/31 16:10 KST, 한투 API 주간거래 10분봉 마감(EXCD=BAA)",
    "krw": {
-    "ewy_pct": 0.63,
-    "usdkrw_pct": -0.61,
-    "krw_pct": 0.02,
+    "ewy_pct": 0.28,
+    "usdkrw_pct": -0.53,
+    "krw_pct": -0.25,
     "usdkrw_ref": 1335.52,
-    "usdkrw_now": 1327.44,
-    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1327.44 (Yahoo KRW=X 60분봉)"
+    "usdkrw_now": 1328.41,
+    "note": "원/달러는 EWY 직전 종가 시각(2026-12-30 16:00 ET) 값 1335.52 → 최근 1328.41 (Yahoo KRW=X 60분봉)"
    },
    "daily": {
-    "vs_sma20": -7.58,
-    "vs_sma50": -11.48,
-    "vs_sma200": -24.29,
+    "vs_sma20": -7.9,
+    "vs_sma50": -11.79,
+    "vs_sma200": -24.55,
     "sma20": 134.73,
     "sma50": 140.66,
     "sma200": 164.46,
     "bb_upper": 157.05,
     "bb_lower": 112.4,
-    "bb_pctb": 27.1,
+    "bb_pctb": 26.2,
     "atr14": 5.199,
-    "atr14_pct": 4.18,
-    "stop_1_5atr": 116.71,
-    "stop_2atr": 114.11,
+    "atr14_pct": 4.19,
+    "stop_1_5atr": 116.28,
+    "stop_2atr": 113.68,
     "high_52w": 220.89,
     "low_52w": 97.22,
-    "vs_52w_high": -43.63,
-    "vs_52w_low": 28.07,
+    "vs_52w_high": -43.83,
+    "vs_52w_low": 27.63,
     "ref_session": {
      "date": "2026-12-30",
      "high": 126.03,
@@ -192,53 +192,53 @@
      {
       "name": "직전세션 고가(2026-12-30)",
       "price": 126.03,
-      "dist_pct": 1.22
+      "dist_pct": 1.57
      },
      {
       "name": "스윙 고점(2026-12-24)",
       "price": 127.71,
-      "dist_pct": 2.57
+      "dist_pct": 2.93
      },
      {
       "name": "20일선",
       "price": 134.73,
-      "dist_pct": 8.2
+      "dist_pct": 8.58
      }
     ],
     "levels_below": [
      {
       "name": "직전세션 종가(2026-12-30)",
       "price": 123.73,
-      "dist_pct": -0.63
+      "dist_pct": -0.28
      },
      {
       "name": "직전세션 저가(2026-12-30)",
       "price": 123.42,
-      "dist_pct": -0.88
+      "dist_pct": -0.53
      },
      {
       "name": "스윙 저점(2026-12-22)",
       "price": 123.11,
-      "dist_pct": -1.12
+      "dist_pct": -0.78
      }
     ]
    },
    "tf": {
     "1h": {
      "state": "MACD>시그널",
-     "macd": -0.319,
-     "signal": -0.423,
-     "hist": 0.104,
-     "hist_dir": "증가",
+     "macd": -0.272,
+     "signal": -0.369,
+     "hist": 0.097,
+     "hist_dir": "감소",
      "zero": "0선 아래",
      "last_cross": {
       "kind": "골든",
       "bar": "12/31 11:00",
-      "bars_ago": 3
+      "bars_ago": 4
      },
-     "rsi14": 48.9,
-     "last_bar": "12/31 14:00",
-     "close": 124.54,
+     "rsi14": 45.6,
+     "last_bar": "12/31 15:00",
+     "close": 124.2,
      "approx_bars_last35": 1
     },
     "4h": {
