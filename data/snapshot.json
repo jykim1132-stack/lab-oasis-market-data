@@ -1,5 +1,5 @@
 {
- "generated_kst": "2027-01-01 13:49",
+ "generated_kst": "2027-01-01 14:19",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -108,9 +108,9 @@
   },
   "DX-Y.NYB": {
    "name": "달러지수",
-   "price": 107.447,
+   "price": 107.44,
    "date": "2026-12-31",
-   "chg_pct": 0.42,
+   "chg_pct": 0.41,
    "status": "최근값",
    "prev_close": 107.0,
    "source": "Yahoo"
@@ -126,27 +126,27 @@
   },
   "GC=F": {
    "name": "금",
-   "price": 3588.8999,
+   "price": 3596.7,
    "date": "2026-12-31",
-   "chg_pct": 1.56,
+   "chg_pct": 1.79,
    "status": "최근값",
    "prev_close": 3533.6001,
    "source": "Yahoo"
   },
   "CL=F": {
    "name": "WTI",
-   "price": 80.64,
+   "price": 80.87,
    "date": "2026-12-31",
-   "chg_pct": 5.61,
+   "chg_pct": 5.91,
    "status": "최근값",
    "prev_close": 76.36,
    "source": "Yahoo"
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49062.4492,
+   "price": 49069.2109,
    "date": "2027-01-01",
-   "chg_pct": -1.75,
+   "chg_pct": -1.74,
    "status": "최근값",
    "prev_close": 49938.2031,
    "source": "Yahoo"
