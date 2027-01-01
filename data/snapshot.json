@@ -1,5 +1,5 @@
 {
- "generated_kst": "2027-01-01 23:49",
+ "generated_kst": "2027-01-02 00:19",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 48834.0391,
+   "price": 49023.6211,
    "date": "2027-01-01",
-   "chg_pct": -0.99,
+   "chg_pct": -0.61,
    "status": "최근값",
    "prev_close": 49323.1875,
    "source": "Yahoo"
@@ -433,24 +433,6 @@
  },
  "note": "사실·계산만. 매매 권유 아님.",
  "events_7d": [
-  {
-   "date": "2027-01-01",
-   "time_local": null,
-   "kst": null,
-   "region": "KR",
-   "type": "HOLIDAY_KR",
-   "title": "KRX 휴장(신정)",
-   "source": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474 (우주항공청 2027년 월력요항, 2026-06-29) + KRX 휴장 규칙: 관공서 공휴일 휴장"
-  },
-  {
-   "date": "2027-01-01",
-   "time_local": null,
-   "kst": null,
-   "region": "US",
-   "type": "HOLIDAY_US",
-   "title": "NYSE 휴장(새해)",
-   "source": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
-  },
   {
    "date": "2027-01-08",
    "time_local": "08:30 ET",
