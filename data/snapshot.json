@@ -1,5 +1,5 @@
 {
- "generated_kst": "2027-01-01 19:49",
+ "generated_kst": "2027-01-01 20:19",
  "market_state": {
   "us": "휴장/장외",
   "kr": "마감/휴장",
@@ -144,9 +144,9 @@
   },
   "BTC-USD": {
    "name": "비트코인",
-   "price": 49467.7383,
+   "price": 49559.8398,
    "date": "2027-01-01",
-   "chg_pct": 0.29,
+   "chg_pct": 0.48,
    "status": "최근값",
    "prev_close": 49323.1875,
    "source": "Yahoo"
