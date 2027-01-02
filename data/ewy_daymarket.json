@@ -577,15 +577,10 @@
 "2026-12-31T23:20:00-05:00": 124.4
 },
 "last_fetch": {
-"ok": true,
+"ok": false,
 "new_token": false,
 "added": 0,
-"excd": "BAA",
-"fetched": 42,
-"range": [
-"12/30 14:00",
-"12/31 17:20"
-],
-"at": "2027-01-02 10:49 KST"
+"error": "<urlopen error timed out>",
+"at": "2027-01-02 10:50 KST"
 }
 }
